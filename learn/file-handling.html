@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Handling in Pseudocode: OPENFILE, READFILE, WRITEFILE, EOF | pseudocode-web.com</title>
+  <meta name="description" content="Reading and writing text files in Cambridge 2210 and 9618 pseudocode: file modes, reading until EOF, writing and appending, plus a worked exam question. Examples tested in the IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/file-handling.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/file-handling.html" />
+  <meta property="og:title" content="File Handling in Pseudocode: OPENFILE, READFILE, WRITEFILE, EOF | pseudocode-web.com" />
+  <meta property="og:description" content="Reading and writing text files in Cambridge 2210 and 9618 pseudocode: file modes, reading until EOF, writing and appending, plus a worked exam question. Examples tested in the IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "File Handling in Pseudocode: OPENFILE, READFILE, WRITEFILE, EOF", "description": "Reading and writing text files in Cambridge 2210 and 9618 pseudocode: file modes, reading until EOF, writing and appending, plus a worked exam question. Examples tested in the IDE.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/file-handling.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › File handling</p>
+<article>
+<h1>File Handling in Pseudocode: OPENFILE, READFILE, WRITEFILE, EOF</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>File handling</span></div>
+<p>Variables lose their values when a program ends. To keep data between runs (a high-score table, a list of members, a log of readings) a program stores it in a <strong>file</strong>. Both 2210 and 9618 expect you to read from and write to text files in pseudocode, and file handling questions are often worth 5 or 6 marks.</p>
+<h2>The file statements</h2>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPENFILE &lt;name&gt; FOR READ</code></td>
+<td>open an existing file to read it from the start</td>
+</tr>
+<tr>
+<td><code>OPENFILE &lt;name&gt; FOR WRITE</code></td>
+<td>create a new file (an existing file with that name is replaced)</td>
+</tr>
+<tr>
+<td><code>OPENFILE &lt;name&gt; FOR APPEND</code></td>
+<td>open a file to add lines to the end</td>
+</tr>
+<tr>
+<td><code>READFILE &lt;name&gt;, &lt;variable&gt;</code></td>
+<td>read the next line into a variable</td>
+</tr>
+<tr>
+<td><code>WRITEFILE &lt;name&gt;, &lt;data&gt;</code></td>
+<td>write data as a new line</td>
+</tr>
+<tr>
+<td><code>EOF(&lt;name&gt;)</code></td>
+<td>function: TRUE when there are no more lines to read</td>
+</tr>
+<tr>
+<td><code>CLOSEFILE &lt;name&gt;</code></td>
+<td>close the file when finished</td>
+</tr>
+</tbody>
+</table>
+<p>Always close a file you have opened. In a real system, data written to a file may not be saved until it is closed, and an open file can be locked against other programs.</p>
+<h2>How files work in this site's IDE</h2>
+<p>The IDE runs entirely in your browser, so it simulates files. When a program opens a file <strong>for reading</strong>, the IDE asks you to type the file's contents, with lines separated by commas. When a program <strong>writes</strong> a file, its contents are shown after the program's output. The examples below show the contents that were typed in.</p>
+<h2>Writing a file</h2>
+<pre><code>DECLARE Index : INTEGER
+OPENFILE &quot;squares.txt&quot; FOR WRITE
+FOR Index ← 1 TO 5
+  WRITEFILE &quot;squares.txt&quot;, NUM_TO_STR(Index * Index)
+NEXT Index
+CLOSEFILE &quot;squares.txt&quot;
+OUTPUT &quot;File written&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">File written
+Contents of squares.txt
+1
+4
+9
+16
+25</pre>
+<p>Each <code>WRITEFILE</code> produces one line. Converting numbers with <code>NUM_TO_STR</code> makes it clear that a text file stores characters, not numbers.</p>
+<h2>Reading a whole file with EOF</h2>
+<p>You usually do not know how many lines a file has, so read it with a WHILE loop that checks <code>EOF</code> <strong>before</strong> each read. If the file is empty, the loop body never runs, which is exactly what you want.</p>
+<pre><code>DECLARE Name : STRING
+DECLARE Count : INTEGER
+Count ← 0
+OPENFILE &quot;members.txt&quot; FOR READ
+WHILE NOT EOF(&quot;members.txt&quot;) DO
+  READFILE &quot;members.txt&quot;, Name
+  Count ← Count + 1
+  OUTPUT Count, &quot;. &quot;, Name
+ENDWHILE
+CLOSEFILE &quot;members.txt&quot;
+OUTPUT &quot;Members: &quot;, Count</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input Asha, Brandon, Chloe, Dev:</p><pre class="pw-output">1 .  Asha
+2 .  Brandon
+3 .  Chloe
+4 .  Dev
+Members:  4</pre>
+<p>A REPEAT loop is the wrong choice here: it would try to read once even from an empty file.</p>
+<h2>Appending to a file</h2>
+<p><code>APPEND</code> keeps the existing contents and adds new lines at the end. It is the right mode for logs and growing lists. Opening a file <code>FOR WRITE</code> by mistake wipes everything already in it, which is a common exam trap.</p>
+<pre><code>DECLARE NewName : STRING
+OPENFILE &quot;members.txt&quot; FOR APPEND
+OUTPUT &quot;New member name (STOP to end)&quot;
+INPUT NewName
+WHILE NewName &lt;&gt; &quot;STOP&quot; DO
+  WRITEFILE &quot;members.txt&quot;, NewName
+  OUTPUT &quot;New member name (STOP to end)&quot;
+  INPUT NewName
+ENDWHILE
+CLOSEFILE &quot;members.txt&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs Eli, Fatima, STOP:</p><pre class="pw-output">New member name (STOP to end)
+  (entered) Eli
+New member name (STOP to end)
+  (entered) Fatima
+New member name (STOP to end)
+  (entered) STOP
+Contents of members.txt
+Eli
+Fatima</pre>
+<h2>Copying selected lines to a new file</h2>
+<p>A very common exam pattern reads one file and writes some of its lines to another. Here, readings above a limit are copied to an alerts file:</p>
+<pre><code>DECLARE Reading : STRING
+DECLARE Alerts : INTEGER
+Alerts ← 0
+OPENFILE &quot;temps.txt&quot; FOR READ
+OPENFILE &quot;alerts.txt&quot; FOR WRITE
+WHILE NOT EOF(&quot;temps.txt&quot;) DO
+  READFILE &quot;temps.txt&quot;, Reading
+  IF STR_TO_NUM(Reading) &gt; 32
+    THEN
+      WRITEFILE &quot;alerts.txt&quot;, Reading
+      Alerts ← Alerts + 1
+  ENDIF
+ENDWHILE
+CLOSEFILE &quot;temps.txt&quot;
+CLOSEFILE &quot;alerts.txt&quot;
+OUTPUT Alerts, &quot; readings copied&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input 31, 36, 29, 40, 33:</p><pre class="pw-output">3  readings copied
+Contents of alerts.txt
+36
+40
+33</pre>
+<p>Because every line of a text file is a string, <code>STR_TO_NUM</code> converts the reading before the numeric comparison. Comparing strings instead would compare them alphabetically, and "100" would count as smaller than "32".</p>
+<h2>Storing several fields on one line (9618)</h2>
+<p>When each line holds a record with several fields, a common approach is to separate the fields with a character such as <code>#</code> and split the line with string functions when you read it back:</p>
+<pre><code>DECLARE Line, Name : STRING
+DECLARE Mark, Split, Position : INTEGER
+OPENFILE &quot;results.txt&quot; FOR READ
+WHILE NOT EOF(&quot;results.txt&quot;) DO
+  READFILE &quot;results.txt&quot;, Line
+  Split ← 0
+  FOR Position ← 1 TO LENGTH(Line)
+    IF MID(Line, Position, 1) = &quot;#&quot;
+      THEN
+        Split ← Position
+    ENDIF
+  NEXT Position
+  Name ← LEFT(Line, Split - 1)
+  Mark ← STR_TO_NUM(RIGHT(Line, LENGTH(Line) - Split))
+  OUTPUT Name, &quot; scored &quot;, Mark
+ENDWHILE
+CLOSEFILE &quot;results.txt&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input Asha#87, Brandon#64, Chloe#91:</p><pre class="pw-output">Asha  scored  87
+Brandon  scored  64
+Chloe  scored  91</pre>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> The text file <code>Scores.txt</code> stores one integer score per line. Write pseudocode to read the file, output the highest score and the number of scores, and write the average to a new file <code>Summary.txt</code>. <em>(6 marks)</em></p>
+<pre><code>DECLARE Line : STRING
+DECLARE Score, Highest, Count, Total : INTEGER
+Highest ← -1
+Count ← 0
+Total ← 0
+OPENFILE &quot;Scores.txt&quot; FOR READ
+WHILE NOT EOF(&quot;Scores.txt&quot;) DO
+  READFILE &quot;Scores.txt&quot;, Line
+  Score ← STR_TO_NUM(Line)
+  Count ← Count + 1
+  Total ← Total + Score
+  IF Score &gt; Highest
+    THEN
+      Highest ← Score
+  ENDIF
+ENDWHILE
+CLOSEFILE &quot;Scores.txt&quot;
+OUTPUT &quot;Highest: &quot;, Highest
+OUTPUT &quot;Number of scores: &quot;, Count
+IF Count &gt; 0
+  THEN
+    OPENFILE &quot;Summary.txt&quot; FOR WRITE
+    WRITEFILE &quot;Summary.txt&quot;, &quot;Average &quot; &amp; NUM_TO_STR(Total / Count)
+    CLOSEFILE &quot;Summary.txt&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input 55, 72, 64, 90, 38:</p><pre class="pw-output">Highest:  90
+Number of scores:  5
+Contents of Summary.txt
+Average 63.8</pre>
+<p><strong>Mark points:</strong> opening the file in READ mode; a loop that ends at EOF; reading a line each pass; converting and totalling; tracking the highest; closing the file; writing the average to a second file opened for WRITE.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. What happens to the existing contents when a file is opened FOR WRITE?</strong>
+They are lost. WRITE creates a new, empty file. To keep the old lines and add to the end, open the file FOR APPEND.</p>
+<p><strong>2. Why is EOF checked before READFILE instead of after?</strong>
+If the file is empty, a read before the check would try to read a line that does not exist. Checking first means an empty file is handled correctly.</p>
+<p><strong>3. Why should every OPENFILE have a matching CLOSEFILE?</strong>
+Closing the file makes sure all data is written and the file is released for other programs. Examiners usually award a mark for closing the file.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>Open, process, close: every file operation follows this order.</li>
+<li>READ reads from the start; WRITE creates or replaces; APPEND adds to the end.</li>
+<li>Check <code>EOF</code> before each read, using a WHILE loop.</li>
+<li>Each line read from a text file is a string; convert it before doing arithmetic.</li>
+<li>Use separators such as <code>#</code> or commas to store several fields on one line.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>At 2210, file questions are usually short: write the statements to open a file, write some values and close it, or read every line and output it. At 9618, files appear in longer Paper 2 scenarios, for example reading a log file, extracting data from each line and writing a summary to another file. Mark schemes reward each step: correct mode, loop to EOF, read, process, write and close.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using <code>FOR WRITE</code> when the question says "add to the file" (use <code>APPEND</code>).</li>
+<li>Reading before checking <code>EOF</code>, or putting <code>READFILE</code> after the processing so the last line is missed.</li>
+<li>Forgetting <code>CLOSEFILE</code>.</li>
+<li>Comparing numbers read from a file as strings.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Write pseudocode that counts how many lines of a file contain the letter "z".</li>
+<li>Copy every line of <code>old.txt</code> to <code>new.txt</code> in upper case.</li>
+<li>Explain the difference between opening a file for WRITE and for APPEND.</li>
+</ol>
+<p>For storing structured data in memory, see <a href="/learn/records-user-defined-types.html">records and user-defined types</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/procedures-functions-byref-byval.html">Procedures vs Functions in Pseudocode: Parameters, BYVAL and BYREF</a> — PROCEDURE…ENDPROCEDURE, FUNCTION…RETURNS…ENDFUNCTION, CALL, parameters, local variables, BYVAL and BYREF.</li><li><a href="/learn/records-user-defined-types.html">Records and User-Defined Types in 9618 Pseudocode (TYPE…ENDTYPE)</a> — Composite record types, dot notation, arrays of records, searching and sorting records, and enumerated types.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

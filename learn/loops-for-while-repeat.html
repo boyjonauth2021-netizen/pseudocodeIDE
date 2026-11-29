@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOR, WHILE and REPEAT Loops in CIE Pseudocode: Which One to Use | pseudocode-web.com</title>
+  <meta name="description" content="Count-controlled and condition-controlled loops in Cambridge 2210 and 9618 pseudocode, with STEP, nested loops, sentinel values and a worked exam question." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/loops-for-while-repeat.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/loops-for-while-repeat.html" />
+  <meta property="og:title" content="FOR, WHILE and REPEAT Loops in CIE Pseudocode: Which One to Use | pseudocode-web.com" />
+  <meta property="og:description" content="Count-controlled and condition-controlled loops in Cambridge 2210 and 9618 pseudocode, with STEP, nested loops, sentinel values and a worked exam question." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FOR, WHILE and REPEAT Loops in CIE Pseudocode: Which One to Use", "description": "Count-controlled and condition-controlled loops in Cambridge 2210 and 9618 pseudocode, with STEP, nested loops, sentinel values and a worked exam question.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/loops-for-while-repeat.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Iteration</p>
+<article>
+<h1>FOR, WHILE and REPEAT Loops in CIE Pseudocode: Which One to Use</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Iteration</span></div>
+<p>Iteration means repeating a block of statements. Cambridge pseudocode has three loop structures, and exam questions frequently ask you to choose the most suitable one, or to rewrite a loop using a different structure. Knowing the difference between them is worth easy marks.</p>
+<table>
+<thead>
+<tr>
+<th>Loop</th>
+<th>Type</th>
+<th>Condition checked</th>
+<th>Runs at least once?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FOR … TO … NEXT</code></td>
+<td>count-controlled</td>
+<td>number of repeats known in advance</td>
+<td>yes, unless the range is empty</td>
+</tr>
+<tr>
+<td><code>WHILE … DO … ENDWHILE</code></td>
+<td>condition-controlled, pre-condition</td>
+<td>before each pass</td>
+<td>no, may run zero times</td>
+</tr>
+<tr>
+<td><code>REPEAT … UNTIL</code></td>
+<td>condition-controlled, post-condition</td>
+<td>after each pass</td>
+<td>yes, always</td>
+</tr>
+</tbody>
+</table>
+<h2>FOR loops: when you know how many times</h2>
+<p>Use a FOR loop when the number of repetitions is fixed before the loop starts, for example "for each of the 30 students" or "for 1 to 12".</p>
+<pre><code>DECLARE Row : INTEGER
+FOR Row ← 1 TO 5
+  OUTPUT &quot;7 x &quot;, Row, &quot; is &quot;, 7 * Row
+NEXT Row</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">7 x  1  is  7
+7 x  2  is  14
+7 x  3  is  21
+7 x  4  is  28
+7 x  5  is  35</pre>
+<p>The loop variable is updated automatically: you must never change it yourself inside the loop. <code>STEP</code> lets you count in jumps, including backwards:</p>
+<pre><code>DECLARE Count : INTEGER
+FOR Count ← 10 TO 0 STEP -2
+  OUTPUT Count
+NEXT Count
+OUTPUT &quot;Lift off&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">10
+8
+6
+4
+2
+0
+Lift off</pre>
+<h2>WHILE loops: check first</h2>
+<p>A WHILE loop tests its condition <strong>before</strong> each pass. If the condition is false at the start, the body never runs. This makes WHILE the right choice when it is possible that no repetition is needed, such as processing a file that may be empty.</p>
+<pre><code>DECLARE Savings : REAL
+DECLARE Years : INTEGER
+Savings ← 1000
+Years ← 0
+WHILE Savings &lt; 2000 DO
+  Savings ← Savings + Savings * 10 / 100
+  Years ← Years + 1
+ENDWHILE
+OUTPUT &quot;Years needed: &quot;, Years
+OUTPUT &quot;Final savings: &quot;, ROUND(Savings, 2)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Years needed:  8
+Final savings:  2143.59</pre>
+<p>Something inside a WHILE loop must eventually make the condition false. Otherwise you have an infinite loop, and in an exam that is a logic error the marker will spot.</p>
+<h2>REPEAT loops: check after</h2>
+<p>A REPEAT loop always runs its body at least once, then tests the condition <strong>after</strong> each pass. It stops when the condition becomes TRUE. This is the natural structure for input validation, because you always need to ask for the value once.</p>
+<pre><code>DECLARE Rating : INTEGER
+REPEAT
+  OUTPUT &quot;Rate the film from 1 to 10&quot;
+  INPUT Rating
+UNTIL (Rating &gt;= 1) AND (Rating &lt;= 10)
+OUTPUT &quot;Thanks, you gave &quot;, Rating</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 0, 15, 8:</p><pre class="pw-output">Rate the film from 1 to 10
+  (entered) 0
+Rate the film from 1 to 10
+  (entered) 15
+Rate the film from 1 to 10
+  (entered) 8
+Thanks, you gave  8</pre>
+<p>Watch the logic: WHILE keeps going <strong>while</strong> the condition is true; REPEAT keeps going <strong>until</strong> the condition is true. Converting one into the other usually means reversing the condition.</p>
+<h2>Sentinel values</h2>
+<p>A sentinel is a special value that signals "no more data", such as -1 for a list of marks. Because the user may enter the sentinel straight away, a WHILE loop with one input before the loop (a "priming read") and one at the end of the body handles it cleanly:</p>
+<pre><code>DECLARE Value, Total, Count : INTEGER
+Total ← 0
+Count ← 0
+OUTPUT &quot;Enter a value (-1 to finish)&quot;
+INPUT Value
+WHILE Value &lt;&gt; -1 DO
+  Total ← Total + Value
+  Count ← Count + 1
+  OUTPUT &quot;Enter a value (-1 to finish)&quot;
+  INPUT Value
+ENDWHILE
+OUTPUT &quot;Values entered: &quot;, Count
+OUTPUT &quot;Total: &quot;, Total</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 12, 30, 8, -1:</p><pre class="pw-output">Enter a value (-1 to finish)
+  (entered) 12
+Enter a value (-1 to finish)
+  (entered) 30
+Enter a value (-1 to finish)
+  (entered) 8
+Enter a value (-1 to finish)
+  (entered) -1
+Values entered:  3
+Total:  50</pre>
+<h2>Nested loops</h2>
+<p>A loop inside a loop runs the inner loop completely for every pass of the outer loop. Nested FOR loops are how you process every cell of a 2D array, or print patterns:</p>
+<pre><code>DECLARE Line, Star : INTEGER
+DECLARE Pattern : STRING
+FOR Line ← 1 TO 4
+  Pattern ← &quot;&quot;
+  FOR Star ← 1 TO Line
+    Pattern ← Pattern &amp; &quot;*&quot;
+  NEXT Star
+  OUTPUT Pattern
+NEXT Line</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">*
+**
+***
+****</pre>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> Write pseudocode that asks how many runners finished a race, validates that the number is between 1 and 50, then inputs each runner's time in seconds and outputs the fastest time. <em>(6 marks)</em></p>
+<p>This needs two loops: a REPEAT for validation (the number must be asked for at least once) and a FOR loop, because once the number is known the repetitions are fixed.</p>
+<pre><code>DECLARE Runners, Index, Time, Fastest : INTEGER
+REPEAT
+  OUTPUT &quot;How many runners (1 to 50)?&quot;
+  INPUT Runners
+UNTIL (Runners &gt;= 1) AND (Runners &lt;= 50)
+Fastest ← 9999
+FOR Index ← 1 TO Runners
+  OUTPUT &quot;Time for runner &quot;, Index
+  INPUT Time
+  IF Time &lt; Fastest
+    THEN
+      Fastest ← Time
+  ENDIF
+NEXT Index
+OUTPUT &quot;Fastest time: &quot;, Fastest, &quot; seconds&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 60, 3, 71, 64, 69:</p><pre class="pw-output">How many runners (1 to 50)?
+  (entered) 60
+How many runners (1 to 50)?
+  (entered) 3
+Time for runner  1
+  (entered) 71
+Time for runner  2
+  (entered) 64
+Time for runner  3
+  (entered) 69
+Fastest time:  64  seconds</pre>
+<p><strong>Mark points:</strong> REPEAT loop with correct range check; FOR loop to the input count; input of each time inside the loop; correct initial value for the fastest (a large number, or the first time entered); comparison and update; output after the loop.</p>
+<h2>Choosing quickly in the exam</h2>
+<ol>
+<li>Do you know the number of repeats before the loop starts? <strong>FOR.</strong></li>
+<li>Must the body run at least once (such as asking for input)? <strong>REPEAT.</strong></li>
+<li>Might the body need to run zero times? <strong>WHILE.</strong></li>
+</ol>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. A loop must run exactly 12 times, once for each month. Which loop should you use?</strong>
+A count-controlled FOR loop, because the number of repetitions is known before the loop starts.</p>
+<p><strong>2. A program keeps asking for a password until it is correct. Which loop fits, and why?</strong>
+REPEAT … UNTIL, because the user must be asked at least once, and the condition can only be checked after the input.</p>
+<p><strong>3. What is the danger with a WHILE loop whose condition variable is never changed inside the loop?</strong>
+The condition never becomes false, so the loop never ends: an infinite loop. Always check that something inside the loop moves it towards finishing.</p>
+<p><strong>4. How many times does <code>FOR I ← 10 TO 1</code> run with no STEP?</strong>
+Zero times in most languages, because the start value is already past the end value. To count down you must write <code>STEP -1</code>.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>FOR is count-controlled; WHILE and REPEAT are condition-controlled.</li>
+<li>WHILE checks before the body (may run zero times); REPEAT checks after (always runs once).</li>
+<li>WHILE continues while its condition is TRUE; REPEAT stops when its condition becomes TRUE.</li>
+<li>Initialise totals, counters and flags before the loop; output results after it.</li>
+<li>Something in a WHILE or REPEAT body must change the condition, or the loop never ends.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>Expect three kinds of question: write an algorithm that needs a loop; identify which loop type suits a description and justify the choice ("pre-condition because the file may be empty"); and rewrite a given loop in another form, for example turning a FOR loop into a WHILE loop. For a rewrite, remember to initialise the counter before the WHILE and to increment it inside the body, because a WHILE loop does neither automatically. Many students lose a mark by forgetting the increment, which creates an infinite loop.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Putting the output of a total <strong>inside</strong> the loop, so it prints on every pass.</li>
+<li>Forgetting to initialise a total or a counter to 0 before the loop.</li>
+<li>Changing a FOR loop's control variable inside the body.</li>
+<li>Using <code>UNTIL</code> with the condition the wrong way round (it should state when to <strong>stop</strong>).</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Rewrite the sentinel program using a REPEAT loop and explain why it needs an extra IF.</li>
+<li>Output all even numbers from 2 to 40 using <code>STEP</code>.</li>
+<li>Input 10 marks and output how many were 50 or more.</li>
+</ol>
+<p>Continue with <a href="/learn/totals-counts-max-min-average.html">totalling, counting, maximum and minimum</a>, the standard methods built on these loops.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/selection-if-case.html">IF and CASE Statements in CIE Pseudocode (2210 and 9618)</a> — IF…THEN…ELSE…ENDIF, nested IF, CASE OF…OTHERWISE…ENDCASE, Boolean operators and boundary testing.</li><li><a href="/learn/totals-counts-max-min-average.html">Totalling, Counting, Maximum, Minimum and Average in Pseudocode</a> — Running totals, counters, maximum, minimum and average, using arrays and loops.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

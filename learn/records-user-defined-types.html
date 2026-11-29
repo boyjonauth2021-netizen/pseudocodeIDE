@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Records and User-Defined Types in 9618 Pseudocode (TYPE…ENDTYPE) | pseudocode-web.com</title>
+  <meta name="description" content="Defining record types with TYPE and ENDTYPE in Cambridge 9618 pseudocode, using dot notation, arrays of records, and enumerated types, with programs tested in the IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/records-user-defined-types.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/records-user-defined-types.html" />
+  <meta property="og:title" content="Records and User-Defined Types in 9618 Pseudocode (TYPE…ENDTYPE) | pseudocode-web.com" />
+  <meta property="og:description" content="Defining record types with TYPE and ENDTYPE in Cambridge 9618 pseudocode, using dot notation, arrays of records, and enumerated types, with programs tested in the IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Records and User-Defined Types in 9618 Pseudocode (TYPE…ENDTYPE)", "description": "Defining record types with TYPE and ENDTYPE in Cambridge 9618 pseudocode, using dot notation, arrays of records, and enumerated types, with programs tested in the IDE.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/records-user-defined-types.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Data types and records</p>
+<article>
+<h1>Records and User-Defined Types in 9618 Pseudocode (TYPE…ENDTYPE)</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>AS &amp; A Level 9618</span><span>Data types and records</span></div>
+<p>A <strong>record</strong> groups several related items of data, possibly of different types, under one name. A student record might hold a name (STRING), a form group (CHAR), a mark (INTEGER) and whether fees are paid (BOOLEAN). Records are part of 9618 section 10.1 and appear in Paper 2 and Paper 4 (where you implement them as classes or structures). This site also has a deeper page on <a href="/datarepp3.html">composite and non-composite types for Paper 3</a>.</p>
+<h2>Defining a record type</h2>
+<p>A record type is a <strong>user-defined, composite</strong> data type. You define its fields once with <code>TYPE … ENDTYPE</code>, then declare as many variables of that type as you need.</p>
+<pre><code>TYPE StudentRecord
+  DECLARE Name : STRING
+  DECLARE Form : CHAR
+  DECLARE Mark : INTEGER
+  DECLARE FeesPaid : BOOLEAN
+ENDTYPE
+DECLARE Pupil : StudentRecord
+Pupil.Name ← &quot;Nadia&quot;
+Pupil.Form ← &#x27;B&#x27;
+Pupil.Mark ← 78
+Pupil.FeesPaid ← TRUE
+OUTPUT Pupil.Name, &quot; in form &quot;, Pupil.Form, &quot; scored &quot;, Pupil.Mark</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Nadia  in form  B  scored  78</pre>
+<p>Fields are accessed with <strong>dot notation</strong>: <code>Pupil.Mark</code> means "the Mark field of the record Pupil". The type name (<code>StudentRecord</code>) is a template; it does not store any data until you declare a variable of that type.</p>
+<h2>Why not just use separate variables or arrays?</h2>
+<p>You could store the same data in four parallel arrays (<code>Names</code>, <code>Forms</code>, <code>Marks</code>, <code>Fees</code>) linked by an index. That works, but it is easy for the arrays to get out of step when you sort or delete. A record keeps the fields of one item together, so moving a record moves all of its fields at once. That is the advantage examiners expect you to state.</p>
+<h2>Arrays of records</h2>
+<p>The real power comes from an array whose elements are records. You can then loop through the array and use dot notation on each element.</p>
+<pre><code>TYPE Book
+  DECLARE Title : STRING
+  DECLARE Author : STRING
+  DECLARE Year : INTEGER
+ENDTYPE
+DECLARE Shelf : ARRAY[1:4] OF Book
+DECLARE Temp : Book
+DECLARE Index : INTEGER
+Temp.Title ← &quot;Paul et Virginie&quot;
+Temp.Author ← &quot;Bernardin de Saint-Pierre&quot;
+Temp.Year ← 1788
+Shelf[1] ← Temp
+Temp.Title ← &quot;Things Fall Apart&quot;
+Temp.Author ← &quot;Chinua Achebe&quot;
+Temp.Year ← 1958
+Shelf[2] ← Temp
+Temp.Title ← &quot;The Hobbit&quot;
+Temp.Author ← &quot;J R R Tolkien&quot;
+Temp.Year ← 1937
+Shelf[3] ← Temp
+Temp.Title ← &quot;Matilda&quot;
+Temp.Author ← &quot;Roald Dahl&quot;
+Temp.Year ← 1988
+Shelf[4] ← Temp
+FOR Index ← 1 TO 4
+  IF Shelf[Index].Year &lt; 1950
+    THEN
+      OUTPUT Shelf[Index].Title, &quot; (&quot;, Shelf[Index].Year, &quot;)&quot;
+  ENDIF
+NEXT Index</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Paul et Virginie  ( 1788 )
+The Hobbit  ( 1937 )</pre>
+<p>In this example each record is first built in a temporary variable <code>Temp</code> and then copied into the array. On paper you can also assign fields directly, as in <code>Shelf[1].Title ← "Matilda"</code>; the IDE on this site reads fields of array elements but expects whole records to be stored, so the temporary-record pattern is used here.</p>
+<h2>Searching an array of records</h2>
+<p>A linear search works exactly as for a simple array; you just compare one field.</p>
+<pre><code>TYPE Member
+  DECLARE Name : STRING
+  DECLARE Points : INTEGER
+ENDTYPE
+DECLARE Club : ARRAY[1:3] OF Member
+DECLARE M : Member
+DECLARE Target : STRING
+DECLARE Index, FoundAt : INTEGER
+M.Name ← &quot;Lina&quot;
+M.Points ← 40
+Club[1] ← M
+M.Name ← &quot;Kiran&quot;
+M.Points ← 65
+Club[2] ← M
+M.Name ← &quot;Oscar&quot;
+M.Points ← 52
+Club[3] ← M
+OUTPUT &quot;Member name?&quot;
+INPUT Target
+FoundAt ← 0
+FOR Index ← 1 TO 3
+  IF Club[Index].Name = Target
+    THEN
+      FoundAt ← Index
+  ENDIF
+NEXT Index
+IF FoundAt = 0
+  THEN
+    OUTPUT &quot;No such member&quot;
+  ELSE
+    OUTPUT Target, &quot; has &quot;, Club[FoundAt].Points, &quot; points&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input Kiran:</p><pre class="pw-output">Member name?
+  (entered) Kiran
+Kiran  has  65  points</pre>
+<h2>Sorting records by one field</h2>
+<p>When sorting an array of records, compare the field you are sorting on, but swap <strong>whole records</strong>, so that every field stays with its owner.</p>
+<pre><code>TYPE Player
+  DECLARE Name : STRING
+  DECLARE Score : INTEGER
+ENDTYPE
+DECLARE Board : ARRAY[1:4] OF Player
+DECLARE P, Temp : Player
+DECLARE Pass, Index : INTEGER
+P.Name ← &quot;Ali&quot;
+P.Score ← 320
+Board[1] ← P
+P.Name ← &quot;Bea&quot;
+P.Score ← 510
+Board[2] ← P
+P.Name ← &quot;Cal&quot;
+P.Score ← 275
+Board[3] ← P
+P.Name ← &quot;Dee&quot;
+P.Score ← 480
+Board[4] ← P
+FOR Pass ← 1 TO 3
+  FOR Index ← 1 TO 4 - Pass
+    IF Board[Index].Score &lt; Board[Index + 1].Score
+      THEN
+        Temp ← Board[Index]
+        Board[Index] ← Board[Index + 1]
+        Board[Index + 1] ← Temp
+    ENDIF
+  NEXT Index
+NEXT Pass
+FOR Index ← 1 TO 4
+  OUTPUT Index, &quot;. &quot;, Board[Index].Name, &quot; &quot;, Board[Index].Score
+NEXT Index</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">1 .  Bea   510
+2 .  Dee   480
+3 .  Ali   320
+4 .  Cal   275</pre>
+<h2>Enumerated types</h2>
+<p>An <strong>enumerated type</strong> is a non-composite user-defined type whose values are a fixed, ordered list of names. It makes code more readable than using numbers or strings for a small set of states.</p>
+<pre><code>TYPE Light = (Red, Amber, Green)
+DECLARE Signal : Light
+Signal ← Red
+OUTPUT &quot;Signal is &quot;, Signal
+Signal ← Signal + 1
+OUTPUT &quot;Next it shows &quot;, Signal</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Signal is  Red
+Next it shows  Amber</pre>
+<p>The values are identifiers, not strings, so they are written without quotes. Because they are ordered, <code>Signal + 1</code> moves to the next value. Pointer and set types, the other user-defined types in Paper 3, are covered on the <a href="/datarepp3.html">Paper 3 data types page</a>.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> A shop stores details of each product: a product code (6 characters), a description, a price and the number in stock. Write the pseudocode to define a suitable record type and to declare an array to hold 500 products. <em>(4 marks)</em></p>
+<pre><code>TYPE Product
+  DECLARE Code : STRING
+  DECLARE Description : STRING
+  DECLARE Price : REAL
+  DECLARE InStock : INTEGER
+ENDTYPE
+DECLARE Stock : ARRAY[1:500] OF Product</code></pre>
+<p><strong>Mark points:</strong> <code>TYPE</code> with a name and <code>ENDTYPE</code>; each field declared with <code>DECLARE</code>; sensible data types (REAL for price, INTEGER for stock, STRING for code even though it may contain digits); the array declared with the record type.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. What is the difference between a record type and a record variable?</strong>
+The TYPE … ENDTYPE block defines the structure: the field names and their data types. A DECLARE statement then creates a variable of that type, which holds actual values.</p>
+<p><strong>2. Why use an array of records rather than several parallel arrays?</strong>
+All the data about one item stays together in one element, so it cannot get out of step when the array is sorted or an item is removed.</p>
+<p><strong>3. How do you refer to one field of a record variable?</strong>
+With dot notation: the variable name, a full stop, then the field name, for example <code>Pupil.Surname</code>.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>A record type groups related fields of different data types under one name.</li>
+<li>Define the type with <code>TYPE … ENDTYPE</code>, then declare variables of that type.</li>
+<li>Use dot notation to reach a field: <code>Variable.Field</code>.</li>
+<li>Arrays of records keep each item's data together when sorting or searching.</li>
+<li>Enumerated types list a fixed, ordered set of values without quotes.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>9618 Paper 2 often asks you to write a record type definition for a described scenario, to declare an array of records, or to write an algorithm that processes one. Paper 4 asks you to implement the same idea in a programming language, often as a class. Choose data types carefully: codes that contain digits but are never used in arithmetic should be strings, and money should be REAL.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Declaring the record type but never declaring a variable of that type.</li>
+<li>Using the type name instead of the variable name, such as <code>Product.Price ← 3.5</code>.</li>
+<li>Swapping only one field during a sort, so fields from different products get mixed up.</li>
+<li>Putting quotes round enumerated values.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Define a record type for a bus route with a route number, start town, end town and number of stops.</li>
+<li>Write pseudocode to output the name of the member with the most points.</li>
+<li>Give one advantage of an array of records over parallel arrays.</li>
+</ol>
+<p>Records are the building blocks of <a href="/learn/stacks-and-queues.html">stacks, queues</a> and <a href="/learn/linked-lists.html">linked lists</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/file-handling.html">File Handling in Pseudocode: OPENFILE, READFILE, WRITEFILE, EOF</a> — OPENFILE in READ, WRITE and APPEND mode, READFILE, WRITEFILE, CLOSEFILE and looping until EOF().</li><li><a href="/learn/stacks-and-queues.html">Stacks and Queues in 9618 Pseudocode (Array Implementation)</a> — Stack with a top pointer, push and pop with overflow and underflow checks; circular queue with front, rear and a count.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

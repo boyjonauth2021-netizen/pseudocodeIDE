@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stacks and Queues in 9618 Pseudocode (Array Implementation) | pseudocode-web.com</title>
+  <meta name="description" content="Abstract data types for Cambridge 9618: how a stack (LIFO) and a circular queue (FIFO) work, push, pop, enqueue and dequeue in pseudocode with pointers, and exam-style questions." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/stacks-and-queues.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/stacks-and-queues.html" />
+  <meta property="og:title" content="Stacks and Queues in 9618 Pseudocode (Array Implementation) | pseudocode-web.com" />
+  <meta property="og:description" content="Abstract data types for Cambridge 9618: how a stack (LIFO) and a circular queue (FIFO) work, push, pop, enqueue and dequeue in pseudocode with pointers, and exam-style questions." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Stacks and Queues in 9618 Pseudocode (Array Implementation)", "description": "Abstract data types for Cambridge 9618: how a stack (LIFO) and a circular queue (FIFO) work, push, pop, enqueue and dequeue in pseudocode with pointers, and exam-style questions.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/stacks-and-queues.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Abstract data types</p>
+<article>
+<h1>Stacks and Queues in 9618 Pseudocode (Array Implementation)</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>AS &amp; A Level 9618</span><span>Abstract data types</span></div>
+<p>An <strong>abstract data type (ADT)</strong> is a collection of data together with the operations allowed on it, described independently of how it is stored. The 9618 syllabus (section 10.4) names three ADTs you must be able to describe and implement using arrays: the <strong>stack</strong>, the <strong>queue</strong> and the <strong>linked list</strong>. This page covers stacks and queues; <a href="/learn/linked-lists.html">linked lists</a> have their own article.</p>
+<h2>Stacks: last in, first out</h2>
+<p>A stack only allows access at one end, the <strong>top</strong>. The last item added is the first one removed (<strong>LIFO</strong>). Real uses include the "undo" history in an editor, the back button in a browser, and the call stack that stores return addresses when subroutines are called.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Push</td>
+<td>add an item to the top</td>
+</tr>
+<tr>
+<td>Pop</td>
+<td>remove and return the top item</td>
+</tr>
+<tr>
+<td>Peek</td>
+<td>look at the top item without removing it</td>
+</tr>
+<tr>
+<td>IsEmpty / IsFull</td>
+<td>check the state before popping or pushing</td>
+</tr>
+</tbody>
+</table>
+<h3>Array implementation</h3>
+<p>An array holds the items and an integer <strong>top pointer</strong> records the index of the top item. With an array indexed from 1, a top pointer of 0 means the stack is empty. In the program below the pointer is passed <code>BYREF</code> so that the procedures update the caller's pointer. <code>Pop</code> is written as a procedure with a second <code>BYREF</code> parameter for the removed item. Many textbooks write it as a function that returns the item. That is accepted on paper and also runs in this site's IDE, but a function that changes its parameters as well as returning a value is often considered poor style, so the procedure version is shown here.</p>
+<pre><code>CONSTANT MaxSize ← 5
+DECLARE Stack : ARRAY[1:5] OF STRING
+DECLARE TopPointer : INTEGER
+DECLARE Item : STRING
+
+PROCEDURE Push(NewItem : STRING, BYREF Top : INTEGER)
+  IF Top = MaxSize
+    THEN
+      OUTPUT &quot;Stack full, cannot push &quot;, NewItem
+    ELSE
+      Top ← Top + 1
+      Stack[Top] ← NewItem
+  ENDIF
+ENDPROCEDURE
+
+PROCEDURE Pop(BYREF Top : INTEGER, BYREF Value : STRING)
+  IF Top = 0
+    THEN
+      Value ← &quot;EMPTY&quot;
+    ELSE
+      Value ← Stack[Top]
+      Top ← Top - 1
+  ENDIF
+ENDPROCEDURE
+
+TopPointer ← 0
+CALL Push(&quot;page1&quot;, TopPointer)
+CALL Push(&quot;page2&quot;, TopPointer)
+CALL Push(&quot;page3&quot;, TopPointer)
+OUTPUT &quot;Top pointer: &quot;, TopPointer
+CALL Pop(TopPointer, Item)
+OUTPUT &quot;Popped &quot;, Item
+CALL Pop(TopPointer, Item)
+OUTPUT &quot;Popped &quot;, Item
+OUTPUT &quot;Top pointer: &quot;, TopPointer</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Top pointer:  3
+Popped  page3
+Popped  page2
+Top pointer:  1</pre>
+<p>The pushes add page1, page2 and page3; the first pop gives page3, the last one pushed, which is LIFO in action.</p>
+<h3>Overflow and underflow</h3>
+<ul>
+<li><strong>Overflow</strong>: trying to push onto a full stack. Check <code>Top = MaxSize</code> first.</li>
+<li><strong>Underflow</strong>: trying to pop from an empty stack. Check <code>Top = 0</code> first.</li>
+</ul>
+<p>Exam answers that omit these checks usually lose a mark. Note that popping does not need to erase the old value from the array: moving the pointer down is enough, because anything above the top pointer is treated as free space.</p>
+<h2>Queues: first in, first out</h2>
+<p>A queue adds items at the <strong>rear</strong> and removes them from the <strong>front</strong>, so the first item in is the first out (<strong>FIFO</strong>). Examples: print jobs waiting for a printer, keyboard buffers, and customers waiting to be served.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enqueue</td>
+<td>add an item at the rear</td>
+</tr>
+<tr>
+<td>Dequeue</td>
+<td>remove and return the item at the front</td>
+</tr>
+</tbody>
+</table>
+<h3>Why a circular queue?</h3>
+<p>In a simple linear queue, the front pointer moves along the array as items are removed, and the space behind it is wasted. A <strong>circular queue</strong> wraps the pointers round to the start of the array when they reach the end, so all of the space is reused. A counter of the number of items makes the full and empty tests simple.</p>
+<pre><code>CONSTANT QSize ← 4
+DECLARE Queue : ARRAY[1:4] OF STRING
+DECLARE Front, Rear, Count : INTEGER
+DECLARE Job : STRING
+
+PROCEDURE Enqueue(NewJob : STRING, BYREF Rear : INTEGER, BYREF Count : INTEGER)
+  IF Count = QSize
+    THEN
+      OUTPUT &quot;Queue full, &quot;, NewJob, &quot; rejected&quot;
+    ELSE
+      Rear ← Rear + 1
+      IF Rear &gt; QSize
+        THEN
+          Rear ← 1
+      ENDIF
+      Queue[Rear] ← NewJob
+      Count ← Count + 1
+  ENDIF
+ENDPROCEDURE
+
+PROCEDURE Dequeue(BYREF Front : INTEGER, BYREF Count : INTEGER, BYREF Value : STRING)
+  IF Count = 0
+    THEN
+      Value ← &quot;EMPTY&quot;
+    ELSE
+      Value ← Queue[Front]
+      Front ← Front + 1
+      IF Front &gt; QSize
+        THEN
+          Front ← 1
+      ENDIF
+      Count ← Count - 1
+  ENDIF
+ENDPROCEDURE
+
+Front ← 1
+Rear ← 0
+Count ← 0
+CALL Enqueue(&quot;job-A&quot;, Rear, Count)
+CALL Enqueue(&quot;job-B&quot;, Rear, Count)
+CALL Enqueue(&quot;job-C&quot;, Rear, Count)
+CALL Dequeue(Front, Count, Job)
+OUTPUT &quot;Printing &quot;, Job
+CALL Enqueue(&quot;job-D&quot;, Rear, Count)
+CALL Enqueue(&quot;job-E&quot;, Rear, Count)
+CALL Enqueue(&quot;job-F&quot;, Rear, Count)
+OUTPUT &quot;Front &quot;, Front, &quot;, rear &quot;, Rear, &quot;, items &quot;, Count
+CALL Dequeue(Front, Count, Job)
+OUTPUT &quot;Printing &quot;, Job</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Printing  job-A
+Queue full,  job-F  rejected
+Front  2 , rear  1 , items  4
+Printing  job-B</pre>
+<p>Follow the pointers: after three enqueues and one dequeue, <code>Front</code> is 2 and <code>Rear</code> is 3. Adding job-D fills position 4. Adding job-E makes <code>Rear</code> wrap round to position 1, reusing the space freed by job-A. The queue now holds four items, so job-F is rejected.</p>
+<h2>Stack or queue? Choosing in exam questions</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>ADT</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reversing the order of items</td>
+<td>Stack</td>
+<td>the last item in comes out first</td>
+</tr>
+<tr>
+<td>Undo the most recent action</td>
+<td>Stack</td>
+<td>the most recent action is on top</td>
+</tr>
+<tr>
+<td>Jobs served in arrival order</td>
+<td>Queue</td>
+<td>the first job in is the first out</td>
+</tr>
+<tr>
+<td>Checking brackets in an expression</td>
+<td>Stack</td>
+<td>each closing bracket matches the most recent opening one</td>
+</tr>
+</tbody>
+</table>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> A stack is stored in the array <code>Stack[1:10]</code> with a top pointer. The stack contains 4 items. State the value of the top pointer, then describe the steps to pop an item. <em>(4 marks)</em></p>
+<p><strong>Answer.</strong> The top pointer is 4. To pop: check whether the stack is empty (top pointer = 0) and report an error if it is; otherwise copy <code>Stack[TopPointer]</code> to a variable to be returned; decrease the top pointer by 1; return the copied value.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>A stack is LIFO and uses a single top pointer.</li>
+<li>A queue is FIFO and uses front and rear pointers.</li>
+<li>Check for overflow before adding and underflow before removing.</li>
+<li>A circular queue wraps its pointers back to the start of the array to reuse space.</li>
+<li>Removing an item does not need to erase it: moving the pointer is enough.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>9618 Paper 1 asks you to describe these ADTs and give uses; Paper 2 asks you to complete or write the push, pop, enqueue and dequeue algorithms, or to show the array and pointer values after a sequence of operations. Paper 4 may ask you to implement them in Python. Draw the array and the pointers on paper and update them step by step; it is the most reliable way to avoid off-by-one errors.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Incrementing the top pointer <strong>after</strong> storing the item, so the first push writes to index 0.</li>
+<li>Forgetting overflow and underflow checks.</li>
+<li>In a circular queue, forgetting the wrap-round, so <code>Rear</code> runs past the end of the array.</li>
+<li>Confusing the front and rear pointers in a dequeue.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Show the contents of a stack and its top pointer after: push 5, push 9, pop, push 2, push 7, pop.</li>
+<li>Write a function <code>Peek</code> that returns the top item without removing it.</li>
+<li>Explain why a circular queue makes better use of memory than a linear queue.</li>
+</ol>
+<p>Continue with <a href="/learn/linked-lists.html">linked lists</a>, the third ADT in the 9618 syllabus.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/records-user-defined-types.html">Records and User-Defined Types in 9618 Pseudocode (TYPE…ENDTYPE)</a> — Composite record types, dot notation, arrays of records, searching and sorting records, and enumerated types.</li><li><a href="/learn/linked-lists.html">Linked Lists in 9618 Pseudocode: Start Pointer, Free List and Traversal</a> — Nodes with data and pointer fields, null pointers, the free list, ordered insertion, traversal and searching.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

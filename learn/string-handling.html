@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>String Handling in CIE Pseudocode: LENGTH, MID, LEFT, RIGHT, UCASE | pseudocode-web.com</title>
+  <meta name="description" content="Cambridge 2210 and 9618 string functions explained with runnable examples: length, substrings, case conversion, ASC and CHR, counting characters and validating a password." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/string-handling.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/string-handling.html" />
+  <meta property="og:title" content="String Handling in CIE Pseudocode: LENGTH, MID, LEFT, RIGHT, UCASE | pseudocode-web.com" />
+  <meta property="og:description" content="Cambridge 2210 and 9618 string functions explained with runnable examples: length, substrings, case conversion, ASC and CHR, counting characters and validating a password." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "String Handling in CIE Pseudocode: LENGTH, MID, LEFT, RIGHT, UCASE", "description": "Cambridge 2210 and 9618 string functions explained with runnable examples: length, substrings, case conversion, ASC and CHR, counting characters and validating a password.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/string-handling.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › String handling</p>
+<article>
+<h1>String Handling in CIE Pseudocode: LENGTH, MID, LEFT, RIGHT, UCASE</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>String handling</span></div>
+<p>Many exam questions ask you to process text: count the vowels in a word, check a password, extract initials, or build a username. Cambridge provides a small library of string functions for this. The exact list is printed in the question paper insert, but the core functions below appear on almost every paper. All examples were run in the <a href="/">pseudocode IDE</a>.</p>
+<h2>The core string functions</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LENGTH(S)</code></td>
+<td>number of characters</td>
+<td><code>LENGTH("Port Louis")</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>LEFT(S, n)</code></td>
+<td>first n characters</td>
+<td><code>LEFT("Port Louis", 4)</code></td>
+<td>"Port"</td>
+</tr>
+<tr>
+<td><code>RIGHT(S, n)</code></td>
+<td>last n characters</td>
+<td><code>RIGHT("Port Louis", 5)</code></td>
+<td>"Louis"</td>
+</tr>
+<tr>
+<td><code>MID(S, start, n)</code></td>
+<td>n characters from position start</td>
+<td><code>MID("Port Louis", 6, 3)</code></td>
+<td>"Lou"</td>
+</tr>
+<tr>
+<td><code>UCASE(S)</code> / <code>TO_UPPER(S)</code></td>
+<td>upper-case copy</td>
+<td><code>UCASE("abc")</code></td>
+<td>"ABC"</td>
+</tr>
+<tr>
+<td><code>LCASE(S)</code> / <code>TO_LOWER(S)</code></td>
+<td>lower-case copy</td>
+<td><code>LCASE("ABC")</code></td>
+<td>"abc"</td>
+</tr>
+<tr>
+<td><code>ASC(C)</code></td>
+<td>character code of a character</td>
+<td><code>ASC('A')</code></td>
+<td>65</td>
+</tr>
+<tr>
+<td><code>CHR(n)</code></td>
+<td>character for a code</td>
+<td><code>CHR(66)</code></td>
+<td>'B'</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Positions start at 1</strong> in Cambridge pseudocode: the first character of a string is at position 1. This is different from Python, where the first index is 0. 2210 papers use <code>UCASE</code>/<code>LCASE</code> style names; recent 9618 inserts use <code>TO_UPPER</code>/<code>TO_LOWER</code>. This site's IDE accepts both, so use whichever your paper's insert shows.</p>
+<pre><code>DECLARE Place : STRING
+Place ← &quot;Port Louis&quot;
+OUTPUT LENGTH(Place)
+OUTPUT LEFT(Place, 4)
+OUTPUT RIGHT(Place, 5)
+OUTPUT MID(Place, 6, 3)
+OUTPUT UCASE(Place)
+OUTPUT TO_LOWER(Place)
+OUTPUT ASC(&#x27;A&#x27;), &quot; &quot;, CHR(66)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">10
+Port
+Louis
+Lou
+PORT LOUIS
+port louis
+65   B</pre>
+<h2>Joining strings</h2>
+<p>The <code>&amp;</code> operator concatenates (joins) strings. Numbers must be converted to strings first with <code>NUM_TO_STR</code> if you want them inside a single string.</p>
+<pre><code>DECLARE First, Last, Username : STRING
+DECLARE BirthYear : INTEGER
+OUTPUT &quot;First name?&quot;
+INPUT First
+OUTPUT &quot;Surname?&quot;
+INPUT Last
+OUTPUT &quot;Year of birth?&quot;
+INPUT BirthYear
+Username ← LCASE(LEFT(First, 1) &amp; LEFT(Last, 4)) &amp; NUM_TO_STR(MOD(BirthYear, 100))
+OUTPUT &quot;Your username is &quot;, Username</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs Ravi, Ramdin, 2009:</p><pre class="pw-output">First name?
+  (entered) Ravi
+Surname?
+  (entered) Ramdin
+Year of birth?
+  (entered) 2009
+Your username is  rramd9</pre>
+<p>Read the username line from the inside out: take the first letter of the first name and the first four letters of the surname, join them and convert to lower case, then add <code>MOD(BirthYear, 100)</code> converted to a string. For 2009 that is 9, so the username ends in "9" rather than "09"; a full exam answer would add a leading zero when the value is below 10.</p>
+<h2>Looping through the characters</h2>
+<p>To examine every character, loop from 1 to <code>LENGTH(S)</code> and use <code>MID(S, Position, 1)</code> to pick out one character at a time. This is the pattern behind most string questions.</p>
+<pre><code>DECLARE Word, Letter : STRING
+DECLARE Position, Vowels : INTEGER
+OUTPUT &quot;Enter a word&quot;
+INPUT Word
+Vowels ← 0
+FOR Position ← 1 TO LENGTH(Word)
+  Letter ← UCASE(MID(Word, Position, 1))
+  IF (Letter = &quot;A&quot;) OR (Letter = &quot;E&quot;) OR (Letter = &quot;I&quot;) OR (Letter = &quot;O&quot;) OR (Letter = &quot;U&quot;)
+    THEN
+      Vowels ← Vowels + 1
+  ENDIF
+NEXT Position
+OUTPUT Word, &quot; has &quot;, Vowels, &quot; vowels&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input Education:</p><pre class="pw-output">Enter a word
+  (entered) Education
+Education  has  5  vowels</pre>
+<p>Converting each letter to upper case first means "E" and "e" are both counted, without doubling the number of comparisons.</p>
+<h2>Reversing a string and checking for a palindrome</h2>
+<pre><code>DECLARE Original, Reversed : STRING
+DECLARE Position : INTEGER
+OUTPUT &quot;Enter a word&quot;
+INPUT Original
+Reversed ← &quot;&quot;
+FOR Position ← LENGTH(Original) TO 1 STEP -1
+  Reversed ← Reversed &amp; MID(Original, Position, 1)
+NEXT Position
+OUTPUT &quot;Reversed: &quot;, Reversed
+IF UCASE(Reversed) = UCASE(Original)
+  THEN
+    OUTPUT &quot;That is a palindrome&quot;
+  ELSE
+    OUTPUT &quot;That is a normal word&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input Racecar:</p><pre class="pw-output">Enter a word
+  (entered) Racecar
+Reversed:  racecaR
+That is a palindrome</pre>
+<h2>Using ASC and CHR: a simple Caesar shift</h2>
+<p>Character codes let you do arithmetic on letters. The upper-case letters A to Z have codes 65 to 90, so shifting a letter by 3 means adding 3 to its code and wrapping round after Z.</p>
+<pre><code>DECLARE Message, Coded, Letter : STRING
+DECLARE Position, Code : INTEGER
+Message ← &quot;HELLO WORLD&quot;
+Coded ← &quot;&quot;
+FOR Position ← 1 TO LENGTH(Message)
+  Letter ← MID(Message, Position, 1)
+  IF (Letter &gt;= &quot;A&quot;) AND (Letter &lt;= &quot;Z&quot;)
+    THEN
+      Code ← ASC(Letter) + 3
+      IF Code &gt; 90
+        THEN
+          Code ← Code - 26
+      ENDIF
+      Coded ← Coded &amp; CHR(Code)
+    ELSE
+      Coded ← Coded &amp; Letter
+  ENDIF
+NEXT Position
+OUTPUT Coded</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">KHOOR ZRUOG</pre>
+<h2>Worked exam-style question: password check</h2>
+<p><strong>Question.</strong> A password is valid if it has at least 8 characters, at least one upper-case letter and at least one digit. Write pseudocode that inputs a password and outputs whether it is valid. <em>(6 marks)</em></p>
+<pre><code>DECLARE Password, Ch : STRING
+DECLARE Position : INTEGER
+DECLARE HasUpper, HasDigit, Valid : BOOLEAN
+REPEAT
+  OUTPUT &quot;Enter a password&quot;
+  INPUT Password
+  HasUpper ← FALSE
+  HasDigit ← FALSE
+  FOR Position ← 1 TO LENGTH(Password)
+    Ch ← MID(Password, Position, 1)
+    IF (Ch &gt;= &quot;A&quot;) AND (Ch &lt;= &quot;Z&quot;)
+      THEN
+        HasUpper ← TRUE
+    ENDIF
+    IF (Ch &gt;= &quot;0&quot;) AND (Ch &lt;= &quot;9&quot;)
+      THEN
+        HasDigit ← TRUE
+    ENDIF
+  NEXT Position
+  Valid ← (LENGTH(Password) &gt;= 8) AND HasUpper AND HasDigit
+  IF Valid = FALSE
+    THEN
+      OUTPUT &quot;Weak password, try again&quot;
+  ENDIF
+UNTIL Valid = TRUE
+OUTPUT &quot;Password accepted&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs sunset2026, Sunset2026:</p><pre class="pw-output">Enter a password
+  (entered) sunset2026
+Weak password, try again
+Enter a password
+  (entered) Sunset2026
+Password accepted</pre>
+<p><strong>Mark points:</strong> loop through every character; correct use of <code>MID</code> with length 1; range checks for upper case and digits using flags; length check with <code>LENGTH</code>; combining the three conditions; a loop that repeats until valid with suitable messages.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. What does <code>MID("Goodlands", 5, 4)</code> return?</strong>
+<code>"land"</code>: it starts at character 5 and takes 4 characters.</p>
+<p><strong>2. Why does <code>"Apple" = "apple"</code> give FALSE?</strong>
+String comparison is case-sensitive, because upper- and lower-case letters have different character codes. Convert both values with <code>TO_UPPER</code> or <code>TO_LOWER</code> before comparing.</p>
+<p><strong>3. How would you count the spaces in a sentence?</strong>
+Loop from 1 to <code>LENGTH(Sentence)</code>, take each character with <code>MID(Sentence, Index, 1)</code> and add 1 to a counter whenever it equals <code>" "</code>.</p>
+<p><strong>4. What is the difference between <code>LENGTH</code> and <code>MID</code> in what they return?</strong>
+<code>LENGTH</code> returns an INTEGER, the number of characters. <code>MID</code> returns a STRING, part of the original text.</p>
+<p><strong>5. Why do many exam answers convert a number with <code>NUM_TO_STR</code> before joining it?</strong>
+The <code>&amp;</code> operator joins strings, so a number must be converted to text before it can be joined to other text.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>String positions start at 1 in Cambridge pseudocode.</li>
+<li><code>MID(S, Position, 1)</code> extracts one character, which is the basis of most string loops.</li>
+<li><code>&amp;</code> joins strings; convert numbers with <code>NUM_TO_STR</code> first.</li>
+<li>Convert to one case with <code>UCASE</code> or <code>LCASE</code> before comparing, unless case matters.</li>
+<li>Character codes from <code>ASC</code> and <code>CHR</code> let you do arithmetic on letters.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>String handling questions are common at both levels because they test loops, selection and functions together. Typical tasks include counting particular characters, validating the format of a code, creating a username or password, reversing or encrypting text, and splitting a string at a separator. The functions available are listed in the insert given with the paper, so check the exact names there; recent 9618 inserts use <code>TO_UPPER</code> and <code>TO_LOWER</code>.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Starting at position 0. Cambridge strings start at 1.</li>
+<li>Writing <code>MID(S, Position)</code> without the length argument.</li>
+<li>Forgetting that <code>UCASE</code> returns a new string; it does not change the variable unless you assign the result.</li>
+<li>Comparing a whole string with a single character when you meant to compare one character from it.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Output the initials of a full name entered as "first last".</li>
+<li>Count the spaces in a sentence and output the number of words.</li>
+<li>Output a string with every second character in upper case.</li>
+</ol>
+<p>Strings are often read from files: see <a href="/learn/file-handling.html">file handling in pseudocode</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/two-dimensional-arrays.html">2D Arrays in Pseudocode: Rows, Columns, Totals and Searching</a> — ARRAY[1:rows, 1:columns], nested FOR loops, row totals, column totals, searching a grid and parallel 1D arrays.</li><li><a href="/learn/procedures-functions-byref-byval.html">Procedures vs Functions in Pseudocode: Parameters, BYVAL and BYREF</a> — PROCEDURE…ENDPROCEDURE, FUNCTION…RETURNS…ENDFUNCTION, CALL, parameters, local variables, BYVAL and BYREF.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linked Lists in 9618 Pseudocode: Start Pointer, Free List and Traversal | pseudocode-web.com</title>
+  <meta name="description" content="How a linked list ADT is stored in arrays for Cambridge 9618, with a start pointer, next pointers and a free list. Initialise, insert in order, traverse and search in tested pseudocode." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/linked-lists.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/linked-lists.html" />
+  <meta property="og:title" content="Linked Lists in 9618 Pseudocode: Start Pointer, Free List and Traversal | pseudocode-web.com" />
+  <meta property="og:description" content="How a linked list ADT is stored in arrays for Cambridge 9618, with a start pointer, next pointers and a free list. Initialise, insert in order, traverse and search in tested pseudocode." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Linked Lists in 9618 Pseudocode: Start Pointer, Free List and Traversal", "description": "How a linked list ADT is stored in arrays for Cambridge 9618, with a start pointer, next pointers and a free list. Initialise, insert in order, traverse and search in tested pseudocode.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/linked-lists.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Abstract data types</p>
+<article>
+<h1>Linked Lists in 9618 Pseudocode: Start Pointer, Free List and Traversal</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>AS &amp; A Level 9618</span><span>Abstract data types</span></div>
+<p>A <strong>linked list</strong> is an ordered collection of <strong>nodes</strong>, where each node stores a data item and a <strong>pointer</strong> to the next node. The order of the list comes from the pointers, not from where the nodes are stored. This makes inserting an item in the middle cheap: you change two pointers instead of shifting every later item along an array. Linked lists are the third ADT in 9618 section 10.4, after <a href="/learn/stacks-and-queues.html">stacks and queues</a>.</p>
+<h2>The vocabulary</h2>
+<ul>
+<li><strong>Node</strong>: one element, made of a data field and a pointer field.</li>
+<li><strong>Start pointer</strong>: the index of the first node in the list.</li>
+<li><strong>Null pointer</strong>: a value meaning "no next node". With arrays indexed from 1, 0 is a convenient null pointer.</li>
+<li><strong>Free list</strong>: the unused nodes, themselves linked together, so a new node can be taken quickly.</li>
+<li><strong>Free pointer</strong>: the index of the first free node.</li>
+</ul>
+<h2>Storing a linked list in arrays</h2>
+<p>In exam questions the nodes are stored in arrays: either an array of records with <code>Data</code> and <code>Pointer</code> fields, or two parallel arrays. This page uses two parallel arrays, <code>Data</code> and <code>Link</code> (the next-node pointers), because the logic is identical and the code is easier to read. The start and free pointers are passed <code>BYREF</code>, so the procedures update the caller's variables.</p>
+<h3>Initialising</h3>
+<p>Before anything is added, the list is empty (start pointer 0) and every node is in the free list, each pointing to the next one, with the last pointing to null.</p>
+<pre><code>StartPointer ← 0
+FreePointer ← 1
+FOR Index ← 1 TO 5
+  Link[Index] ← Index + 1
+NEXT Index
+Link[5] ← 0</code></pre>
+<h2>Inserting in order, traversing and searching</h2>
+<p>The program below builds an alphabetical list from items added in any order. Read the comments in the insert procedure: they follow the steps a mark scheme expects.</p>
+<pre><code>DECLARE Data : ARRAY[1:5] OF STRING
+DECLARE Link : ARRAY[1:5] OF INTEGER
+DECLARE StartPointer, FreePointer, Index : INTEGER
+
+PROCEDURE Initialise(BYREF Start : INTEGER, BYREF Free : INTEGER)
+  DECLARE Slot : INTEGER
+  Start ← 0
+  Free ← 1
+  FOR Slot ← 1 TO 4
+    Link[Slot] ← Slot + 1
+  NEXT Slot
+  Link[5] ← 0
+ENDPROCEDURE
+
+PROCEDURE InsertInOrder(NewItem : STRING, BYREF Start : INTEGER, BYREF Free : INTEGER)
+  DECLARE NewNode, Current, Previous : INTEGER
+  DECLARE Searching : BOOLEAN
+  IF Free = 0
+    THEN
+      OUTPUT &quot;List full&quot;
+    ELSE
+      // take the first free node
+      NewNode ← Free
+      Data[NewNode] ← NewItem
+      Free ← Link[Free]
+      // find the insertion point
+      Previous ← 0
+      Current ← Start
+      Searching ← TRUE
+      WHILE (Current &lt;&gt; 0) AND (Searching = TRUE) DO
+        IF Data[Current] &gt; NewItem
+          THEN
+            Searching ← FALSE
+          ELSE
+            Previous ← Current
+            Current ← Link[Current]
+        ENDIF
+      ENDWHILE
+      // link the new node in
+      IF Previous = 0
+        THEN
+          Link[NewNode] ← Start
+          Start ← NewNode
+        ELSE
+          Link[NewNode] ← Link[Previous]
+          Link[Previous] ← NewNode
+      ENDIF
+  ENDIF
+ENDPROCEDURE
+
+PROCEDURE OutputList(Start : INTEGER)
+  DECLARE Current : INTEGER
+  Current ← Start
+  WHILE Current &lt;&gt; 0 DO
+    OUTPUT Data[Current]
+    Current ← Link[Current]
+  ENDWHILE
+ENDPROCEDURE
+
+FUNCTION Find(Target : STRING, Start : INTEGER) RETURNS INTEGER
+  DECLARE Current : INTEGER
+  Current ← Start
+  WHILE Current &lt;&gt; 0 DO
+    IF Data[Current] = Target
+      THEN
+        RETURN Current
+    ENDIF
+    Current ← Link[Current]
+  ENDWHILE
+  RETURN 0
+ENDFUNCTION
+
+CALL Initialise(StartPointer, FreePointer)
+CALL InsertInOrder(&quot;Moka&quot;, StartPointer, FreePointer)
+CALL InsertInOrder(&quot;Bel Air&quot;, StartPointer, FreePointer)
+CALL InsertInOrder(&quot;Souillac&quot;, StartPointer, FreePointer)
+CALL InsertInOrder(&quot;Grand Gaube&quot;, StartPointer, FreePointer)
+OUTPUT &quot;List in order:&quot;
+CALL OutputList(StartPointer)
+OUTPUT &quot;Start pointer &quot;, StartPointer, &quot;, free pointer &quot;, FreePointer
+OUTPUT &quot;Grand Gaube is stored in node &quot;, Find(&quot;Grand Gaube&quot;, StartPointer)
+FOR Index ← 1 TO 5
+  OUTPUT Index, &quot;: &quot;, Data[Index], &quot; next &quot;, Link[Index]
+NEXT Index</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">List in order:
+Bel Air
+Grand Gaube
+Moka
+Souillac
+Start pointer  2 , free pointer  5
+Grand Gaube is stored in node  4
+1 :  Moka  next  3
+2 :  Bel Air  next  4
+3 :  Souillac  next  0
+4 :  Grand Gaube  next  1
+5 :    next  0</pre>
+<h3>Reading the final table</h3>
+<p>The last loop prints the arrays exactly as they are stored. The items sit in the nodes in the order they were <strong>added</strong> (Moka in node 1, Bel Air in node 2, and so on), but the pointers link them <strong>alphabetically</strong>: the start pointer is 2 (Bel Air), node 2 points to node 4 (Grand Gaube), node 4 points to node 1 (Moka), node 1 points to node 3 (Souillac), and node 3 points to 0, the end of the list. Node 5 is still free, and the free pointer is 5.</p>
+<p>This is the kind of table that exam questions give you, asking you to follow or update the pointers.</p>
+<h2>Deleting a node (the steps)</h2>
+<p>To delete an item: traverse the list keeping a <code>Previous</code> pointer until you find the node. If it is the first node, set the start pointer to its next pointer; otherwise set <code>Link[Previous]</code> to the deleted node's next pointer. Finally, return the node to the free list by pointing it at the current free pointer and making it the new free pointer. The data itself can be left in place, because nothing points to it any more.</p>
+<h2>Linked list compared with an array</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Array (kept in order)</th>
+<th>Linked list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert in the middle</td>
+<td>shift all later items</td>
+<td>change two pointers</td>
+</tr>
+<tr>
+<td>Delete from the middle</td>
+<td>shift all later items</td>
+<td>change one pointer</td>
+</tr>
+<tr>
+<td>Find the nth item</td>
+<td>direct, using the index</td>
+<td>follow n pointers</td>
+</tr>
+<tr>
+<td>Extra storage</td>
+<td>none</td>
+<td>a pointer for each node</td>
+</tr>
+<tr>
+<td>Binary search possible?</td>
+<td>yes</td>
+<td>no, there is no direct access to the middle</td>
+</tr>
+</tbody>
+</table>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> Using the final table from the program above, describe how "Curepipe" would be added to the list in alphabetical order. <em>(4 marks)</em></p>
+<p><strong>Answer.</strong> The free pointer is 5, so "Curepipe" is stored in <code>Data[5]</code> and the free pointer becomes <code>Link[5]</code>, which is 0 (the list is now full). Traversing from the start: "Bel Air" (node 2) is before "Curepipe", "Grand Gaube" (node 4) is after it, so the new node goes between nodes 2 and 4. Set <code>Link[5]</code> to 4 (the old next pointer of node 2), then set <code>Link[2]</code> to 5.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. What value marks the end of a linked list in these examples?</strong>
+A null pointer, here 0, because no array element has index 0.</p>
+<p><strong>2. Why is a free list needed?</strong>
+It records which nodes are unused, so new items can be added without searching the whole array for an empty slot.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>Each node holds data and a pointer to the next node.</li>
+<li>The start pointer gives the first node; a null pointer (0 here) ends the list.</li>
+<li>The free list links all unused nodes, starting at the free pointer.</li>
+<li>Inserting or deleting changes pointers, not the position of data in the array.</li>
+<li>Keep a <code>Previous</code> pointer while traversing so you can relink nodes.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>9618 questions often supply a table of nodes with data and pointer values and ask you to give the order of the list, add or delete an item and show the new pointer values, or complete an algorithm to insert or search. Always update the free pointer when a node is used or released, and always handle the special case of the first node, because those two steps are where most marks are lost.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Changing <code>Link[Previous]</code> <strong>before</strong> copying it into the new node, which loses the rest of the list.</li>
+<li>Forgetting the special case of inserting at the start (<code>Previous = 0</code>).</li>
+<li>Not updating the free pointer when a node is used.</li>
+<li>Traversing with <code>FOR</code> instead of following pointers with <code>WHILE Current &lt;&gt; 0</code>.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Add "Rose Belle" to the final list and give the new pointer values.</li>
+<li>Write a procedure to delete an item, returning its node to the free list.</li>
+<li>Explain why binary search cannot be used on a linked list.</li>
+</ol>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/stacks-and-queues.html">Stacks and Queues in 9618 Pseudocode (Array Implementation)</a> — Stack with a top pointer, push and pop with overflow and underflow checks; circular queue with front, rear and a count.</li><li><a href="/learn/sql-for-2210-and-9618.html">SQL for 2210 and 9618: SELECT, WHERE, ORDER BY, GROUP BY, JOIN and DDL</a> — Query structure, WHERE with AND and OR, ORDER BY, SUM, COUNT, AVG, GROUP BY, INNER JOIN, CREATE TABLE, ALTER TABLE keys, INSERT, UPDATE and DELETE.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

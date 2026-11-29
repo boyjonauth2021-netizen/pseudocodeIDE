@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IF and CASE Statements in CIE Pseudocode (2210 and 9618) | pseudocode-web.com</title>
+  <meta name="description" content="How to write IF, nested IF and CASE OF statements in Cambridge pseudocode, when to choose each one, boundary values, and a worked exam question with a full solution." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/selection-if-case.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/selection-if-case.html" />
+  <meta property="og:title" content="IF and CASE Statements in CIE Pseudocode (2210 and 9618) | pseudocode-web.com" />
+  <meta property="og:description" content="How to write IF, nested IF and CASE OF statements in Cambridge pseudocode, when to choose each one, boundary values, and a worked exam question with a full solution." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "IF and CASE Statements in CIE Pseudocode (2210 and 9618)", "description": "How to write IF, nested IF and CASE OF statements in Cambridge pseudocode, when to choose each one, boundary values, and a worked exam question with a full solution.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/selection-if-case.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Selection</p>
+<article>
+<h1>IF and CASE Statements in CIE Pseudocode (2210 and 9618)</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Selection</span></div>
+<p>Selection is how a program makes decisions. In Cambridge pseudocode you have two tools for it: the <strong>IF statement</strong> and the <strong>CASE statement</strong>. Both appear in almost every Paper 2 for 2210 and 9618, often inside a loop. This guide explains the exact layout Cambridge expects, how to decide which statement fits a problem, and the boundary mistakes that cost marks.</p>
+<h2>The IF statement</h2>
+<p>An IF statement tests a condition that is either TRUE or FALSE. The Cambridge layout puts <code>THEN</code> and <code>ELSE</code> on their own lines, indented two spaces, with the statements indented further. Every IF must be closed with <code>ENDIF</code>.</p>
+<pre><code>DECLARE Temperature : INTEGER
+OUTPUT &quot;Enter today&#x27;s temperature&quot;
+INPUT Temperature
+IF Temperature &lt; 10
+  THEN
+    OUTPUT &quot;Wear a jacket&quot;
+  ELSE
+    OUTPUT &quot;No jacket needed&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input 7:</p><pre class="pw-output">Enter today&#x27;s temperature
+  (entered) 7
+Wear a jacket</pre>
+<p>The <code>ELSE</code> part is optional. If there is nothing to do when the condition is false, leave it out. Putting <code>THEN</code> on the same line as the condition is also understood by examiners, and the IDE accepts both layouts, but the two-line layout is the one used in Cambridge material, so it is the safest habit.</p>
+<h2>Comparison and Boolean operators</h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>equal to</td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code></td>
+<td>not equal to</td>
+</tr>
+<tr>
+<td><code>&lt;</code>, <code>&lt;=</code></td>
+<td>less than, less than or equal to</td>
+</tr>
+<tr>
+<td><code>&gt;</code>, <code>&gt;=</code></td>
+<td>greater than, greater than or equal to</td>
+</tr>
+<tr>
+<td><code>AND</code>, <code>OR</code>, <code>NOT</code></td>
+<td>combine or reverse conditions</td>
+</tr>
+</tbody>
+</table>
+<p>Use brackets when you combine conditions so there is no doubt about the order of evaluation, for example <code>(Age &gt;= 13) AND (Age &lt;= 19)</code>.</p>
+<h2>Nested IF: grading a mark</h2>
+<p>When there are more than two outcomes, you can place an IF inside the ELSE branch of another IF. The order of the tests matters: check the highest band first, then each lower band, so every mark falls into exactly one branch.</p>
+<pre><code>DECLARE Mark : INTEGER
+DECLARE Band : STRING
+OUTPUT &quot;Enter the mark out of 100&quot;
+INPUT Mark
+IF Mark &gt;= 80
+  THEN
+    Band ← &quot;Distinction&quot;
+  ELSE
+    IF Mark &gt;= 60
+      THEN
+        Band ← &quot;Merit&quot;
+      ELSE
+        IF Mark &gt;= 40
+          THEN
+            Band ← &quot;Pass&quot;
+          ELSE
+            Band ← &quot;Fail&quot;
+        ENDIF
+    ENDIF
+ENDIF
+OUTPUT &quot;Result: &quot;, Band</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input 64:</p><pre class="pw-output">Enter the mark out of 100
+  (entered) 64
+Result:  Merit</pre>
+<p>Each nested IF needs its own <code>ENDIF</code>. A good check before you hand in an answer is to count the IFs and the ENDIFs: the numbers must match.</p>
+<h2>The CASE statement</h2>
+<p>When one variable is compared against a list of specific values, a CASE statement is shorter and clearer than a chain of IFs. <code>OTHERWISE</code> catches every value that is not listed, which makes it ideal for menus and for rejecting invalid input.</p>
+<pre><code>DECLARE Choice : INTEGER
+OUTPUT &quot;1 Start game&quot;
+OUTPUT &quot;2 Show high scores&quot;
+OUTPUT &quot;3 Quit&quot;
+INPUT Choice
+CASE OF Choice
+  1 : OUTPUT &quot;Starting...&quot;
+  2 : OUTPUT &quot;Loading high scores&quot;
+  3 : OUTPUT &quot;Goodbye&quot;
+  OTHERWISE : OUTPUT &quot;Invalid choice&quot;
+ENDCASE</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input 2:</p><pre class="pw-output">1 Start game
+2 Show high scores
+3 Quit
+  (entered) 2
+Loading high scores</pre>
+<p>CASE works with characters and strings too:</p>
+<pre><code>DECLARE Size : CHAR
+DECLARE Price : INTEGER
+OUTPUT &quot;Drink size: S, M, L?&quot;
+INPUT Size
+CASE OF Size
+  &#x27;S&#x27; : Price ← 40
+  &#x27;M&#x27; : Price ← 55
+  &#x27;L&#x27; : Price ← 70
+  OTHERWISE : Price ← 0
+ENDCASE
+IF Price &gt; 0
+  THEN
+    OUTPUT &quot;Price: &quot;, Price, &quot; rupees&quot;
+  ELSE
+    OUTPUT &quot;Unknown size&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input S:</p><pre class="pw-output">Drink size: S, M, L?
+  (entered) S
+Price:  40  rupees</pre>
+<h2>IF or CASE? A quick decision guide</h2>
+<ul>
+<li>Testing <strong>one variable against fixed values</strong> (menu options, codes, letters)? Use <strong>CASE</strong>.</li>
+<li>Testing <strong>ranges</strong> or <strong>several different variables</strong> in one condition? Use <strong>IF</strong>.</li>
+<li>Need a "none of the above" branch? CASE has <code>OTHERWISE</code>; IF has <code>ELSE</code>.</li>
+</ul>
+<p>Cambridge pseudocode also allows ranges in CASE such as <code>0 TO 39</code>, but nested IFs are the more widely understood answer for ranges, and they are what this site's IDE supports.</p>
+<h2>Boundary values: where marks are lost</h2>
+<p>Most selection errors are off-by-one errors at a boundary. If a question says "a mark of 40 or more is a pass", the condition is <code>Mark &gt;= 40</code>. Writing <code>Mark &gt; 40</code> fails a student who scored exactly 40. When you test your algorithm, always try three values for each boundary: just below, on, and just above (39, 40 and 41 here).</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> A cinema charges by age: under 12 pay 150 rupees, 12 to 59 pay 250 rupees, and 60 or over pay 180 rupees. Ages below 0 or above 120 are invalid. Write pseudocode to input an age and output the ticket price or an error message. <em>(6 marks)</em></p>
+<pre><code>DECLARE Age, Price : INTEGER
+OUTPUT &quot;Enter age&quot;
+INPUT Age
+IF (Age &lt; 0) OR (Age &gt; 120)
+  THEN
+    OUTPUT &quot;Invalid age&quot;
+  ELSE
+    IF Age &lt; 12
+      THEN
+        Price ← 150
+      ELSE
+        IF Age &lt; 60
+          THEN
+            Price ← 250
+          ELSE
+            Price ← 180
+        ENDIF
+    ENDIF
+    OUTPUT &quot;Ticket price: &quot;, Price
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input 60:</p><pre class="pw-output">Enter age
+  (entered) 60
+Ticket price:  180</pre>
+<p><strong>Mark points:</strong> input with prompt; validity check rejecting both extremes; correct band for under 12; correct band for 12 to 59 (note <code>&lt; 60</code> includes 59); correct band for 60 and over; output of the price only when the age is valid.</p>
+<p>Test data for this answer should include an invalid low value (-1), each boundary (11, 12, 59, 60) and an invalid high value (121).</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. A program must print "Child" for ages 0 to 12, "Teen" for 13 to 19 and "Adult" otherwise. Why is a nested or ELSE-chained IF better than three separate IF statements?</strong>
+Because once one condition is true the others are skipped. With separate IFs every condition is tested every time, which is slower and, if the ranges overlap by mistake, can print two labels.</p>
+<p><strong>2. When should you choose CASE instead of IF?</strong>
+When one variable is compared against several fixed values, such as a menu choice or a grade letter. CASE is shorter and easier for an examiner to follow. Use IF when each branch depends on a different condition or on a range.</p>
+<p><strong>3. What does OTHERWISE do, and is it required?</strong>
+It handles every value not listed. It is optional, but including it shows you have thought about invalid input, which earns credit in many mark schemes.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>IF tests any condition; CASE compares one value against a list of options.</li>
+<li>Count your <code>IF</code>s and <code>ENDIF</code>s: they must match.</li>
+<li>Put the most restrictive band first when using nested IFs for ranges.</li>
+<li>Use brackets around each part of a compound condition.</li>
+<li>Test every boundary with the value below it, on it and above it.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>Selection is rarely examined on its own. It usually sits inside a loop in a longer algorithm question, for example "count how many of the inputs are in each grade band". Examiners give credit for the correct structure (IF…THEN…ELSE…ENDIF, CASE…OTHERWISE…ENDCASE), for correct comparison operators at the boundaries, and for handling invalid values when the question mentions them. If a question says "use a CASE statement", an answer with IFs can lose the structure mark even when its logic is right.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Missing <code>ENDIF</code> or <code>ENDCASE</code>.</li>
+<li>Writing <code>IF Age &gt; 12 AND &lt; 60</code>. Each side of <code>AND</code> must be a complete condition: <code>(Age &gt; 12) AND (Age &lt; 60)</code>.</li>
+<li>Testing bands in the wrong order, so a high mark is caught by a lower band first.</li>
+<li>Leaving out <code>OTHERWISE</code> when the question asks you to handle invalid input.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Input two numbers and output the larger, or "Equal" if they are the same.</li>
+<li>Use a CASE statement to output the name of a day for an input of 1 to 7, with an error for anything else.</li>
+<li>A parcel costs 100 rupees up to 2 kg and 40 rupees for each extra kg. Write the IF statement.</li>
+</ol>
+<p>Next, learn how to repeat code with <a href="/learn/loops-for-while-repeat.html">FOR, WHILE and REPEAT loops</a>, or check your understanding with <a href="/learn/trace-tables.html">trace tables</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/pseudocode-basics-variables-input-output.html">CIE Pseudocode Basics: Variables, Data Types, INPUT and OUTPUT</a> — DECLARE, CONSTANT, the six basic data types, assignment, arithmetic and how INPUT and OUTPUT behave.</li><li><a href="/learn/loops-for-while-repeat.html">FOR, WHILE and REPEAT Loops in CIE Pseudocode: Which One to Use</a> — FOR…TO…NEXT with STEP, pre-condition WHILE…DO…ENDWHILE, post-condition REPEAT…UNTIL, nested loops and sentinels.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

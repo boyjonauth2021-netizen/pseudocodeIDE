@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validation and Verification Checks with Pseudocode Examples | pseudocode-web.com</title>
+  <meta name="description" content="Range, length, type, presence, format and check-digit validation, plus double entry and visual check verification, explained for 2210 and 9618 with runnable pseudocode." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/validation-and-verification.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/validation-and-verification.html" />
+  <meta property="og:title" content="Validation and Verification Checks with Pseudocode Examples | pseudocode-web.com" />
+  <meta property="og:description" content="Range, length, type, presence, format and check-digit validation, plus double entry and visual check verification, explained for 2210 and 9618 with runnable pseudocode." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Validation and Verification Checks with Pseudocode Examples", "description": "Range, length, type, presence, format and check-digit validation, plus double entry and visual check verification, explained for 2210 and 9618 with runnable pseudocode.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/validation-and-verification.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Validation and verification</p>
+<article>
+<h1>Validation and Verification Checks with Pseudocode Examples</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Validation and verification</span></div>
+<p>Programs must cope with people typing the wrong thing. Cambridge papers test two related ideas, and mixing them up is one of the most common ways to lose marks:</p>
+<ul>
+<li><strong>Validation</strong> is an automatic check by the program that data is <strong>reasonable and sensible</strong> (for example, an age between 0 and 120). It cannot prove data is correct: an age of 34 passes a range check even if the person is really 43.</li>
+<li><strong>Verification</strong> checks that data has been <strong>copied or entered accurately</strong>, matching the original source. Examples are double entry and a visual check.</li>
+</ul>
+<h2>Validation checks</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What it tests</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td>value lies between limits</td>
+<td>mark from 0 to 100</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>number of characters is acceptable</td>
+<td>password at least 8 characters</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>data is the right type</td>
+<td>quantity is a whole number</td>
+</tr>
+<tr>
+<td>Presence</td>
+<td>something has been entered</td>
+<td>surname is not empty</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>data matches a pattern</td>
+<td>code is two letters then four digits</td>
+</tr>
+<tr>
+<td>Check digit</td>
+<td>final digit calculated from the others</td>
+<td>ISBN or barcode</td>
+</tr>
+</tbody>
+</table>
+<p>Validation in pseudocode almost always uses a <strong>REPEAT … UNTIL</strong> loop (or a WHILE loop with an input before it), so the user is asked again until the data passes.</p>
+<h3>Range check</h3>
+<pre><code>DECLARE Mark : INTEGER
+REPEAT
+  OUTPUT &quot;Enter the mark (0 to 100)&quot;
+  INPUT Mark
+  IF (Mark &lt; 0) OR (Mark &gt; 100)
+    THEN
+      OUTPUT &quot;Out of range, try again&quot;
+  ENDIF
+UNTIL (Mark &gt;= 0) AND (Mark &lt;= 100)
+OUTPUT &quot;Mark accepted: &quot;, Mark</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 105, -3, 88:</p><pre class="pw-output">Enter the mark (0 to 100)
+  (entered) 105
+Out of range, try again
+Enter the mark (0 to 100)
+  (entered) -3
+Out of range, try again
+Enter the mark (0 to 100)
+  (entered) 88
+Mark accepted:  88</pre>
+<h3>Length and presence checks</h3>
+<p>A presence check is really a length check with a minimum of one character.</p>
+<pre><code>DECLARE Surname : STRING
+REPEAT
+  OUTPUT &quot;Enter surname (3 to 20 letters)&quot;
+  INPUT Surname
+  IF LENGTH(Surname) = 0
+    THEN
+      OUTPUT &quot;Surname is required&quot;
+    ELSE
+      IF (LENGTH(Surname) &lt; 3) OR (LENGTH(Surname) &gt; 20)
+        THEN
+          OUTPUT &quot;Wrong length&quot;
+      ENDIF
+  ENDIF
+UNTIL (LENGTH(Surname) &gt;= 3) AND (LENGTH(Surname) &lt;= 20)
+OUTPUT &quot;Thank you, &quot;, Surname</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs , Li, Lionel:</p><pre class="pw-output">Enter surname (3 to 20 letters)
+  (entered) 
+Surname is required
+Enter surname (3 to 20 letters)
+  (entered) Li
+Wrong length
+Enter surname (3 to 20 letters)
+  (entered) Lionel
+Thank you,  Lionel</pre>
+<h3>Type check</h3>
+<p>A type check makes sure, for instance, that a quantity is a whole number. Comparing a value with <code>INT</code> of itself detects decimals:</p>
+<pre><code>DECLARE Quantity : REAL
+REPEAT
+  OUTPUT &quot;How many tickets?&quot;
+  INPUT Quantity
+UNTIL Quantity = INT(Quantity)
+OUTPUT &quot;Booking &quot;, Quantity, &quot; tickets&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 2.5, 3:</p><pre class="pw-output">How many tickets?
+  (entered) 2.5
+How many tickets?
+  (entered) 3
+Booking  3  tickets</pre>
+<h3>Format check</h3>
+<p>A format check tests the pattern of characters. This example accepts a product code of two capital letters followed by four digits, such as AB1234.</p>
+<pre><code>DECLARE Code, Ch : STRING
+DECLARE Position : INTEGER
+DECLARE Valid : BOOLEAN
+REPEAT
+  OUTPUT &quot;Enter product code&quot;
+  INPUT Code
+  Valid ← TRUE
+  IF LENGTH(Code) &lt;&gt; 6
+    THEN
+      Valid ← FALSE
+    ELSE
+      FOR Position ← 1 TO 6
+        Ch ← MID(Code, Position, 1)
+        IF Position &lt;= 2
+          THEN
+            IF (Ch &lt; &quot;A&quot;) OR (Ch &gt; &quot;Z&quot;)
+              THEN
+                Valid ← FALSE
+            ENDIF
+          ELSE
+            IF (Ch &lt; &quot;0&quot;) OR (Ch &gt; &quot;9&quot;)
+              THEN
+                Valid ← FALSE
+            ENDIF
+        ENDIF
+      NEXT Position
+  ENDIF
+  IF Valid = FALSE
+    THEN
+      OUTPUT &quot;Invalid format&quot;
+  ENDIF
+UNTIL Valid = TRUE
+OUTPUT &quot;Code &quot;, Code, &quot; accepted&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs A12345, AB1234:</p><pre class="pw-output">Enter product code
+  (entered) A12345
+Invalid format
+Enter product code
+  (entered) AB1234
+Code  AB1234  accepted</pre>
+<h2>Check digits</h2>
+<p>A check digit is an extra digit calculated from the other digits and stored with them. When the number is entered, the calculation is repeated: if the result does not match, a digit was mistyped or two digits were swapped. ISBN-13 book numbers use weights of 1 and 3 alternately; the total of the weighted digits, including the check digit, must be a multiple of 10.</p>
+<pre><code>DECLARE ISBN : STRING
+DECLARE Position, Digit, Weight, Total : INTEGER
+ISBN ← &quot;9780306406157&quot;
+Total ← 0
+FOR Position ← 1 TO 13
+  Digit ← STR_TO_NUM(MID(ISBN, Position, 1))
+  IF MOD(Position, 2) = 1
+    THEN
+      Weight ← 1
+    ELSE
+      Weight ← 3
+  ENDIF
+  Total ← Total + Digit * Weight
+NEXT Position
+OUTPUT &quot;Weighted total: &quot;, Total
+IF MOD(Total, 10) = 0
+  THEN
+    OUTPUT &quot;Valid ISBN&quot;
+  ELSE
+    OUTPUT &quot;Check digit error&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Weighted total:  100
+Valid ISBN</pre>
+<p>Strictly, a check digit is a <strong>validation</strong> method because the computer calculates it automatically, but its purpose is to detect entry errors, which is why it is sometimes described alongside verification.</p>
+<h2>Verification checks</h2>
+<p><strong>Double entry</strong>: the data is typed twice and the two entries are compared. It is used for new passwords and email addresses.</p>
+<pre><code>DECLARE First, Second : STRING
+REPEAT
+  OUTPUT &quot;Enter new password&quot;
+  INPUT First
+  OUTPUT &quot;Enter it again&quot;
+  INPUT Second
+  IF First &lt;&gt; Second
+    THEN
+      OUTPUT &quot;The entries differ, start again&quot;
+  ENDIF
+UNTIL First = Second
+OUTPUT &quot;Password changed&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs BlueLagoon7, Bluelagoon7, BlueLagoon7, BlueLagoon7:</p><pre class="pw-output">Enter new password
+  (entered) BlueLagoon7
+Enter it again
+  (entered) Bluelagoon7
+The entries differ, start again
+Enter new password
+  (entered) BlueLagoon7
+Enter it again
+  (entered) BlueLagoon7
+Password changed</pre>
+<p><strong>Visual check</strong>: the user compares the data on screen with the original document, or the program displays what was entered and asks the user to confirm it. It relies on the person paying attention, so it is less reliable.</p>
+<h2>Choosing test data</h2>
+<p>When you test validation, use all three kinds of test data:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>For a mark from 0 to 100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td>sensible data that should be accepted</td>
+<td>56</td>
+</tr>
+<tr>
+<td>Abnormal (erroneous)</td>
+<td>data that should be rejected</td>
+<td>-12, 150, "abc"</td>
+</tr>
+<tr>
+<td>Extreme</td>
+<td>the largest and smallest acceptable values</td>
+<td>0 and 100</td>
+</tr>
+<tr>
+<td>Boundary (9618)</td>
+<td>values each side of a limit</td>
+<td>-1, 0, 100, 101</td>
+</tr>
+</tbody>
+</table>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> A student enters their year of birth, which must be between 2000 and 2015. (a) Name the validation check needed. (b) Write pseudocode to input and validate the year. (c) Give one normal, one extreme and one abnormal test value. <em>(6 marks)</em></p>
+<p><strong>Answer.</strong> (a) Range check. (b) As the first program above, with the limits 2000 and 2015 and a suitable message. (c) Normal: 2008. Extreme: 2000 or 2015. Abnormal: 1990 or 2030.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. A form accepts a date of birth of 31/02/2010. Which check should reject it?</strong>
+A format check would accept it, because it has the right pattern. A check that the day exists in that month (a range check on the day that depends on the month) is needed.</p>
+<p><strong>2. Is validation able to prove that data is correct?</strong>
+No. Validation only checks that data is sensible and allowed. A valid age of 15 can still be the wrong age. Verification, such as double entry, helps to catch copying mistakes.</p>
+<p><strong>3. Why is a REPEAT … UNTIL loop the usual structure for validated input?</strong>
+The user must enter a value at least once, and the loop keeps asking until the value passes the check.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>Validation checks that data is reasonable; verification checks that it was entered accurately.</li>
+<li>Range, length, type, presence, format and check digit are the main validation checks.</li>
+<li>Double entry and visual checks are verification methods.</li>
+<li>Validation needs a loop so that invalid data is entered again.</li>
+<li>Test with normal, abnormal and extreme (and boundary) data.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>2210 papers ask you to name and describe checks, to write validation routines, and to suggest suitable test data with reasons. 9618 papers extend this to testing strategies and to writing validation inside larger algorithms. When you are asked to "describe" a check, say what it tests and give an example relevant to the scenario in the question, not a generic one.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Saying validation checks that data is "correct". It only checks that data is reasonable.</li>
+<li>Describing double entry as validation. It is verification.</li>
+<li>Using IF without a loop, so the user is only told once and the bad value is still used.</li>
+<li>Giving the same value as both normal and extreme test data.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Write a validation loop that accepts only "Y", "y", "N" or "n".</li>
+<li>Explain why a range check would not detect a mistyped age of 41 instead of 14.</li>
+<li>Calculate whether 9781861972712 is a valid ISBN-13 using the program above.</li>
+</ol>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/sql-for-2210-and-9618.html">SQL for 2210 and 9618: SELECT, WHERE, ORDER BY, GROUP BY, JOIN and DDL</a> — Query structure, WHERE with AND and OR, ORDER BY, SUM, COUNT, AVG, GROUP BY, INNER JOIN, CREATE TABLE, ALTER TABLE keys, INSERT, UPDATE and DELETE.</li><li><a href="/learn/trace-tables.html">How to Complete a Trace Table (Dry Run) in Paper 2</a> — What a trace table is, the row-by-row method, loops, conditions and output columns, and finding errors with a dry run.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

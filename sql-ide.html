@@ -268,16 +268,20 @@
       .layout { grid-template-columns: 1fr; }
       .sql-editor .CodeMirror { min-height: 45vh; }
       .mode-toggle { margin-left: 0; width: 100%; }
+      .header-links { flex-shrink: 1; max-width: 100%; } /* mobile overflow fix */
     }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css" />
+  <link rel="canonical" href="https://pseudocode-web.com/sql-ide.html" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
 </head>
-<body>
+<body class="pw-tool">
+  <div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html" aria-current="page">SQL IDE</a><a href="/learn/index.html">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
   <header>
     <div class="header-titles">
       <h1>CIE 9618 Paper 1 SQL IDE</h1>
       <p class="header-line2">By Mr Boyjonauth, Computer Science Educator, Goodlands, Mauritius</p>
-      <p class="header-line3">Tel No: +230 57155060. Email: boyjonauth@gmail.com</p>
       <div class="subtitle">Cambridge syllabus SQL only: CREATE DATABASE/TABLE, ALTER PRIMARY KEY/FOREIGN KEY, SELECT, INNER JOIN, GROUP BY, SUM/COUNT/AVG, INSERT, UPDATE, DELETE.</div>
     </div>
     <div class="header-links">
@@ -334,21 +338,62 @@ ORDER BY SecondName;</textarea>
       <div class="console" id="output"></div>
     </section>
   </main>
-  <div class="ad-slot" aria-label="Advertisement">
-    <!-- pseudocode-footer -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3635078997966836"
-         data-ad-slot="7168611717"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-      (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-  <footer class="site-foot">
-    <a href="privacy-policy.html">Privacy Policy</a> &middot; pseudocode-web.com
-  </footer>
+  <section class="pw-guide" aria-label="Guide: using the SQL IDE">
+<h2>How to use this SQL IDE</h2>
+<p>This editor runs a real SQL database (SQLite, through sql.js) inside your browser, so you can create tables, insert rows and test queries for <strong>Cambridge 9618 Paper 1</strong> and the database questions in <strong>2210 Paper 2</strong>. Your tables exist only in this browser tab; nothing is uploaded.</p>
+<ol>
+<li><strong>Choose a mode.</strong> <em>Exam (strict)</em> runs your SQL exactly as written, the way an examiner reads it. <em>Textbook (lenient)</em> also accepts the habit of listing fields with AND (<code>SELECT Name AND Score FROM …</code>) and treats each AND in the field list as a comma.</li>
+<li><strong>Load sample data</strong> with <strong>Load School DB</strong> or <strong>Load Library DB</strong>, or write your own <code>CREATE TABLE</code> and <code>INSERT INTO</code> statements. <strong>Show Schema</strong> lists the tables and fields that currently exist.</li>
+<li><strong>Write your statements and press Run SQL.</strong> End each statement with a semicolon. Results appear below, one numbered block per statement, so you can see what every line did.</li>
+<li><strong>Start again</strong> with <strong>Clear Database</strong> (empties all tables) or <strong>Clear Editor</strong> (empties the editor only).</li>
+</ol>
+<p>The IDE also stops commands that are outside the Cambridge syllabus, such as <code>DROP</code>, <code>LEFT JOIN</code>, <code>HAVING</code>, <code>LIMIT</code> and subqueries, and explains why. If you see one of these messages, rewrite the query using the syllabus commands below; that is what the mark scheme will expect.</p>
+<h3>SQL you need for the exam</h3>
+<ul>
+<li><strong>DDL:</strong> <code>CREATE DATABASE</code>, <code>CREATE TABLE</code> with <code>PRIMARY KEY</code>, and <code>ALTER TABLE … ADD</code>. Foreign keys are declared with <code>FOREIGN KEY (Field) REFERENCES Table(Field)</code>.</li>
+<li><strong>DML queries:</strong> <code>SELECT</code> fields <code>FROM</code> a table, filtered with <code>WHERE</code>, sorted with <code>ORDER BY</code> (add <code>DESC</code> for descending) and grouped with <code>GROUP BY</code>.</li>
+<li><strong>Aggregates:</strong> <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code> and <code>MAX</code>.</li>
+<li><strong>Joins:</strong> <code>INNER JOIN … ON</code> to combine two tables using a primary key and a foreign key.</li>
+<li><strong>Changing data:</strong> <code>INSERT INTO</code>, <code>UPDATE … SET … WHERE</code> and <code>DELETE FROM … WHERE</code>. Always check the <code>WHERE</code> clause: without it, every row changes.</li>
+</ul>
+<p>Text values go in single quotes (<code>'Goodlands'</code>), numbers do not. Field names are usually written exactly as in the question, so copy their spelling.</p>
+<h3>A short worked example</h3>
+<p>This script builds a small table and asks two typical exam questions: which students scored at least 60, highest first, and how many students are in each class.</p>
+<pre><code>CREATE TABLE Student (StudentID INTEGER PRIMARY KEY, Name VARCHAR(30), Class CHAR(2), Score INTEGER);
+INSERT INTO Student VALUES (1, &#x27;Asha&#x27;, &#x27;4A&#x27;, 72);
+INSERT INTO Student VALUES (2, &#x27;Brandon&#x27;, &#x27;4B&#x27;, 58);
+INSERT INTO Student VALUES (3, &#x27;Chloe&#x27;, &#x27;4A&#x27;, 64);
+INSERT INTO Student VALUES (4, &#x27;Dev&#x27;, &#x27;4B&#x27;, 81);
+SELECT Name, Score FROM Student WHERE Score &gt;= 60 ORDER BY Score DESC;
+SELECT Class, COUNT(*) FROM Student GROUP BY Class;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1 (line ~1)
+Table &#x27;Student&#x27; created.
+Statement 2 (line ~2)
+1 row affected.
+Statement 3 (line ~3)
+1 row affected.
+Statement 4 (line ~4)
+1 row affected.
+Statement 5 (line ~5)
+1 row affected.
+Statement 6 (line ~6)
+Name	Score
+Dev	81
+Asha	72
+Chloe	64
+Statement 7 (line ~7)
+Class	COUNT(*)
+4A	2
+4B	2</pre>
+<p>Notice that <code>COUNT(*)</code> counts rows in each group, and that the column you group by also appears in the <code>SELECT</code> list, which keeps the result readable. Change the <code>WHERE</code> condition, add an <code>AVG(Score)</code> column, or add a second table with a foreign key and practise an <code>INNER JOIN</code>.</p>
+<h3>Learn more</h3>
+<p>Read the step-by-step <a href="/learn/sql-for-2210-and-9618.html">SQL tutorial for 2210 and 9618</a> and keep the <a href="/sql-reference.html">SQL reference</a> open while you practise. To revise the pseudocode side of the course, use the <a href="/">pseudocode IDE</a> and the <a href="/learn/index.html">Learn section</a>.</p>
+  </section>
+  <div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  <footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.js"></script>

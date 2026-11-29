@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIE Pseudocode Basics: Variables, Data Types, INPUT and OUTPUT | pseudocode-web.com</title>
+  <meta name="description" content="A beginner&#x27;s guide to Cambridge 2210 and 9618 pseudocode: DECLARE, data types, constants, assignment with the arrow, INPUT and OUTPUT, with programs you can run." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/pseudocode-basics-variables-input-output.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/pseudocode-basics-variables-input-output.html" />
+  <meta property="og:title" content="CIE Pseudocode Basics: Variables, Data Types, INPUT and OUTPUT | pseudocode-web.com" />
+  <meta property="og:description" content="A beginner&#x27;s guide to Cambridge 2210 and 9618 pseudocode: DECLARE, data types, constants, assignment with the arrow, INPUT and OUTPUT, with programs you can run." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CIE Pseudocode Basics: Variables, Data Types, INPUT and OUTPUT", "description": "A beginner's guide to Cambridge 2210 and 9618 pseudocode: DECLARE, data types, constants, assignment with the arrow, INPUT and OUTPUT, with programs you can run.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/pseudocode-basics-variables-input-output.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Programming basics</p>
+<article>
+<h1>CIE Pseudocode Basics: Variables, Data Types, INPUT and OUTPUT</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Programming basics</span></div>
+<p>Every pseudocode answer you write in a Cambridge exam is built from the same small set of statements: you declare the data you need, you get values in, you work something out, and you put results out. This article walks through those building blocks for <strong>O Level 2210 (Paper 2)</strong> and <strong>AS &amp; A Level 9618 (Paper 2)</strong>. Every program below was run in the <a href="/">pseudocode IDE</a> on this site, and the output shown is exactly what the IDE produced.</p>
+<h2>Why examiners care about declarations</h2>
+<p>In the exam, a missing or wrong declaration can cost a mark even when the logic is right. A declaration tells the reader two things: the <strong>identifier</strong> (the name) and the <strong>data type</strong>. The Cambridge format is:</p>
+<pre><code>DECLARE &lt;identifier&gt; : &lt;data type&gt;</code></pre>
+<p>You can declare several identifiers of the same type on one line by separating them with commas. Choose names that describe the data. <code>TotalCost</code> is far better than <code>t</code> or <code>x</code>, because a marker can follow your logic without guessing.</p>
+<h2>The basic data types</h2>
+<table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>What it stores</th>
+<th>Example value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INTEGER</code></td>
+<td>A whole number, positive or negative</td>
+<td><code>42</code>, <code>-7</code></td>
+</tr>
+<tr>
+<td><code>REAL</code></td>
+<td>A number that can have a fractional part</td>
+<td><code>3.75</code>, <code>-0.5</code></td>
+</tr>
+<tr>
+<td><code>CHAR</code></td>
+<td>Exactly one character</td>
+<td><code>'Y'</code></td>
+</tr>
+<tr>
+<td><code>STRING</code></td>
+<td>Zero or more characters</td>
+<td><code>"Goodlands"</code></td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td>One of two values</td>
+<td><code>TRUE</code>, <code>FALSE</code></td>
+</tr>
+<tr>
+<td><code>DATE</code></td>
+<td>A calendar date (9618)</td>
+<td>a date value</td>
+</tr>
+</tbody>
+</table>
+<p>A common mistake is storing something like a phone number as an <code>INTEGER</code>. You never do arithmetic on a phone number, and it may start with 0 or a <code>+</code>, so it should be a <code>STRING</code>. Ask yourself: "Will I calculate with this?" If not, it is usually text.</p>
+<h2>Constants</h2>
+<p>A constant is a named value that never changes while the program runs. Using one makes a program easier to update: if the VAT rate changes, you edit one line instead of hunting for every <code>0.15</code>.</p>
+<pre><code>CONSTANT VatRate ← 0.15
+DECLARE Price, Vat : REAL
+Price ← 200
+Vat ← Price * VatRate
+OUTPUT &quot;VAT to pay: &quot;, Vat
+OUTPUT &quot;Total: &quot;, Price + Vat</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">VAT to pay:  30
+Total:  230</pre>
+<h2>Assignment uses an arrow</h2>
+<p>Cambridge pseudocode uses the left arrow <code>←</code> for assignment. Read it as "becomes": <code>Count ← Count + 1</code> means "Count becomes its old value plus one". The equals sign <code>=</code> is kept for comparison, which avoids the classic confusion between "set" and "test". When you type in the IDE you can use <code>&lt;-</code> instead of the arrow character; both are accepted.</p>
+<h2>Arithmetic and string operators</h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+  -  *  /</code></td>
+<td>add, subtract, multiply, divide (the result of <code>/</code> can be a decimal)</td>
+</tr>
+<tr>
+<td><code>DIV(x, y)</code></td>
+<td>integer division: how many whole times <code>y</code> goes into <code>x</code></td>
+</tr>
+<tr>
+<td><code>MOD(x, y)</code></td>
+<td>remainder after integer division</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>joins (concatenates) two strings</td>
+</tr>
+</tbody>
+</table>
+<p><code>DIV</code> and <code>MOD</code> are the pair students mix up most. Here they are converting a number of minutes into hours and minutes:</p>
+<pre><code>DECLARE TotalMinutes, Hours, Minutes : INTEGER
+OUTPUT &quot;How many minutes?&quot;
+INPUT TotalMinutes
+Hours ← DIV(TotalMinutes, 60)
+Minutes ← MOD(TotalMinutes, 60)
+OUTPUT TotalMinutes, &quot; minutes is &quot;, Hours, &quot; h &quot;, Minutes, &quot; min&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input 135:</p><pre class="pw-output">How many minutes?
+  (entered) 135
+135  minutes is  2  h  15  min</pre>
+<p>The IDE shows each value you type on a line marked <code>(entered)</code>, so you can check exactly what the program received.</p>
+<h2>INPUT and OUTPUT</h2>
+<p><code>INPUT</code> reads one value into one variable. <code>OUTPUT</code> displays one or more items; separate the items with commas. A good habit is to put a prompt before every <code>INPUT</code>, so the user knows what to type. In an exam, a prompt is often part of the mark scheme.</p>
+<pre><code>DECLARE FirstName : STRING
+DECLARE Age : INTEGER
+OUTPUT &quot;Enter your first name&quot;
+INPUT FirstName
+OUTPUT &quot;Enter your age&quot;
+INPUT Age
+OUTPUT &quot;Welcome, &quot; &amp; FirstName
+OUTPUT &quot;In five years you will be &quot;, Age + 5</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs Priya, 16:</p><pre class="pw-output">Enter your first name
+  (entered) Priya
+Enter your age
+  (entered) 16
+Welcome, Priya
+In five years you will be  21</pre>
+<p>Notice the two styles of output. <code>&amp;</code> joins two strings into one string, while a comma lists separate items. In this IDE a comma also inserts a space between items, so <code>"Age ", Age</code> displays with a gap; on paper, examiners accept either style as long as the output is clear.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> A shop sells pens at 25 rupees each. Write pseudocode that inputs the number of pens bought, calculates the cost, and gives a 10% discount when 20 or more pens are bought. Output the amount to pay. <em>(5 marks)</em></p>
+<p>A strong answer declares its variables, uses a constant for the fixed price, prompts for input, and keeps the calculation readable:</p>
+<pre><code>CONSTANT PenPrice ← 25
+DECLARE Quantity : INTEGER
+DECLARE Cost : REAL
+OUTPUT &quot;How many pens?&quot;
+INPUT Quantity
+Cost ← Quantity * PenPrice
+IF Quantity &gt;= 20 THEN
+  Cost ← Cost * 0.9
+ENDIF
+OUTPUT &quot;Amount to pay: &quot;, Cost</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input 24:</p><pre class="pw-output">How many pens?
+  (entered) 24
+Amount to pay:  540</pre>
+<p>How the marks are usually earned on a question like this:</p>
+<ol>
+<li>Input of the quantity, with a prompt.</li>
+<li>Correct calculation of the full cost.</li>
+<li>A correct condition for the discount (<code>&gt;= 20</code>, not <code>&gt; 20</code>, because the question says "20 or more").</li>
+<li>Correct discount applied (multiply by 0.9, or subtract 10%).</li>
+<li>Output of the final amount.</li>
+</ol>
+<h2>Key points to remember</h2>
+<ul>
+<li>A declaration states an identifier and a data type; constants are fixed for the whole run.</li>
+<li><code>←</code> assigns, <code>=</code> compares. Keep the two separate in your head and on paper.</li>
+<li><code>DIV</code> and <code>MOD</code> work on whole numbers: <code>DIV(17, 5)</code> is 3 and <code>MOD(17, 5)</code> is 2. Together they split a value into "how many whole groups" and "what is left over", which is why they appear in questions about time, money and digits.</li>
+<li>Every <code>INPUT</code> deserves a prompt, and every result the question asks for needs an <code>OUTPUT</code>.</li>
+<li>Identifier tables, which list each identifier with its data type and purpose, are sometimes requested in 9618 Paper 2. Practise writing one for each program you write.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>At 2210 these basics rarely appear as a question on their own; they are the marks you collect inside every longer algorithm question. At 9618 you may be asked to declare variables for a scenario or to complete an identifier table. In both, examiners are looking for meaningful names, sensible types and clearly separated input, processing and output.</p>
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><strong>Using <code>=</code> for assignment.</strong> Write <code>Total ← 0</code>, not <code>Total = 0</code>.</li>
+<li><strong>Forgetting the prompt.</strong> An <code>INPUT</code> with no message is legal, but many mark schemes reward a prompt.</li>
+<li><strong>Mixing up <code>/</code> and <code>DIV</code>.</strong> <code>7 / 2</code> gives <code>3.5</code>; <code>DIV(7, 2)</code> gives <code>3</code>.</li>
+<li><strong>Inconsistent names.</strong> In this IDE (as in most real languages) <code>Total</code> and <code>total</code> are different variables. Pick one spelling and use it everywhere.</li>
+<li><strong>Storing text as numbers.</strong> Phone numbers, ID codes and postcodes are strings.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Write pseudocode that inputs a temperature in Celsius and outputs it in Fahrenheit (F = C × 1.8 + 32).</li>
+<li>Input a number of seconds and output it as minutes and seconds using <code>DIV</code> and <code>MOD</code>.</li>
+<li>Declare suitable variables, with data types, for a student's name, their form group (one letter), their mark out of 100 and whether they passed.</li>
+</ol>
+<p><strong>Answers.</strong> (1) <code>Fahrenheit ← Celsius * 1.8 + 32</code>, with <code>REAL</code> variables. (2) <code>Minutes ← DIV(Seconds, 60)</code> and <code>Remainder ← MOD(Seconds, 60)</code>. (3) <code>STRING</code>, <code>CHAR</code>, <code>INTEGER</code>, <code>BOOLEAN</code>.</p>
+<p>When you are comfortable with these basics, move on to <a href="/learn/selection-if-case.html">IF and CASE selection</a> and then <a href="/learn/loops-for-while-repeat.html">loops</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/selection-if-case.html">IF and CASE Statements in CIE Pseudocode (2210 and 9618)</a> — IF…THEN…ELSE…ENDIF, nested IF, CASE OF…OTHERWISE…ENDCASE, Boolean operators and boundary testing.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

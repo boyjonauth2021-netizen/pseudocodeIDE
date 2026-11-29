@@ -317,13 +317,15 @@
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css"
   />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
 </head>
-<body>
+<body class="pw-tool">
+  <div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/" aria-current="page">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
   <header>
     <div class="header-titles">
       <h1>CIE Computer Science 2210 O Level / 9618 A Level Pseudocode IDE</h1>
       <p class="header-line2">By Mr Boyjonauth, Computer Science Educator, Goodlands, Mauritius</p>
-      <p class="header-line3">Tel No: +230 57155060.      Email: boyjonauth@gmail.com</p>
       <div class="subtitle">CIE 9618 style: procedures, functions, records, enumerated types, pointers (<code>^</code>), sets (SET OF / DEFINE, IN / UNION / INTERSECTION / DIFFERENCE), IF/CASE, loops, arrays, string &amp;, INPUT/OUTPUT. Type <code>:</code> after DECLARE for a data-type list. Runs in the browser.</div>
     </div>
     <a id="readmeLink" class="doc-link" href="pseudocode-reference.html" target="_blank" rel="noopener noreferrer">Reference</a>
@@ -363,21 +365,55 @@
       <div id="output" class="console"></div>
     </section>
   </main>
-  <div class="ad-slot" aria-label="Advertisement">
-    <!-- pseudocode-footer -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3635078997966836"
-         data-ad-slot="7168611717"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-      (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-  <footer class="site-foot">
-    <a href="privacy-policy.html">Privacy Policy</a> &middot; pseudocode-web.com
-  </footer>
+  <section class="pw-guide" aria-label="Guide: using the pseudocode IDE">
+<h2>How to use this pseudocode IDE</h2>
+<p>This editor runs Cambridge-style pseudocode directly in your browser, so you can check an algorithm before you write it in an exam answer for <strong>O Level 2210</strong> or <strong>AS &amp; A Level 9618</strong>. Nothing is installed and nothing you type is sent to a server.</p>
+<ol>
+<li><strong>Type or paste your program</strong> into the editor. The arrow <code>←</code> can be typed directly, or you can write <code>&lt;-</code>. Keywords such as <code>DECLARE</code>, <code>IF</code>, <code>FOR</code> and <code>ENDWHILE</code> are highlighted as you type.</li>
+<li><strong>Press Run Code.</strong> Output appears in the output panel beside (or, on a phone, below) the editor, in the order your program produces it.</li>
+<li><strong>Answer INPUT prompts.</strong> When the program reaches an <code>INPUT</code> statement, the browser shows a small box. Type the value and press OK; the value is stored in the variable named after <code>INPUT</code>.</li>
+<li><strong>Read the error message</strong> if something is wrong. The IDE reports the statement it could not understand, so check the spelling of keywords, the closing word of each block (<code>ENDIF</code>, <code>NEXT</code>, <code>ENDWHILE</code>, <code>UNTIL</code>), and that every variable was declared.</li>
+<li><strong>Use Clear Output</strong> to empty the output panel. <strong>View Examples</strong> opens the <a href="/list-pseudocodes.html">examples list</a> in a new tab, with short programs you can copy, run and modify.</li>
+</ol>
+<h3>Files in the IDE</h3>
+<p>You can practise file handling without real files. When a program opens a file <code>FOR READ</code>, the IDE asks you for the file's contents: type each line separated by commas. When a program writes to a file, the contents of that file are printed after your program finishes, so you can check exactly what was written.</p>
+<h3>Syntax notes that match the Cambridge guide</h3>
+<ul>
+<li>Declare every variable with its type, for example <code>DECLARE Total : INTEGER</code>. Arrays include their bounds: <code>DECLARE Marks : ARRAY[1:30] OF INTEGER</code>.</li>
+<li><code>IF</code> always needs <code>THEN</code>, and a block ends with <code>ENDIF</code>. A <code>CASE OF</code> block ends with <code>ENDCASE</code>.</li>
+<li>Use the built-in functions <code>MOD(x, y)</code> and <code>DIV(x, y)</code> for remainders and whole-number division.</li>
+<li>Strings use double quotes and characters use single quotes. <code>&amp;</code> joins strings.</li>
+<li>Identifiers are case-sensitive here, so <code>Total</code> and <code>total</code> are different variables. Use the same capitalisation every time.</li>
+</ul>
+<h3>A short worked example</h3>
+<p>This program reads three test marks and reports the highest. Paste it into the editor above, run it, and enter 54, 71 and 66.</p>
+<pre><code>DECLARE Mark, Highest, Count : INTEGER
+Highest ← -1
+FOR Count ← 1 TO 3
+  OUTPUT &quot;Enter mark &quot;, Count
+  INPUT Mark
+  IF Mark &gt; Highest
+    THEN
+      Highest ← Mark
+  ENDIF
+NEXT Count
+OUTPUT &quot;Highest mark: &quot;, Highest</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 54, 71, 66:</p><pre class="pw-output">Enter mark  1
+  (entered) 54
+Enter mark  2
+  (entered) 71
+Enter mark  3
+  (entered) 66
+Highest mark:  71</pre>
+<p>Starting <code>Highest</code> at -1 guarantees that the first mark replaces it, because no real mark is negative. Try changing the loop to read five marks, or add a running total so the program also prints the average.</p>
+<h3>Learn more</h3>
+<p>New to pseudocode? Start with <a href="/learn/pseudocode-basics-variables-input-output.html">variables, INPUT and OUTPUT</a>, then <a href="/learn/selection-if-case.html">selection</a> and <a href="/learn/loops-for-while-repeat.html">loops</a>. For exam algorithms, see <a href="/learn/linear-search.html">linear search</a>, <a href="/learn/bubble-sort.html">bubble sort</a> and <a href="/learn/file-handling.html">file handling</a>. The <a href="/pseudocode-reference.html">pseudocode reference</a> lists every statement, and the <a href="/list-pseudocodes.html">examples list</a> has short programs on every syllabus topic. All tutorials are in the <a href="/learn/index.html">Learn section</a>.</p>
+  </section>
+  <div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  <footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
       <ul id="typeHintMenu" class="type-hint-menu" hidden role="listbox" aria-label="Suggestions"></ul>
 
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
@@ -1113,7 +1149,7 @@
 
     function echoInputToOutput(ctx, val) {
       if (val !== undefined && val !== null) {
-        pushOutput(ctx, "  (entered) " + String(val));
+        pushOutput(ctx, "  (entered) " + formatBooleanText(val));
       }
     }
 
@@ -1225,7 +1261,12 @@
     }
 
     function normalizeLine(raw) {
-      return String(raw ?? "")
+      // Only rewrite code, never the text inside "string" or 'c' literals.
+      return transformOutsideStringLiterals(String(raw ?? ""), normalizeCodeChunk);
+    }
+
+    function normalizeCodeChunk(chunk) {
+      return chunk
         .replace(/←/g, "<-")
         .replace(/…/g, "...")
         .replace(/[–—]/g, "-")
@@ -1551,7 +1592,13 @@
       return cur;
     }
 
+    // CIE writes Boolean values as TRUE / FALSE.
+    function formatBooleanText(v) {
+      return typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v);
+    }
+
     function formatOutputAtom(v) {
+      if (typeof v === "boolean") return formatBooleanText(v);
       if (isEnumValue(v)) return String(v._value);
       if (isPointerValue(v)) {
         return v._target ? `^${v._target}` : "NIL";
@@ -1964,7 +2011,13 @@
               return parentVars[outerName];
             },
             set(v) {
-              parentVars[outerName] = v;
+              let owner = parentVars;
+              while (owner && owner !== Object.prototype &&
+                     !Object.prototype.hasOwnProperty.call(owner, outerName)) {
+                owner = Object.getPrototypeOf(owner);
+              }
+              if (!owner || owner === Object.prototype) owner = parentVars;
+              owner[outerName] = v;
             },
             enumerable: true,
             configurable: true
@@ -1999,7 +2052,33 @@
       const parentVars = ctx.vars;
       const inner = Object.create(parentVars);
       for (let pi = 0; pi < def.params.length; pi += 1) {
-        inner[def.params[pi].name] = evaluatedArgs[pi];
+        const p = def.params[pi];
+        const arg = evaluatedArgs[pi];
+        if (isByrefArgMarker(arg)) {
+          const outerName = arg.__byrefName;
+          if (p.byref) {
+            Object.defineProperty(inner, p.name, {
+              get() {
+                return parentVars[outerName];
+              },
+              set(v) {
+                let owner = parentVars;
+                while (owner && owner !== Object.prototype &&
+                       !Object.prototype.hasOwnProperty.call(owner, outerName)) {
+                  owner = Object.getPrototypeOf(owner);
+                }
+                if (!owner || owner === Object.prototype) owner = parentVars;
+                owner[outerName] = v;
+              },
+              enumerable: true,
+              configurable: true
+            });
+          } else {
+            inner[p.name] = parentVars[outerName];
+          }
+        } else {
+          inner[p.name] = arg;
+        }
       }
       const saved = ctx.vars;
       ctx.vars = inner;
@@ -2070,16 +2149,16 @@
     function applyArrayGetSyntax(s) {
       let out = s;
       for (let g = 0; g < 500; g += 1) {
-        const m = out.match(/\b([A-Za-z_][A-Za-z0-9_]*)\s*\[([^\]]*)\s*,\s*([^\]]*)\]/);
+        const m = firstMatchOutsideStrings(out, /\b([A-Za-z_][A-Za-z0-9_]*)\s*\[([^\]]*)\s*,\s*([^\]]*)\]/g);
         if (!m) break;
         const [full, nm, a, b] = m;
-        out = out.replace(full, `__AR2D_GET__("${nm}",(${a.trim()}),(${b.trim()}))`);
+        out = out.slice(0, m.index) + `__AR2D_GET__("${nm}",(${a.trim()}),(${b.trim()}))` + out.slice(m.index + full.length);
       }
       for (let g = 0; g < 500; g += 1) {
-        const m = out.match(/\b([A-Za-z_][A-Za-z0-9_]*)\s*\[([^\]]+)\]/);
+        const m = firstMatchOutsideStrings(out, /\b([A-Za-z_][A-Za-z0-9_]*)\s*\[([^\]]+)\]/g);
         if (!m) break;
         const [full, nm, a] = m;
-        out = out.replace(full, `__AR1D_GET__("${nm}",(${a.trim()}))`);
+        out = out.slice(0, m.index) + `__AR1D_GET__("${nm}",(${a.trim()}))` + out.slice(m.index + full.length);
       }
       return out;
     }
@@ -2129,6 +2208,42 @@
       return parts.join("");
     }
 
+    function stringLiteralRanges(s) {
+      const re = /"([^"\\]|\\.)*"|'([^'\\]|\\.)*'/g;
+      const ranges = [];
+      let m;
+      while ((m = re.exec(s)) !== null) {
+        ranges.push([m.index, m.index + m[0].length]);
+      }
+      return ranges;
+    }
+
+    function isInsideStringRange(ranges, pos) {
+      for (const [a, b] of ranges) {
+        if (pos > a && pos < b) return true;
+      }
+      return false;
+    }
+
+    function isStringRangeStart(ranges, pos) {
+      for (const [a] of ranges) {
+        if (pos === a) return true;
+      }
+      return false;
+    }
+
+    // First regex match whose start is not inside a string literal (re must have the g flag).
+    function firstMatchOutsideStrings(s, re) {
+      const ranges = stringLiteralRanges(s);
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(s)) !== null) {
+        if (!isInsideStringRange(ranges, m.index) && !isStringRangeStart(ranges, m.index)) return m;
+        re.lastIndex = m.index + 1;
+      }
+      return null;
+    }
+
     function applyRecordIdentChain(s) {
       return transformOutsideStringLiterals(s, (chunk) =>
         chunk.replace(
@@ -2144,10 +2259,162 @@
       );
     }
 
+    // ---- Infix MOD / DIV (CIE: "x MOD y", "x DIV y") ----
+    // Rewrites each infix use into the existing __MOD__/__DIV__ functions, with the same precedence as * and /
+    // and left-to-right associativity. Function forms MOD(x, y) / DIV(x, y) are left for the normal translation.
+    function infixIsIdentChar(ch) {
+      return /[A-Za-z0-9_.]/.test(ch || "");
+    }
+    const INFIX_KEYWORDS = /^(AND|OR|NOT|MOD|DIV|IN|THEN|DO|TO|STEP|UNTIL|RETURN|OUTPUT|UNION|INTERSECTION|DIFFERENCE)$/i;
+
+    function infixRangeContaining(ranges, pos) {
+      for (const r of ranges) {
+        if (pos >= r[0] && pos < r[1]) return r;
+      }
+      return null;
+    }
+
+    function infixPrimaryStartBack(s, end, ranges) {
+      let i = end - 1;
+      while (i >= 0 && /\s/.test(s[i])) i -= 1;
+      if (i < 0) return -1;
+      const lit = infixRangeContaining(ranges, i);
+      if (lit) return lit[0];
+      const ch = s[i];
+      if (ch === ")" || ch === "]") {
+        let depth = 0;
+        let j = i;
+        for (; j >= 0; j -= 1) {
+          const r = infixRangeContaining(ranges, j);
+          if (r) {
+            j = r[0];
+            continue;
+          }
+          const c = s[j];
+          if (c === ")" || c === "]") depth += 1;
+          else if (c === "(" || c === "[") {
+            depth -= 1;
+            if (depth === 0) break;
+          }
+        }
+        if (j < 0) return -1;
+        let k = j - 1;
+        while (k >= 0 && infixIsIdentChar(s[k])) k -= 1;
+        return k + 1;
+      }
+      if (infixIsIdentChar(ch)) {
+        let k = i;
+        while (k >= 0 && infixIsIdentChar(s[k])) k -= 1;
+        const word = s.slice(k + 1, i + 1);
+        if (INFIX_KEYWORDS.test(word)) return -1;
+        return k + 1;
+      }
+      return -1;
+    }
+
+    function infixLeftOperandStart(s, end, ranges) {
+      let pos = end;
+      for (let guard = 0; guard < 200; guard += 1) {
+        const start = infixPrimaryStartBack(s, pos, ranges);
+        if (start < 0) return -1;
+        let q = start - 1;
+        while (q >= 0 && /\s/.test(s[q])) q -= 1;
+        if (q >= 0 && (s[q] === "*" || s[q] === "/" || s[q] === "%") && !infixRangeContaining(ranges, q)) {
+          pos = q;
+          continue;
+        }
+        return start;
+      }
+      return -1;
+    }
+
+    function infixMatchForward(s, open, ranges) {
+      let depth = 0;
+      for (let j = open; j < s.length; j += 1) {
+        const r = infixRangeContaining(ranges, j);
+        if (r) {
+          j = r[1] - 1;
+          continue;
+        }
+        const c = s[j];
+        if (c === "(" || c === "[") depth += 1;
+        else if (c === ")" || c === "]") {
+          depth -= 1;
+          if (depth === 0) return j;
+        }
+      }
+      return -1;
+    }
+
+    function infixRightOperandEnd(s, start, ranges) {
+      let i = start;
+      while (i < s.length && /\s/.test(s[i])) i += 1;
+      if (s[i] === "-" || s[i] === "+") {
+        i += 1;
+        while (i < s.length && /\s/.test(s[i])) i += 1;
+      }
+      if (i >= s.length) return -1;
+      const lit = infixRangeContaining(ranges, i);
+      if (lit) return lit[1];
+      if (s[i] === "(") {
+        const close = infixMatchForward(s, i, ranges);
+        return close < 0 ? -1 : close + 1;
+      }
+      if (infixIsIdentChar(s[i])) {
+        let k = i;
+        while (k < s.length && infixIsIdentChar(s[k])) k += 1;
+        if (INFIX_KEYWORDS.test(s.slice(i, k))) return -1;
+        let m = k;
+        while (m < s.length && /\s/.test(s[m])) m += 1;
+        if (s[m] === "(" || s[m] === "[") {
+          const close = infixMatchForward(s, m, ranges);
+          return close < 0 ? -1 : close + 1;
+        }
+        return k;
+      }
+      return -1;
+    }
+
+    function rewriteInfixModDiv(expr) {
+      let s = expr;
+      for (let guard = 0; guard < 200; guard += 1) {
+        const ranges = stringLiteralRanges(s);
+        const re = /\b(MOD|DIV)\b/gi;
+        let m;
+        let found = null;
+        while ((m = re.exec(s)) !== null) {
+          if (infixRangeContaining(ranges, m.index)) continue;
+          let p = m.index - 1;
+          while (p >= 0 && /\s/.test(s[p])) p -= 1;
+          if (p < 0) continue;
+          const pc = s[p];
+          const pLit = infixRangeContaining(ranges, p);
+          if (!(pLit || infixIsIdentChar(pc) || pc === ")" || pc === "]")) continue;
+          if (!pLit && infixIsIdentChar(pc)) {
+            let k = p;
+            while (k >= 0 && infixIsIdentChar(s[k])) k -= 1;
+            if (INFIX_KEYWORDS.test(s.slice(k + 1, p + 1))) continue;
+          }
+          found = { index: m.index, len: m[0].length, op: m[1].toUpperCase(), leftEnd: p + 1 };
+          break;
+        }
+        if (!found) return s;
+        const L = infixLeftOperandStart(s, found.leftEnd, ranges);
+        const R = infixRightOperandEnd(s, found.index + found.len, ranges);
+        if (L < 0 || R < 0) return s;
+        const left = s.slice(L, found.leftEnd).trim();
+        const right = s.slice(found.index + found.len, R).trim();
+        const fn = found.op === "MOD" ? "__MOD__" : "__DIV__";
+        s = s.slice(0, L) + `${fn}(${left},${right})` + s.slice(R);
+      }
+      return s;
+    }
+
     function translateExpression(expr) {
       let out = normalizeLine(expr);
-      out = out.replace(/<>/g, "!=");
-      out = out.replace(/(?<![<>!=])=(?![=])/g, "==");
+      out = transformOutsideStringLiterals(out, (chunk) =>
+        chunk.replace(/<>/g, "!=").replace(/(?<![<>!=])=(?![=])/g, "==")
+      );
       // Pointer dereference: Ident^  (after identifier, before other ops)
       out = transformOutsideStringLiterals(out, (chunk) =>
         chunk.replace(/\b([A-Za-z_][A-Za-z0-9_]*)\^/g, "__DEREF__($1)")
@@ -2158,10 +2425,19 @@
       );
       // Set membership: x IN setVar
       // Quoted / numeric left operands (safe on full string — quotes delimit the left atom).
-      out = out.replace(
-        /((?:'[^']*'|"[^"]*"|-?\d+(?:\.\d+)?))\s+IN\s+([A-Za-z_][A-Za-z0-9_]*)\b/gi,
-        "__SET_HAS__($2,$1)"
-      );
+      {
+        const inRanges = stringLiteralRanges(out);
+        out = out.replace(
+          /((?:'[^']*'|"[^"]*"|-?\d+(?:\.\d+)?))\s+IN\s+([A-Za-z_][A-Za-z0-9_]*)\b/gi,
+          (full, left, setName, offset) => {
+            const quoted = left[0] === '"' || left[0] === "'";
+            if (isInsideStringRange(inRanges, offset)) return full;
+            if (!quoted && isStringRangeStart(inRanges, offset)) return full;
+            if (isInsideStringRange(inRanges, offset + left.length)) return full;
+            return `__SET_HAS__(${setName},${left})`;
+          }
+        );
+      }
       // Identifier IN set — only outside string literals (avoids "Later in the year").
       out = transformOutsideStringLiterals(out, (chunk) =>
         chunk.replace(
@@ -2174,53 +2450,138 @@
       out = applyArrayGetSyntax(out);
       out = applyArrayOfRecordGetSyntax(out);
       out = applyRecordIdentChain(out);
-      out = out.replace(/\bDIV\b/gi, "__DIV__");
-      out = out.replace(/\bMOD\b/gi, "__MOD__");
-      out = out.replace(/\bAND\b/gi, "&&");
-      out = out.replace(/\bOR\b/gi, "||");
-      out = out.replace(/\bNOT\b/gi, "!");
-      out = out.replace(/\bTRUE\b/gi, "true");
-      out = out.replace(/\bFALSE\b/gi, "false");
-      out = out.replace(/\bLENGTH\s*\(/gi, "__LENGTH__(");
-      out = out.replace(/\bLEFT\s*\(/gi, "__LEFT__(");
-      out = out.replace(/\bRIGHT\s*\(/gi, "__RIGHT__(");
-      out = out.replace(/\bSUBSTRING\s*\(/gi, "__MID__(");
-      out = out.replace(/\bMID\s*\(/gi, "__MID__(");
-      out = out.replace(/\bINT\s*\(/gi, "__INT__(");
-      out = out.replace(/\bASC\s*\(/gi, "__ASC__(");
-      out = out.replace(/\bCHR\s*\(/gi, "__CHR__(");
-      out = out.replace(/\bSQUAREROOT\s*\(/gi, "__SQRT__(");
-      out = out.replace(/\bRANDOM\s*\(/gi, "__RANDOM__(");
-      out = out.replace(/\bROUND\s*\(/gi, "__ROUND__(");
-      out = out.replace(/\bRND\s*\(/gi, "__RND__(");
-      out = out.replace(/\bEOF\s*\(/gi, "__EOF__(");
-      out = out.replace(/\bRAND\s*\(/gi, "__RAND__(");
-      out = out.replace(/\bIS_NUM\s*\(/gi, "__IS_NUM__(");
-      out = out.replace(/\bNUM_TO_STR\s*\(/gi, "__NUM_TO_STR__(");
-      out = out.replace(/\bSTR_TO_NUM\s*\(/gi, "__STR_TO_NUM__(");
-      out = out.replace(/\bTO_UPPER\s*\(/gi, "__TO_UPPER__(");
-      out = out.replace(/\bTO_LOWER\s*\(/gi, "__TO_LOWER__(");
-      out = out.replace(/\bUCASE\s*\(/gi, "__TO_UPPER__(");
-      out = out.replace(/\bLCASE\s*\(/gi, "__TO_LOWER__(");
-      out = out.replace(/ & /g, " + ");
+      out = rewriteInfixModDiv(out);
+      out = transformOutsideStringLiterals(out, (chunk) =>
+        chunk
+          .replace(/\bDIV\b/gi, "__DIV__")
+          .replace(/\bMOD\b/gi, "__MOD__")
+          .replace(/\bAND\b/gi, "&&")
+          .replace(/\bOR\b/gi, "||")
+          .replace(/\bNOT\b/gi, "!")
+          .replace(/\bTRUE\b/gi, "true")
+          .replace(/\bFALSE\b/gi, "false")
+          .replace(/\bLENGTH\s*\(/gi, "__LENGTH__(")
+          .replace(/\bLEFT\s*\(/gi, "__LEFT__(")
+          .replace(/\bRIGHT\s*\(/gi, "__RIGHT__(")
+          .replace(/\bSUBSTRING\s*\(/gi, "__MID__(")
+          .replace(/\bMID\s*\(/gi, "__MID__(")
+          .replace(/\bINT\s*\(/gi, "__INT__(")
+          .replace(/\bASC\s*\(/gi, "__ASC__(")
+          .replace(/\bCHR\s*\(/gi, "__CHR__(")
+          .replace(/\bSQUAREROOT\s*\(/gi, "__SQRT__(")
+          .replace(/\bRANDOM\s*\(/gi, "__RANDOM__(")
+          .replace(/\bROUND\s*\(/gi, "__ROUND__(")
+          .replace(/\bRND\s*\(/gi, "__RND__(")
+          .replace(/\bEOF\s*\(/gi, "__EOF__(")
+          .replace(/\bRAND\s*\(/gi, "__RAND__(")
+          .replace(/\bIS_NUM\s*\(/gi, "__IS_NUM__(")
+          .replace(/\bNUM_TO_STR\s*\(/gi, "__NUM_TO_STR__(")
+          .replace(/\bSTR_TO_NUM\s*\(/gi, "__STR_TO_NUM__(")
+          .replace(/\bTO_UPPER\s*\(/gi, "__TO_UPPER__(")
+          .replace(/\bTO_LOWER\s*\(/gi, "__TO_LOWER__(")
+          .replace(/\bUCASE\s*\(/gi, "__TO_UPPER__(")
+          .replace(/\bLCASE\s*\(/gi, "__TO_LOWER__(")
+          .replace(/ & /g, " + ")
+      );
       // Enum ordinal arithmetic: value + n / value - n (also works after __DEREF__)
+      // Skipped when the operand is already bound to an operator on its left ("A - B + 1", "A * B + 1",
+      // "X / A - 1", "-A + 1"), so ordinary arithmetic keeps CIE left-to-right order: (A - B) + 1.
+      const enumOperandIsFree = (text, offset) => {
+        let p = offset - 1;
+        while (p >= 0 && /\s/.test(text[p])) p -= 1;
+        return !(p >= 0 && /[-*/%]/.test(text[p]));
+      };
       out = transformOutsideStringLiterals(out, (chunk) =>
         chunk
           .replace(
             /((?:__DEREF__\([^)]+\)|[A-Za-z_][A-Za-z0-9_]*))\s*\+\s*(-?\d+)/g,
-            "__ENUM_ADD__($1,$2)"
+            (full, a, n, offset, text) =>
+              enumOperandIsFree(text, offset) ? `__ENUM_ADD__(${a},${n})` : full
           )
           .replace(
             /((?:__DEREF__\([^)]+\)|[A-Za-z_][A-Za-z0-9_]*))\s*-\s*(-?\d+)/g,
-            "__ENUM_SUB__($1,$2)"
+            (full, a, n, offset, text) =>
+              enumOperandIsFree(text, offset) ? `__ENUM_SUB__(${a},${n})` : full
           )
       );
       return out;
     }
 
+    function isByrefArgMarker(v) {
+      return Boolean(v && typeof v === "object" && typeof v.__byrefName === "string" && v.__byrefMarker === true);
+    }
+
+    function variableExistsInScope(ctx, name) {
+      let cur = ctx.vars;
+      while (cur && cur !== Object.prototype) {
+        if (Object.prototype.hasOwnProperty.call(cur, name)) return true;
+        cur = Object.getPrototypeOf(cur);
+      }
+      return false;
+    }
+
+    // For calls to user FUNCTIONs that have BYREF parameters, pass a reference marker instead of the value
+    // when the argument in that position is a plain variable name (CIE: BYREF needs a variable).
+    function markByrefFunctionArgs(js, ctx) {
+      const fns = ctx.defs && ctx.defs.functions;
+      if (!fns) return js;
+      const names = Object.keys(fns).filter((n) => fns[n].params.some((p) => p.byref));
+      if (!names.length) return js;
+      let s = js;
+      for (const name of names) {
+        const byrefPositions = fns[name].params.map((p, i) => (p.byref ? i : -1)).filter((i) => i >= 0);
+        const re = new RegExp(`(^|[^A-Za-z0-9_."'])(${name})\\s*\\(`, "g");
+        const opens = [];
+        let ranges = stringLiteralRanges(s);
+        let m;
+        while ((m = re.exec(s)) !== null) {
+          const nameStart = m.index + m[1].length;
+          if (infixRangeContaining(ranges, nameStart)) continue;
+          opens.push(m.index + m[0].length - 1);
+          re.lastIndex = m.index + m[0].length;
+        }
+        for (let oi = opens.length - 1; oi >= 0; oi -= 1) {
+          ranges = stringLiteralRanges(s);
+          const open = opens[oi];
+          const close = infixMatchForward(s, open, ranges);
+          if (close < 0) continue;
+          const parts = [];
+          let depth = 0;
+          let last = open + 1;
+          for (let j = open + 1; j < close; j += 1) {
+            const r = infixRangeContaining(ranges, j);
+            if (r) {
+              j = r[1] - 1;
+              continue;
+            }
+            const c = s[j];
+            if (c === "(" || c === "[") depth += 1;
+            else if (c === ")" || c === "]") depth -= 1;
+            else if (c === "," && depth === 0) {
+              parts.push(s.slice(last, j));
+              last = j + 1;
+            }
+          }
+          parts.push(s.slice(last, close));
+          let changed = false;
+          for (const pos of byrefPositions) {
+            if (pos >= parts.length) continue;
+            const a = parts[pos].trim();
+            if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(a) && a !== "true" && a !== "false" &&
+                variableExistsInScope(ctx, a)) {
+              parts[pos] = `__BYREF_ARG__("${a}")`;
+              changed = true;
+            }
+          }
+          if (changed) s = s.slice(0, open + 1) + parts.join(",") + s.slice(close);
+        }
+      }
+      return s;
+    }
+
     function evalExpression(expr, ctx, extraVars) {
       const vars = { ...collectVarsForEval(ctx), ...(extraVars || {}) };
-      const jsExpr = translateExpression(expr);
+      const jsExpr = markByrefFunctionArgs(translateExpression(expr), ctx);
       const names = Object.keys(vars);
       const values = names.map((k) => vars[k]);
       try {
@@ -2258,6 +2619,7 @@
           "__SET_UNION__",
           "__SET_INTERSECT__",
           "__SET_DIFF__",
+          "__BYREF_ARG__",
           `return (${jsExpr});`
         )(
           ...values,
@@ -2407,7 +2769,8 @@
           },
           setUnion,
           setIntersection,
-          setDifference
+          setDifference,
+          (name) => ({ __byrefMarker: true, __byrefName: String(name) })
         );
       } catch (error) {
         throw new Error(`Invalid expression: ${expr}`);
@@ -2422,14 +2785,37 @@
       }
     }
 
+    // True when line t starts with keyword token as a whole word, so identifiers such as NextValue,
+    // NextIndex, Repeats or EndIfCount are not mistaken for NEXT, REPEAT or ENDIF.
+    function startsWithKeyword(t, token) {
+      if (!t.startsWith(token)) return false;
+      if (token.endsWith(" ")) return true;
+      const next = t.charAt(token.length);
+      return next === "" || !/[A-Za-z0-9_]/.test(next);
+    }
+
+    // Assignment scoping (CIE): a name declared in the current subroutine (local or parameter) is updated
+    // there; otherwise, if it is a global variable, the global is updated; otherwise it is created in the
+    // current scope (previous behaviour for undeclared names, so recursion temporaries stay separate).
+    function scopeForAssignment(ctx, name) {
+      const own = Object.prototype.hasOwnProperty;
+      if (own.call(ctx.vars, name)) return ctx.vars;
+      if (ctx.globals && ctx.globals !== ctx.vars && own.call(ctx.globals, name)) return ctx.globals;
+      return ctx.vars;
+    }
+
+    function assignVariable(ctx, name, value) {
+      scopeForAssignment(ctx, name)[name] = value;
+    }
+
     function findPaired(lines, startIndex, startToken, endToken) {
       let depth = 0;
       const st = startToken.toUpperCase();
       const en = endToken.toUpperCase();
       for (let i = startIndex; i < lines.length; i += 1) {
         const t = normalizeLine(lines[i]).trim().toUpperCase();
-        if (t.startsWith(st)) depth += 1;
-        if (t.startsWith(en)) {
+        if (startsWithKeyword(t, st)) depth += 1;
+        if (startsWithKeyword(t, en)) {
           depth -= 1;
           if (depth === 0) return i;
         }
@@ -2568,7 +2954,7 @@
             }
             {
               const val = tokenizeValue(readNextInputValue(part, ctx));
-              ctx.vars[part] = val;
+              assignVariable(ctx, part, val);
               echoInputToOutput(ctx, val);
             }
           }
@@ -2576,7 +2962,7 @@
           continue;
         }
 
-        if (upper.startsWith("CLOSEFILE")) {
+        if (startsWithKeyword(upper, "CLOSEFILE")) {
           i += 1;
           continue;
         }
@@ -2620,7 +3006,7 @@
           if (pos >= lines.length) {
             throw new Error(`READFILE past end of file: ${name}`);
           }
-          ctx.vars[varName] = lines[pos];
+          assignVariable(ctx, varName, lines[pos]);
           ctx.fileReadCursors[name] = pos + 1;
           i += 1;
           continue;
@@ -2640,7 +3026,7 @@
             ctx.writeOrder.push(name);
           }
           const val = evalExpression(expr, ctx);
-          ctx.filesWrite[name].push(String(val ?? ""));
+          ctx.filesWrite[name].push(formatBooleanText(val ?? ""));
           i += 1;
           continue;
         }
@@ -2678,7 +3064,24 @@
             let thisCaseMatch = false;
             for (const option of options) {
               const rangeMatch = option.match(/^(.+)\.\.\.(.+)$/);
-              if (rangeMatch) {
+              // CIE range label:  lower TO upper  (numbers or characters, inclusive)
+              const toMatch = rangeMatch ? null : firstMatchOutsideStrings(option, /\s+TO\s+/gi);
+              if (toMatch) {
+                const lo = evalExpression(option.slice(0, toMatch.index).trim(), ctx);
+                const hi = evalExpression(option.slice(toMatch.index + toMatch[0].length).trim(), ctx);
+                let inRange = false;
+                if (typeof lo === "number" && typeof hi === "number") {
+                  const cv = Number(caseValue);
+                  inRange = cv >= lo && cv <= hi;
+                } else {
+                  const cv = String(caseValue);
+                  inRange = cv >= String(lo) && cv <= String(hi);
+                }
+                if (inRange) {
+                  thisCaseMatch = true;
+                  break;
+                }
+              } else if (rangeMatch) {
                 const lo = Number(evalExpression(rangeMatch[1].trim(), ctx));
                 const hi = Number(evalExpression(rangeMatch[2].trim(), ctx));
                 const cv = Number(caseValue);
@@ -2794,7 +3197,7 @@
           continue;
         }
 
-        if (upper.startsWith("REPEAT")) {
+        if (startsWithKeyword(upper, "REPEAT")) {
           const endIndex = findPaired(lines, i, "REPEAT", "UNTIL ");
           if (endIndex === -1) throw new Error("Missing UNTIL condition");
           const untilLine = lines[endIndex].trim();
@@ -2882,7 +3285,7 @@
             throw new Error(`Cannot assign through pointer: ${derefAssign[1]}`);
           }
           const ev = evalExpression(derefAssign[2], ctx);
-          ctx.vars[ptr._target] = deepCloneValue(ev);
+          assignVariable(ctx, ptr._target, deepCloneValue(ev));
           i += 1;
           continue;
         }
@@ -2893,14 +3296,15 @@
           let rhs = expr.trim();
           // ptr ← ^var  (keep as expression; translateExpression handles ^var)
           const ev = evalExpression(rhs, ctx);
+          const targetScope = scopeForAssignment(ctx, varName);
           if (isPointerValue(ev)) {
             // Preserve pointer type from declared variable if present
-            const existing = Object.prototype.hasOwnProperty.call(ctx.vars, varName)
-              ? ctx.vars[varName]
+            const existing = Object.prototype.hasOwnProperty.call(targetScope, varName)
+              ? targetScope[varName]
               : null;
             const pType =
               existing && isPointerValue(existing) ? existing._type : ev._type;
-            ctx.vars[varName] = {
+            targetScope[varName] = {
               _pointer: true,
               _type: pType,
               _target: ev._target
@@ -2910,9 +3314,9 @@
             isEnumValue(ev) ||
             isSetValue(ev)
           ) {
-            ctx.vars[varName] = deepCloneValue(ev);
+            targetScope[varName] = deepCloneValue(ev);
           } else {
-            ctx.vars[varName] = ev;
+            targetScope[varName] = ev;
           }
           i += 1;
           continue;
@@ -2931,6 +3335,7 @@
         defs: { procedures, functions, types, enumLiterals },
         output: []
       };
+      ctx.globals = ctx.vars;
       initSimulatedFilesFromSource(source, ctx);
       try {
         executeBlock(mainLines, 0, mainLines.length - 1, ctx);

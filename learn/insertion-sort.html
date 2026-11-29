@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insertion Sort in Pseudocode for 9618 Paper 2 | pseudocode-web.com</title>
+  <meta name="description" content="Insertion sort explained for Cambridge 9618: shifting items to make space, full pseudocode tested in the IDE, a trace table, and how it compares with bubble sort." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/insertion-sort.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/insertion-sort.html" />
+  <meta property="og:title" content="Insertion Sort in Pseudocode for 9618 Paper 2 | pseudocode-web.com" />
+  <meta property="og:description" content="Insertion sort explained for Cambridge 9618: shifting items to make space, full pseudocode tested in the IDE, a trace table, and how it compares with bubble sort." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Insertion Sort in Pseudocode for 9618 Paper 2", "description": "Insertion sort explained for Cambridge 9618: shifting items to make space, full pseudocode tested in the IDE, a trace table, and how it compares with bubble sort.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/insertion-sort.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Sorting</p>
+<article>
+<h1>Insertion Sort in Pseudocode for 9618 Paper 2</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>AS &amp; A Level 9618</span><span>Sorting</span></div>
+<p><strong>Insertion sort</strong> builds a sorted list one item at a time, in the same way many people sort a hand of playing cards: pick up the next card and slide it left until it sits in the right place among the cards already sorted. It is one of the two sorting algorithms in the 9618 syllabus, alongside <a href="/learn/bubble-sort.html">bubble sort</a>, and it is a favourite for "complete the algorithm" and trace-table questions.</p>
+<h2>The idea</h2>
+<p>The list is treated as two parts:</p>
+<ul>
+<li>a <strong>sorted part</strong> on the left, which starts as just the first item;</li>
+<li>an <strong>unsorted part</strong> on the right.</li>
+</ul>
+<p>On each pass, the first item of the unsorted part (the "key" item) is copied into a temporary variable. Larger items in the sorted part are shifted one place to the right to make a gap, and the key item is dropped into the gap.</p>
+<h2>Pseudocode</h2>
+<pre><code>DECLARE Data : ARRAY[1:7] OF INTEGER
+DECLARE Pass, Position, ItemToInsert : INTEGER
+DECLARE Done : BOOLEAN
+Data[1] ← 29
+Data[2] ← 12
+Data[3] ← 45
+Data[4] ← 8
+Data[5] ← 33
+Data[6] ← 19
+Data[7] ← 50
+FOR Pass ← 2 TO 7
+  ItemToInsert ← Data[Pass]
+  Position ← Pass - 1
+  Done ← FALSE
+  WHILE (Position &gt;= 1) AND (Done = FALSE) DO
+    IF Data[Position] &gt; ItemToInsert
+      THEN
+        Data[Position + 1] ← Data[Position]
+        Position ← Position - 1
+      ELSE
+        Done ← TRUE
+    ENDIF
+  ENDWHILE
+  Data[Position + 1] ← ItemToInsert
+NEXT Pass
+FOR Pass ← 1 TO 7
+  OUTPUT Data[Pass]
+NEXT Pass</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">8
+12
+19
+29
+33
+45
+50</pre>
+<h3>Why use the <code>Done</code> flag?</h3>
+<p>Many textbooks write the inner loop condition as <code>(Position &gt;= 1) AND (Data[Position] &gt; ItemToInsert)</code>. In some languages the second part is still evaluated when <code>Position</code> is 0, which reads outside the array. Using a flag keeps every array access safely inside the bounds, and examiners accept either form as long as the logic is correct.</p>
+<h2>Trace table</h2>
+<p>Starting list: 29, 12, 45, 8, 33, 19, 50</p>
+<table>
+<thead>
+<tr>
+<th>Pass</th>
+<th>ItemToInsert</th>
+<th>Items shifted right</th>
+<th>List after the pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>12</td>
+<td>29</td>
+<td>12, 29, 45, 8, 33, 19, 50</td>
+</tr>
+<tr>
+<td>3</td>
+<td>45</td>
+<td>none</td>
+<td>12, 29, 45, 8, 33, 19, 50</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>45, 29, 12</td>
+<td>8, 12, 29, 45, 33, 19, 50</td>
+</tr>
+<tr>
+<td>5</td>
+<td>33</td>
+<td>45</td>
+<td>8, 12, 29, 33, 45, 19, 50</td>
+</tr>
+<tr>
+<td>6</td>
+<td>19</td>
+<td>45, 33, 29</td>
+<td>8, 12, 19, 29, 33, 45, 50</td>
+</tr>
+<tr>
+<td>7</td>
+<td>50</td>
+<td>none</td>
+<td>8, 12, 19, 29, 33, 45, 50</td>
+</tr>
+</tbody>
+</table>
+<p>Look at passes 3 and 7: the item is already larger than everything before it, so the inner loop stops after a single comparison. This is why insertion sort is very fast on data that is nearly sorted.</p>
+<h2>As a procedure with an array parameter</h2>
+<pre><code>PROCEDURE InsertionSort(BYREF Items : ARRAY OF STRING, Count : INTEGER)
+  DECLARE Pass, Position : INTEGER
+  DECLARE Key : STRING
+  DECLARE Done : BOOLEAN
+  FOR Pass ← 2 TO Count
+    Key ← Items[Pass]
+    Position ← Pass - 1
+    Done ← FALSE
+    WHILE (Position &gt;= 1) AND (Done = FALSE) DO
+      IF Items[Position] &gt; Key
+        THEN
+          Items[Position + 1] ← Items[Position]
+          Position ← Position - 1
+        ELSE
+          Done ← TRUE
+      ENDIF
+    ENDWHILE
+    Items[Position + 1] ← Key
+  NEXT Pass
+ENDPROCEDURE
+DECLARE Fruit : ARRAY[1:5] OF STRING
+DECLARE Index : INTEGER
+Fruit[1] ← &quot;mango&quot;
+Fruit[2] ← &quot;banana&quot;
+Fruit[3] ← &quot;pawpaw&quot;
+Fruit[4] ← &quot;lychee&quot;
+Fruit[5] ← &quot;guava&quot;
+CALL InsertionSort(Fruit, 5)
+FOR Index ← 1 TO 5
+  OUTPUT Index, &quot;. &quot;, Fruit[Index]
+NEXT Index</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">1 .  banana
+2 .  guava
+3 .  lychee
+4 .  mango
+5 .  pawpaw</pre>
+<p>The array is passed <code>BYREF</code> so that the procedure sorts the caller's array rather than a copy.</p>
+<h2>Insertion sort compared with bubble sort</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Bubble sort</th>
+<th>Insertion sort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic action</td>
+<td>swap neighbours</td>
+<td>shift items right, then insert</td>
+</tr>
+<tr>
+<td>Worst case (reverse order)</td>
+<td>about n²/2 comparisons</td>
+<td>about n²/2 comparisons</td>
+</tr>
+<tr>
+<td>Already sorted list</td>
+<td>n-1 comparisons with a swap flag</td>
+<td>n-1 comparisons</td>
+</tr>
+<tr>
+<td>Data moves</td>
+<td>three assignments per swap</td>
+<td>one assignment per shift</td>
+</tr>
+<tr>
+<td>Typical speed in practice</td>
+<td>slower</td>
+<td>faster</td>
+</tr>
+</tbody>
+</table>
+<p>Both are simple and sort the array in place. For large data sets, faster algorithms exist, but they are outside the 9618 syllabus.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> The array <code>Data</code> contains 12, 29, 45, 8. State the contents of the array after the pass that inserts the value 8, and the number of items that were shifted. <em>(2 marks)</em></p>
+<p><strong>Answer.</strong> 8, 12, 29, 45. Three items (45, 29 and 12) were each shifted one place to the right before 8 was inserted at position 1.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. In an insertion sort, which part of the list is sorted after the first k passes?</strong>
+The first k + 1 elements are in order relative to each other, although later items may still need to be inserted between them.</p>
+<p><strong>2. Why does insertion sort perform well on data that is almost sorted?</strong>
+Each new item only moves a short distance, so the inner loop stops after very few comparisons. On a fully sorted list each pass makes just one comparison.</p>
+<p><strong>3. Why must the item being inserted be copied into a separate variable first?</strong>
+Shifting larger items one place to the right overwrites its original position. The copy keeps its value so it can be written into the gap.</p>
+<p><strong>4. Compared with bubble sort, what does insertion sort do instead of repeated swaps?</strong>
+It shifts items along and writes the inserted item once, which usually means fewer assignments.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>The outer loop starts at the second item; the first item alone is already sorted.</li>
+<li>Store the item being inserted before shifting anything.</li>
+<li>Shift larger items one place to the right, then insert into the gap at <code>Position + 1</code>.</li>
+<li>Already-sorted data needs only one comparison per pass, so insertion sort is fast on nearly sorted lists.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>9618 Paper 2 often asks you to complete an insertion sort algorithm with missing lines, to state the contents of the array after a particular pass, or to explain which of two sorts would be more efficient for given data. In Paper 4 you may have to implement it in Python and test it. A clear trace table, with one row per pass and the shifted items listed, is the best way to show your working.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Starting the outer loop at 1. The first item on its own is already a sorted list, so the outer loop starts at 2.</li>
+<li>Forgetting to store the key item in a temporary variable before shifting, so it is overwritten.</li>
+<li>Inserting at <code>Data[Position]</code> instead of <code>Data[Position + 1]</code>. When the loop stops, <code>Position</code> points to the item that is smaller than the key, so the gap is one to the right of it.</li>
+<li>Not decreasing <code>Position</code>, so the inner loop never ends.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Trace an insertion sort on 6, 2, 9, 1, 5 and show the list after each pass.</li>
+<li>Change the procedure so it sorts integers in descending order.</li>
+<li>Explain why insertion sort is efficient for a list that is already in order.</li>
+</ol>
+<p>Once your data is sorted, you can search it with <a href="/learn/binary-search.html">binary search</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/bubble-sort.html">Bubble Sort in Pseudocode, with an Early-Exit Flag</a> — Comparing neighbours, swapping with a temporary variable, shrinking each pass and stopping early when no swaps occur.</li><li><a href="/learn/two-dimensional-arrays.html">2D Arrays in Pseudocode: Rows, Columns, Totals and Searching</a> — ARRAY[1:rows, 1:columns], nested FOR loops, row totals, column totals, searching a grid and parallel 1D arrays.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linear Search in Pseudocode, with a Trace Table | pseudocode-web.com</title>
+  <meta name="description" content="Learn the linear search algorithm for Cambridge 2210 and 9618: a full pseudocode solution with a flag, a function version, a trace table and exam tips." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/linear-search.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/linear-search.html" />
+  <meta property="og:title" content="Linear Search in Pseudocode, with a Trace Table | pseudocode-web.com" />
+  <meta property="og:description" content="Learn the linear search algorithm for Cambridge 2210 and 9618: a full pseudocode solution with a flag, a function version, a trace table and exam tips." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Linear Search in Pseudocode, with a Trace Table", "description": "Learn the linear search algorithm for Cambridge 2210 and 9618: a full pseudocode solution with a flag, a function version, a trace table and exam tips.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/linear-search.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Searching</p>
+<article>
+<h1>Linear Search in Pseudocode, with a Trace Table</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Searching</span></div>
+<p>A <strong>linear search</strong> checks the items in a list one at a time, from the first to the last, until it finds the value it is looking for or runs out of items. It is the simplest search algorithm and one of the standard methods named in the 2210 syllabus. In 9618 you need it as a baseline to compare against <a href="/learn/binary-search.html">binary search</a>.</p>
+<p>Its big advantage is that the data does <strong>not</strong> need to be sorted. Its disadvantage is speed: in the worst case it looks at every item, so searching 10,000 items can mean 10,000 comparisons.</p>
+<h2>The algorithm in words</h2>
+<ol>
+<li>Start at the first position.</li>
+<li>Compare the item at the current position with the target.</li>
+<li>If they match, record the position and stop.</li>
+<li>Otherwise move to the next position.</li>
+<li>If you pass the last position without a match, the item is not in the list.</li>
+</ol>
+<h2>A complete program with a flag</h2>
+<p>The most marks are available for a version that <strong>stops as soon as the item is found</strong>. A Boolean flag <code>Found</code> and a WHILE loop do this neatly. A FOR loop that always checks every item works, but it is less efficient and some mark schemes reward the early exit.</p>
+<pre><code>DECLARE Towns : ARRAY[1:6] OF STRING
+DECLARE Target : STRING
+DECLARE Index : INTEGER
+DECLARE Found : BOOLEAN
+Towns[1] ← &quot;Goodlands&quot;
+Towns[2] ← &quot;Curepipe&quot;
+Towns[3] ← &quot;Flacq&quot;
+Towns[4] ← &quot;Mahebourg&quot;
+Towns[5] ← &quot;Rose Hill&quot;
+Towns[6] ← &quot;Triolet&quot;
+OUTPUT &quot;Which town are you looking for?&quot;
+INPUT Target
+Found ← FALSE
+Index ← 1
+WHILE (Found = FALSE) AND (Index &lt;= 6) DO
+  IF Towns[Index] = Target
+    THEN
+      Found ← TRUE
+    ELSE
+      Index ← Index + 1
+  ENDIF
+ENDWHILE
+IF Found = TRUE
+  THEN
+    OUTPUT Target, &quot; found at position &quot;, Index
+  ELSE
+    OUTPUT Target, &quot; is missing from the list&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input Mahebourg:</p><pre class="pw-output">Which town are you looking for?
+  (entered) Mahebourg
+Mahebourg  found at position  4</pre>
+<p>Why does <code>Index</code> only increase in the ELSE branch? If it increased every time, then after a match <code>Index</code> would already point to the next item, and the program would report the wrong position.</p>
+<h2>A trace table for the search</h2>
+<p>A trace table records the value of each variable after each step. Here is the trace for searching the list above for "Flacq":</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Towns[Index]</th>
+<th>Towns[Index] = Target?</th>
+<th>Found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Goodlands</td>
+<td>FALSE</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Curepipe</td>
+<td>FALSE</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Flacq</td>
+<td>TRUE</td>
+<td>TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>The loop condition is checked again after the third row, <code>Found</code> is now TRUE, so the loop ends with <code>Index</code> equal to 3. Three comparisons were needed. Searching for "Triolet" would need six, and searching for a town that is not there would also need six, followed by the "missing from the list" message. Read more about this technique in <a href="/learn/trace-tables.html">trace tables and dry runs</a>.</p>
+<h2>The 9618 style: a search function</h2>
+<p>At A Level you will often be asked to write the search as a <strong>function</strong> that returns the index of the item, or -1 if it is not found. Returning a value instead of printing makes the function reusable: the caller decides what to do with the result.</p>
+<pre><code>DECLARE Codes : ARRAY[1:8] OF INTEGER
+DECLARE Position : INTEGER
+FUNCTION FindCode(SearchCode : INTEGER) RETURNS INTEGER
+  DECLARE Index : INTEGER
+  FOR Index ← 1 TO 8
+    IF Codes[Index] = SearchCode
+      THEN
+        RETURN Index
+    ENDIF
+  NEXT Index
+  RETURN -1
+ENDFUNCTION
+Codes[1] ← 4031
+Codes[2] ← 1177
+Codes[3] ← 9020
+Codes[4] ← 3318
+Codes[5] ← 5546
+Codes[6] ← 2210
+Codes[7] ← 9618
+Codes[8] ← 7001
+Position ← FindCode(9618)
+OUTPUT &quot;9618 is at index &quot;, Position
+Position ← FindCode(1234)
+OUTPUT &quot;1234 gives &quot;, Position</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">9618 is at index  7
+1234 gives  -1</pre>
+<p>Returning from inside the loop gives the early exit automatically. The final <code>RETURN -1</code> only runs if the loop finishes without a match.</p>
+<h2>Counting every match</h2>
+<p>Sometimes the question asks how many times a value occurs. Then you cannot stop at the first match: you must check every item and count.</p>
+<pre><code>DECLARE Answers : ARRAY[1:10] OF CHAR
+DECLARE Index, CountB : INTEGER
+Answers[1] ← &#x27;A&#x27;
+Answers[2] ← &#x27;B&#x27;
+Answers[3] ← &#x27;B&#x27;
+Answers[4] ← &#x27;D&#x27;
+Answers[5] ← &#x27;C&#x27;
+Answers[6] ← &#x27;B&#x27;
+Answers[7] ← &#x27;A&#x27;
+Answers[8] ← &#x27;D&#x27;
+Answers[9] ← &#x27;B&#x27;
+Answers[10] ← &#x27;C&#x27;
+CountB ← 0
+FOR Index ← 1 TO 10
+  IF Answers[Index] = &#x27;B&#x27;
+    THEN
+      CountB ← CountB + 1
+  ENDIF
+NEXT Index
+OUTPUT &quot;B was chosen &quot;, CountB, &quot; times&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">B was chosen  4  times</pre>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> An array <code>Usernames</code> holds 50 usernames. Write pseudocode to input a username and output "Access granted" if it is in the array, otherwise "Unknown user". Your search should stop as soon as the username is found. <em>(5 marks)</em></p>
+<p><strong>Answer outline:</strong> input the target; set <code>Found ← FALSE</code> and <code>Index ← 1</code>; loop <code>WHILE (Found = FALSE) AND (Index &lt;= 50)</code>; compare <code>Usernames[Index]</code> with the target and set the flag or increment the index; after the loop, output the message based on <code>Found</code>. That is exactly the structure of the first program on this page with 50 in place of 6.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. Why does a linear search not need the data to be sorted?</strong>
+It checks every element in turn from the start, so the order makes no difference to whether the item is found.</p>
+<p><strong>2. What is the most comparisons a linear search makes on 500 items?</strong>
+500, when the item is in the last position or is missing.</p>
+<p><strong>3. Why use a WHILE loop with a Found flag instead of a FOR loop?</strong>
+The WHILE loop stops as soon as the item is found, so it does no unnecessary comparisons. Examiners often ask for this "stop early" version.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>Linear search works on unsorted data and checks items in order.</li>
+<li>Use a Boolean flag (or <code>RETURN</code> inside a function) to stop as soon as the item is found.</li>
+<li>Report "not found" once, after the loop has finished.</li>
+<li>Worst case: every item is checked. Best case: the first item matches.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>2210 papers often ask you to write a linear search as part of a bigger algorithm, for example "search the array for the name that was input and output the matching mark". 9618 papers may give you a partly written search function to complete, ask you to compare linear and binary search, or ask for the number of comparisons needed for a given list. In every case, a clear loop condition that includes both "not yet found" and "not past the end" is what examiners look for.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Outputting "not found" <strong>inside</strong> the loop, so it prints for every item that does not match.</li>
+<li>Forgetting the upper bound check, which runs past the end of the array.</li>
+<li>Incrementing the index after a match, so the reported position is one too high.</li>
+<li>Using <code>Found = TRUE</code> as the loop condition (the loop would never start).</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Modify the town search so it is not case sensitive. <em>(Hint: compare <code>UCASE</code> of both strings.)</em></li>
+<li>Write a function that returns TRUE if a value is in an array of 20 integers.</li>
+<li>State the maximum number of comparisons a linear search makes on a list of 250 items, and when that happens.</li>
+</ol>
+<p><strong>Answer to 3.</strong> 250 comparisons, when the item is the last one or is not in the list.</p>
+<p>Continue with <a href="/learn/binary-search.html">binary search</a> to see a much faster search for sorted data.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/totals-counts-max-min-average.html">Totalling, Counting, Maximum, Minimum and Average in Pseudocode</a> — Running totals, counters, maximum, minimum and average, using arrays and loops.</li><li><a href="/learn/binary-search.html">Binary Search in Pseudocode for 9618 (with Trace Table)</a> — Halving a sorted list with lower, upper and middle pointers; iterative function; efficiency compared with linear search.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>
