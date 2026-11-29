@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procedures vs Functions in Pseudocode: Parameters, BYVAL and BYREF | pseudocode-web.com</title>
+  <meta name="description" content="When to write a procedure and when to write a function in Cambridge 2210 and 9618 pseudocode, how parameters work, and the difference between passing by value and by reference." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/procedures-functions-byref-byval.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/procedures-functions-byref-byval.html" />
+  <meta property="og:title" content="Procedures vs Functions in Pseudocode: Parameters, BYVAL and BYREF | pseudocode-web.com" />
+  <meta property="og:description" content="When to write a procedure and when to write a function in Cambridge 2210 and 9618 pseudocode, how parameters work, and the difference between passing by value and by reference." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Procedures vs Functions in Pseudocode: Parameters, BYVAL and BYREF", "description": "When to write a procedure and when to write a function in Cambridge 2210 and 9618 pseudocode, how parameters work, and the difference between passing by value and by reference.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/procedures-functions-byref-byval.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Subroutines</p>
+<article>
+<h1>Procedures vs Functions in Pseudocode: Parameters, BYVAL and BYREF</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Subroutines</span></div>
+<p>As programs grow, you split them into <strong>subroutines</strong>: named blocks of code that do one job and can be used again. Cambridge pseudocode has two kinds, <strong>procedures</strong> and <strong>functions</strong>. Both 2210 and 9618 expect you to define and call them; 9618 also tests passing parameters <strong>by value</strong> and <strong>by reference</strong>. Every program here was run in the <a href="/">pseudocode IDE</a>.</p>
+<h2>Procedures</h2>
+<p>A procedure performs an action. It is defined with <code>PROCEDURE … ENDPROCEDURE</code> and run with <code>CALL</code>.</p>
+<pre><code>PROCEDURE ShowBanner(Title : STRING)
+  DECLARE Index : INTEGER
+  DECLARE Border : STRING
+  Border ← &quot;&quot;
+  FOR Index ← 1 TO LENGTH(Title) + 4
+    Border ← Border &amp; &quot;*&quot;
+  NEXT Index
+  OUTPUT Border
+  OUTPUT &quot;* &quot; &amp; Title &amp; &quot; *&quot;
+  OUTPUT Border
+ENDPROCEDURE
+CALL ShowBanner(&quot;Results&quot;)
+CALL ShowBanner(&quot;Form 5 Science&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">***********
+* Results *
+***********
+******************
+* Form 5 Science *
+******************</pre>
+<p><code>Title</code> is a <strong>parameter</strong>: a placeholder that receives a value, the <strong>argument</strong>, each time the procedure is called. <code>Index</code> and <code>Border</code> are <strong>local variables</strong>: they only exist while the procedure runs, so they cannot clash with variables of the same name elsewhere.</p>
+<h2>Functions</h2>
+<p>A function calculates and <strong>returns a single value</strong>. Its header states the type of that value with <code>RETURNS</code>, and the body uses <code>RETURN</code> to send it back. You do not <code>CALL</code> a function; you use it inside an expression, just like <code>LENGTH</code> or <code>ROUND</code>.</p>
+<pre><code>FUNCTION Area(Length : REAL, Width : REAL) RETURNS REAL
+  RETURN Length * Width
+ENDFUNCTION
+FUNCTION Grade(Mark : INTEGER) RETURNS CHAR
+  IF Mark &gt;= 70
+    THEN
+      RETURN &#x27;A&#x27;
+  ENDIF
+  IF Mark &gt;= 50
+    THEN
+      RETURN &#x27;B&#x27;
+  ENDIF
+  RETURN &#x27;C&#x27;
+ENDFUNCTION
+OUTPUT &quot;Room area: &quot;, Area(4.5, 3)
+OUTPUT &quot;Grade for 74: &quot;, Grade(74)
+OUTPUT &quot;Grade for 51: &quot;, Grade(51)
+IF Area(2, 2) &lt; 5
+  THEN
+    OUTPUT &quot;Small room&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Room area:  13.5
+Grade for 74:  A
+Grade for 51:  B
+Small room</pre>
+<h2>Procedure or function?</h2>
+<table>
+<thead>
+<tr>
+<th>Ask yourself</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does it produce one value the caller needs?</td>
+<td>Function</td>
+</tr>
+<tr>
+<td>Does it carry out an action, such as output or updating data?</td>
+<td>Procedure</td>
+</tr>
+<tr>
+<td>Will the result be used inside a calculation or condition?</td>
+<td>Function</td>
+</tr>
+</tbody>
+</table>
+<p>Exam questions usually tell you which to write ("Write a function <code>CheckCode()</code> that returns…"). Read the header carefully and match the parameter names and types exactly; the header itself often carries a mark.</p>
+<h2>Passing by value and by reference (9618)</h2>
+<p>When a parameter is passed <strong>by value</strong> (<code>BYVAL</code>, the default), the subroutine receives a <strong>copy</strong>. Changes inside the subroutine do not affect the caller's variable.</p>
+<p>When a parameter is passed <strong>by reference</strong> (<code>BYREF</code>), the subroutine receives access to the caller's actual variable. Changes made inside the subroutine <strong>are</strong> seen by the caller.</p>
+<pre><code>PROCEDURE DoubleCopy(BYVAL Number : INTEGER)
+  Number ← Number * 2
+  OUTPUT &quot;Inside DoubleCopy: &quot;, Number
+ENDPROCEDURE
+PROCEDURE DoubleOriginal(BYREF Number : INTEGER)
+  Number ← Number * 2
+  OUTPUT &quot;Inside DoubleOriginal: &quot;, Number
+ENDPROCEDURE
+DECLARE Value : INTEGER
+Value ← 10
+CALL DoubleCopy(Value)
+OUTPUT &quot;After DoubleCopy: &quot;, Value
+CALL DoubleOriginal(Value)
+OUTPUT &quot;After DoubleOriginal: &quot;, Value</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Inside DoubleCopy:  20
+After DoubleCopy:  10
+Inside DoubleOriginal:  20
+After DoubleOriginal:  20</pre>
+<p><code>BYREF</code> is how a procedure "returns" more than one result. A classic example is a procedure that swaps two variables, or one that calculates both the minimum and maximum of a list:</p>
+<pre><code>PROCEDURE MinMax(BYREF Data : ARRAY OF INTEGER, Size : INTEGER, BYREF Smallest : INTEGER, BYREF Largest : INTEGER)
+  DECLARE Index : INTEGER
+  Smallest ← Data[1]
+  Largest ← Data[1]
+  FOR Index ← 2 TO Size
+    IF Data[Index] &lt; Smallest
+      THEN
+        Smallest ← Data[Index]
+    ENDIF
+    IF Data[Index] &gt; Largest
+      THEN
+        Largest ← Data[Index]
+    ENDIF
+  NEXT Index
+ENDPROCEDURE
+DECLARE Temps : ARRAY[1:5] OF INTEGER
+DECLARE Low, High : INTEGER
+Temps[1] ← 24
+Temps[2] ← 31
+Temps[3] ← 19
+Temps[4] ← 27
+Temps[5] ← 22
+CALL MinMax(Temps, 5, Low, High)
+OUTPUT &quot;Coolest &quot;, Low, &quot;, warmest &quot;, High</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Coolest  19 , warmest  31</pre>
+<h2>Local and global variables</h2>
+<p>A <strong>global</strong> variable is declared in the main program and can be seen everywhere. A <strong>local</strong> variable is declared inside a subroutine and exists only there. Good practice is to pass data in through parameters and get results out through return values or <code>BYREF</code> parameters, rather than changing global variables from inside subroutines. It makes each subroutine self-contained and easier to test, and it is exactly what examiners mean by "modular" code.</p>
+<p>In this site's IDE, as in the Cambridge guide, a subroutine that assigns to a global variable it has not declared locally changes the global, and a variable declared inside the subroutine stays local. Even so, passing values through parameters, as in the examples above, is the better habit.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> Write a function <code>IsLeapYear</code> that takes a year as a parameter and returns TRUE if it is a leap year. A year is a leap year if it is divisible by 4, except years divisible by 100, which are only leap years if they are also divisible by 400. <em>(5 marks)</em></p>
+<pre><code>FUNCTION IsLeapYear(Year : INTEGER) RETURNS BOOLEAN
+  IF MOD(Year, 400) = 0
+    THEN
+      RETURN TRUE
+  ENDIF
+  IF MOD(Year, 100) = 0
+    THEN
+      RETURN FALSE
+  ENDIF
+  IF MOD(Year, 4) = 0
+    THEN
+      RETURN TRUE
+  ENDIF
+  RETURN FALSE
+ENDFUNCTION
+OUTPUT &quot;2024: &quot;, IsLeapYear(2024)
+OUTPUT &quot;1900: &quot;, IsLeapYear(1900)
+OUTPUT &quot;2000: &quot;, IsLeapYear(2000)
+OUTPUT &quot;2026: &quot;, IsLeapYear(2026)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">2024:  TRUE
+1900:  FALSE
+2000:  TRUE
+2026:  FALSE</pre>
+<p><strong>Mark points:</strong> correct function header with parameter and <code>RETURNS BOOLEAN</code>; use of <code>MOD</code>; the 400 rule checked before the 100 rule; correct return values; <code>ENDFUNCTION</code>. (The IDE displays Boolean results as <code>TRUE</code> and <code>FALSE</code>, exactly as you should write them on paper.)</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. Which is called with CALL, a procedure or a function?</strong>
+A procedure. A function is used inside an expression, for example in an assignment or an OUTPUT statement, because it returns a value.</p>
+<p><strong>2. A subroutine must change two of the caller's variables. Which kind of subroutine and parameter should you use?</strong>
+A procedure with two BYREF parameters. A function returns only one value.</p>
+<p><strong>3. What is a local variable, and why is it good practice?</strong>
+A variable declared inside a subroutine. It exists only while the subroutine runs, so it cannot clash with or accidentally change variables elsewhere in the program.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>A procedure performs an action and is run with <code>CALL</code>.</li>
+<li>A function returns one value with <code>RETURN</code> and is used inside an expression.</li>
+<li>Parameters pass data in; local variables exist only inside the subroutine.</li>
+<li><code>BYVAL</code> passes a copy; <code>BYREF</code> gives access to the caller's variable.</li>
+<li>Keep subroutines self-contained: pass data in and out rather than relying on globals.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>At 2210 you may be asked to write a simple procedure or function, or to explain the difference between the two and the benefits of using them (reuse, easier testing, easier maintenance, teamwork). At 9618, questions regularly give a function header such as <code>FUNCTION CheckID(ThisID : STRING) RETURNS BOOLEAN</code> and ask you to write the body, or ask you to explain the effect of passing a parameter by reference. Match the given identifiers exactly.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Using <code>CALL</code> with a function, or using a procedure inside an expression.</li>
+<li>A function that outputs its result instead of returning it.</li>
+<li>Missing <code>RETURNS &lt;type&gt;</code> in a function header.</li>
+<li>Mismatched parameter order between the header and the call.</li>
+<li>Using <code>BYREF</code> with a value that is not a variable, such as <code>CALL Double(5)</code>.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Write a function <code>Max3</code> that returns the largest of three integers.</li>
+<li>Write a procedure that takes a string <code>BYREF</code> and replaces it with its upper-case version.</li>
+<li>Explain why a function is more reusable than a procedure that outputs the same result.</li>
+</ol>
+<p>Subroutines are used everywhere in <a href="/learn/file-handling.html">file handling</a> and <a href="/learn/stacks-and-queues.html">stacks and queues</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/string-handling.html">String Handling in CIE Pseudocode: LENGTH, MID, LEFT, RIGHT, UCASE</a> — LENGTH, LEFT, RIGHT, MID, UCASE, LCASE, ASC, CHR, concatenation with &amp;, looping through characters.</li><li><a href="/learn/file-handling.html">File Handling in Pseudocode: OPENFILE, READFILE, WRITEFILE, EOF</a> — OPENFILE in READ, WRITE and APPEND mode, READFILE, WRITEFILE, CLOSEFILE and looping until EOF().</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

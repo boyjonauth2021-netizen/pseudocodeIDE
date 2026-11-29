@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binary Search in Pseudocode for 9618 (with Trace Table) | pseudocode-web.com</title>
+  <meta name="description" content="How binary search works on sorted data, a full CIE 9618 pseudocode solution as a function, a trace table, comparison with linear search and common exam errors." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/binary-search.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/binary-search.html" />
+  <meta property="og:title" content="Binary Search in Pseudocode for 9618 (with Trace Table) | pseudocode-web.com" />
+  <meta property="og:description" content="How binary search works on sorted data, a full CIE 9618 pseudocode solution as a function, a trace table, comparison with linear search and common exam errors." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Binary Search in Pseudocode for 9618 (with Trace Table)", "description": "How binary search works on sorted data, a full CIE 9618 pseudocode solution as a function, a trace table, comparison with linear search and common exam errors.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/binary-search.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Searching</p>
+<article>
+<h1>Binary Search in Pseudocode for 9618 (with Trace Table)</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>AS &amp; A Level 9618</span><span>Searching</span></div>
+<p><strong>Binary search</strong> is the fast way to find an item in a <strong>sorted</strong> list. Instead of checking every item from the start, it looks at the middle item and uses the result to throw away half of the remaining list each time. It is part of the 9618 A Level syllabus (section 19.1, Algorithms), and you are expected to write it, trace it, and compare it with <a href="/learn/linear-search.html">linear search</a>.</p>
+<h2>The idea</h2>
+<p>Think of looking for a word in a dictionary. You open it near the middle; if your word comes earlier in the alphabet, you ignore the second half and repeat with the first half. Each step halves the search space, so even a list of 1,000 items needs at most 10 comparisons, because 2 to the power 10 is 1,024.</p>
+<p>The algorithm uses three variables:</p>
+<ul>
+<li><code>Lower</code>: the first index still being considered.</li>
+<li><code>Upper</code>: the last index still being considered.</li>
+<li><code>Middle</code>: the index halfway between them, calculated with integer division.</li>
+</ul>
+<h2>The algorithm in steps</h2>
+<ol>
+<li>Set <code>Lower</code> to the first index and <code>Upper</code> to the last index.</li>
+<li>While <code>Lower &lt;= Upper</code> and the item has not been found:</li>
+<li>set <code>Middle</code> to <code>DIV(Lower + Upper, 2)</code>;</li>
+<li>if the middle item equals the target, it is found;</li>
+<li>if the middle item is less than the target, the target can only be to the right, so set <code>Lower ← Middle + 1</code>;</li>
+<li>otherwise it can only be to the left, so set <code>Upper ← Middle - 1</code>.</li>
+<li>If <code>Lower</code> passes <code>Upper</code>, the item is not in the list.</li>
+</ol>
+<h2>A complete 9618-style function</h2>
+<pre><code>DECLARE Scores : ARRAY[1:10] OF INTEGER
+FUNCTION BinarySearch(Target : INTEGER) RETURNS INTEGER
+  DECLARE Lower, Upper, Middle : INTEGER
+  Lower ← 1
+  Upper ← 10
+  WHILE Lower &lt;= Upper DO
+    Middle ← DIV(Lower + Upper, 2)
+    IF Scores[Middle] = Target
+      THEN
+        RETURN Middle
+      ELSE
+        IF Scores[Middle] &lt; Target
+          THEN
+            Lower ← Middle + 1
+          ELSE
+            Upper ← Middle - 1
+        ENDIF
+    ENDIF
+  ENDWHILE
+  RETURN -1
+ENDFUNCTION
+Scores[1] ← 3
+Scores[2] ← 8
+Scores[3] ← 15
+Scores[4] ← 21
+Scores[5] ← 34
+Scores[6] ← 42
+Scores[7] ← 57
+Scores[8] ← 63
+Scores[9] ← 78
+Scores[10] ← 91
+OUTPUT &quot;57 is at index &quot;, BinarySearch(57)
+OUTPUT &quot;8 is at index &quot;, BinarySearch(8)
+OUTPUT &quot;50 gives &quot;, BinarySearch(50)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">57 is at index  7
+8 is at index  2
+50 gives  -1</pre>
+<p><code>-1</code> is used as a "not found" signal because it can never be a valid index in this array.</p>
+<h2>Tracing the search for 57</h2>
+<table>
+<thead>
+<tr>
+<th>Lower</th>
+<th>Upper</th>
+<th>Middle</th>
+<th>Scores[Middle]</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>5</td>
+<td>34</td>
+<td>34 &lt; 57, so Lower ← 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10</td>
+<td>8</td>
+<td>63</td>
+<td>63 &gt; 57, so Upper ← 7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>7</td>
+<td>6</td>
+<td>42</td>
+<td>42 &lt; 57, so Lower ← 7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>7</td>
+<td>57</td>
+<td>found, return 7</td>
+</tr>
+</tbody>
+</table>
+<p>Four comparisons found the item. A linear search would have needed seven. The difference becomes enormous for big lists.</p>
+<p>Now trace the search for 50, which is not present. After the same first two rows, <code>Lower</code> is 6 and <code>Upper</code> is 7. Middle is 6 (42 &lt; 50, so <code>Lower ← 7</code>), then Middle is 7 (57 &gt; 50, so <code>Upper ← 6</code>). Now <code>Lower</code> (7) is greater than <code>Upper</code> (6), the loop ends and the function returns -1.</p>
+<h2>A version that inputs the target</h2>
+<p>Exam questions often combine the search with input and a friendly message:</p>
+<pre><code>DECLARE Cities : ARRAY[1:8] OF STRING
+DECLARE Target : STRING
+DECLARE Lower, Upper, Middle : INTEGER
+DECLARE Found : BOOLEAN
+Cities[1] ← &quot;Accra&quot;
+Cities[2] ← &quot;Berlin&quot;
+Cities[3] ← &quot;Cairo&quot;
+Cities[4] ← &quot;Delhi&quot;
+Cities[5] ← &quot;Lima&quot;
+Cities[6] ← &quot;Nairobi&quot;
+Cities[7] ← &quot;Paris&quot;
+Cities[8] ← &quot;Tokyo&quot;
+OUTPUT &quot;City to find?&quot;
+INPUT Target
+Lower ← 1
+Upper ← 8
+Found ← FALSE
+WHILE (Lower &lt;= Upper) AND (Found = FALSE) DO
+  Middle ← DIV(Lower + Upper, 2)
+  IF Cities[Middle] = Target
+    THEN
+      Found ← TRUE
+    ELSE
+      IF Cities[Middle] &lt; Target
+        THEN
+          Lower ← Middle + 1
+        ELSE
+          Upper ← Middle - 1
+      ENDIF
+  ENDIF
+ENDWHILE
+IF Found = TRUE
+  THEN
+    OUTPUT Target, &quot; is at position &quot;, Middle
+  ELSE
+    OUTPUT Target, &quot; is missing&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input Lima:</p><pre class="pw-output">City to find?
+  (entered) Lima
+Lima  is at position  5</pre>
+<p>Strings are compared alphabetically, so the same algorithm works for names as long as the list is in alphabetical order.</p>
+<h2>Binary search compared with linear search</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Linear search</th>
+<th>Binary search</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data must be sorted?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Worst-case comparisons for n items</td>
+<td>n</td>
+<td>about log2(n)</td>
+</tr>
+<tr>
+<td>1,000 items, worst case</td>
+<td>1,000</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1,000,000 items, worst case</td>
+<td>1,000,000</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Easy to write?</td>
+<td>Very</td>
+<td>Needs care with the bounds</td>
+</tr>
+</tbody>
+</table>
+<p>If the data is unsorted and only searched once, sorting it first may cost more than a single linear search. Binary search pays off when sorted data is searched many times.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> Explain why binary search cannot be used on the list 12, 5, 30, 9, 18, and describe how many comparisons a binary search would need, at most, to search a sorted list of 64 items. <em>(3 marks)</em></p>
+<p><strong>Answer.</strong> Binary search relies on the list being in order: after comparing with the middle item it discards one half, which is only valid if all smaller items are on one side. The list given is not sorted, so the wrong half could be discarded and an item that is present would not be found. For 64 items, each comparison halves the list (64, 32, 16, 8, 4, 2, 1), so at most 7 comparisons are needed.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>The list must be sorted before a binary search can be used.</li>
+<li><code>Middle ← DIV(Lower + Upper, 2)</code> is recalculated on every pass.</li>
+<li>Move <code>Lower</code> to <code>Middle + 1</code> or <code>Upper</code> to <code>Middle - 1</code>, never to <code>Middle</code> itself.</li>
+<li>The search fails when <code>Lower</code> becomes greater than <code>Upper</code>.</li>
+<li>Each comparison halves the remaining items, so 2 to the power k items need at most k + 1 comparisons.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>9618 Paper 2 questions on binary search usually give a partly completed algorithm with gaps to fill, ask for a trace table using a given array, or ask you to explain why binary search is more efficient than linear search for large sorted data sets. In Paper 4 you may have to implement it in code, often as a recursive function in more advanced questions. Practise tracing it on paper until finding the middle index becomes automatic.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Calculating <code>Middle</code> once, outside the loop. It must be recalculated on every pass.</li>
+<li>Writing <code>Lower ← Middle</code> instead of <code>Middle + 1</code>, which can loop forever when <code>Lower</code> and <code>Upper</code> are next to each other.</li>
+<li>Using <code>/</code> instead of <code>DIV</code>, which gives a decimal index such as 5.5.</li>
+<li>Forgetting the <code>Lower &lt;= Upper</code> condition, so a missing item is never reported.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Trace the function above searching for 3, and for 95.</li>
+<li>Rewrite the function so it takes the array size as a second parameter.</li>
+<li>A sorted list has 500 items. What is the maximum number of comparisons needed?</li>
+</ol>
+<p><strong>Answer to 3.</strong> 9, because 2 to the power 9 is 512, which is at least 500.</p>
+<p>Binary search needs sorted data, so continue with <a href="/learn/bubble-sort.html">bubble sort</a> and <a href="/learn/insertion-sort.html">insertion sort</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/linear-search.html">Linear Search in Pseudocode, with a Trace Table</a> — Searching an unsorted array item by item, stopping early with a Boolean flag, and returning the position from a function.</li><li><a href="/learn/bubble-sort.html">Bubble Sort in Pseudocode, with an Early-Exit Flag</a> — Comparing neighbours, swapping with a temporary variable, shrinking each pass and stopping early when no swaps occur.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

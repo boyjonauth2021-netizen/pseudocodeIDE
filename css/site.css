@@ -1,0 +1,59 @@
+/* pseudocode-web.com shared styles for navigation, guides, articles and trust pages.
+   Every selector is prefixed "pw-" so it cannot affect the IDE editors (CodeMirror) or tool layouts. */
+.pw-nav{background:#0b1222;border-bottom:1px solid #334155;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.4}
+.pw-nav-inner{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.pw-nav a{color:#cbd5e1;text-decoration:none;padding:4px 2px;white-space:nowrap}
+.pw-nav a:hover,.pw-nav a:focus{color:#22c55e;text-decoration:underline}
+.pw-nav a.pw-brand{color:#22c55e;font-weight:700;margin-right:6px}
+.pw-nav a[aria-current="page"]{color:#22c55e}
+.pw-consent{background:#1e293b;border-bottom:1px solid #334155;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:13px;line-height:1.45}
+.pw-consent-inner{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.pw-consent a{color:#22c55e}
+.pw-consent button{background:#22c55e;color:#04130a;border:0;border-radius:6px;padding:5px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.pw-guide{max-width:1100px;margin:28px auto 8px;padding:0 16px;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65;font-size:16px}
+.pw-guide h2{color:#22c55e;font-size:1.35rem;margin:1.6rem 0 .6rem;border-bottom:1px solid #334155;padding-bottom:.3rem}
+.pw-guide h3{color:#e2e8f0;font-size:1.08rem;margin:1.3rem 0 .4rem}
+.pw-guide p,.pw-guide li{color:#d1d5db}
+.pw-guide a,.pw-article a,.pw-page a{color:#4ade80}
+.pw-guide pre,.pw-article pre,.pw-page pre{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:Consolas,Monaco,"Courier New",monospace;font-size:.88rem;line-height:1.45;color:#e5e7eb;white-space:pre}
+.pw-guide code,.pw-article code,.pw-page code{font-family:Consolas,Monaco,"Courier New",monospace;font-size:.92em;background:rgba(15,23,42,.9);border:1px solid #334155;border-radius:4px;padding:.05em .35em}
+.pw-guide pre code,.pw-article pre code,.pw-page pre code{background:none;border:0;padding:0;font-size:inherit}
+.pw-guide table,.pw-article table,.pw-page table{border-collapse:collapse;margin:.6rem 0 1.1rem;font-size:.92rem;max-width:100%;display:block;overflow-x:auto}
+.pw-guide th,.pw-guide td,.pw-article th,.pw-article td,.pw-page th,.pw-page td{border:1px solid #334155;padding:.35rem .6rem;text-align:left;vertical-align:top}
+.pw-guide th,.pw-article th,.pw-page th{background:#111827}
+.pw-out-label{font-size:.85rem;color:#9ca3af;margin:-.3rem 0 .25rem}
+pre.pw-output{background:#020617!important;color:#a7f3d0!important;border-color:#14532d!important}
+.pw-ad{max-width:728px;margin:2rem auto .5rem;padding:.5rem 0;min-height:90px;text-align:center}
+.pw-foot{border-top:1px solid #334155;margin-top:2.5rem;padding:18px 16px 26px;color:#9ca3af;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;text-align:center;line-height:1.8}
+.pw-foot a{color:#22c55e;text-decoration:none;margin:0 6px;white-space:nowrap}
+.pw-foot a:hover{text-decoration:underline}
+.pw-foot small{display:block;margin-top:6px}
+/* Full pages (articles, learn index, about, contact, terms) */
+body.pw-body{margin:0;background:#0f172a;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.pw-article,.pw-page{max-width:860px;margin:0 auto;padding:22px 18px 10px;line-height:1.7;font-size:17px}
+.pw-article h1,.pw-page h1{font-size:1.75rem;line-height:1.3;margin:.4rem 0 .5rem;color:#f8fafc}
+.pw-article h2,.pw-page h2{color:#22c55e;font-size:1.3rem;margin:1.8rem 0 .6rem;border-bottom:1px solid #334155;padding-bottom:.3rem}
+.pw-article h3,.pw-page h3{color:#e2e8f0;font-size:1.08rem;margin:1.3rem 0 .4rem}
+.pw-article p,.pw-article li,.pw-page p,.pw-page li{color:#d1d5db}
+.pw-meta{color:#9ca3af;font-size:.92rem;margin-bottom:1.2rem}
+.pw-crumbs{font-size:.88rem;color:#9ca3af}
+.pw-crumbs a{color:#9ca3af}
+.pw-tags span{display:inline-block;background:#14532d;color:#bbf7d0;border-radius:999px;padding:1px 10px;font-size:.8rem;margin:0 6px 6px 0}
+.pw-box{background:#111827;border:1px solid #334155;border-radius:10px;padding:12px 16px;margin:1rem 0}
+.pw-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:1rem 0 1.5rem}
+.pw-card{background:#111827;border:1px solid #334155;border-radius:10px;padding:14px 16px}
+.pw-card h3{margin:0 0 .35rem;font-size:1.02rem}
+.pw-card p{margin:0;font-size:.92rem;color:#9ca3af}
+.pw-try{display:inline-block;background:#22c55e;color:#04130a!important;font-weight:700;border-radius:6px;padding:6px 14px;text-decoration:none;margin:.3rem 0 1rem}
+.pw-form label{display:block;margin:.6rem 0 .2rem}
+@media (max-width:600px){.pw-article,.pw-page{font-size:16px;padding:16px 14px}.pw-article h1,.pw-page h1{font-size:1.45rem}}
+/* Tool pages: body is a CSS grid (rows: header, main). The extra .pw-top row (nav + cookie notice) is
+   added before the header, so the editor row (main) keeps the 1fr height exactly as before. */
+body.pw-tool{grid-template-rows:auto auto 1fr}
+/* Grid items default to min-width:auto, so a long code line inside the guide would widen the whole page on phones.
+   min-width:0 keeps these added blocks inside the viewport; long code scrolls inside its own box. */
+body.pw-tool > .pw-top, body.pw-tool > .pw-guide, body.pw-tool > .pw-ad, body.pw-tool > .pw-foot{min-width:0;max-width:100%;box-sizing:border-box}
+body.pw-tool > .pw-guide{width:100%;max-width:1100px}
+.pw-guide pre,.pw-article pre,.pw-page pre{max-width:100%}
+/* Phones: keep the site menu on one line (swipe sideways) so the editor stays near the top */
+@media (max-width:600px){.pw-nav-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 12px;gap:4px 14px}.pw-consent-inner{padding:6px 12px}}

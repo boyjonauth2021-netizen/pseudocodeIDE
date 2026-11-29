@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Totalling, Counting, Maximum, Minimum and Average in Pseudocode | pseudocode-web.com</title>
+  <meta name="description" content="The standard methods every 2210 and 9618 student must know: running totals, counters, finding the largest and smallest value and calculating an average, with tested pseudocode." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/totals-counts-max-min-average.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/totals-counts-max-min-average.html" />
+  <meta property="og:title" content="Totalling, Counting, Maximum, Minimum and Average in Pseudocode | pseudocode-web.com" />
+  <meta property="og:description" content="The standard methods every 2210 and 9618 student must know: running totals, counters, finding the largest and smallest value and calculating an average, with tested pseudocode." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Totalling, Counting, Maximum, Minimum and Average in Pseudocode", "description": "The standard methods every 2210 and 9618 student must know: running totals, counters, finding the largest and smallest value and calculating an average, with tested pseudocode.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/totals-counts-max-min-average.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Standard methods</p>
+<article>
+<h1>Totalling, Counting, Maximum, Minimum and Average in Pseudocode</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Standard methods</span></div>
+<p>The 2210 syllabus lists a set of <strong>standard methods of solution</strong> that you are expected to write from memory: totalling, counting, finding maximum, minimum and average values, linear search and bubble sort. They also appear constantly in 9618 Paper 2 and Paper 4 tasks. This article covers the first five; <a href="/learn/linear-search.html">linear search</a> and <a href="/learn/bubble-sort.html">bubble sort</a> have their own pages.</p>
+<p>All the programs below use the same small data set stored in an array, so you can compare the methods side by side.</p>
+<h2>Totalling</h2>
+<p>A running total starts at zero and has each value added to it. The two lines that matter are the initialisation <strong>before</strong> the loop and the update <strong>inside</strong> it.</p>
+<pre><code>DECLARE Sales : ARRAY[1:6] OF INTEGER
+DECLARE Day, Total : INTEGER
+Sales[1] ← 120
+Sales[2] ← 95
+Sales[3] ← 143
+Sales[4] ← 88
+Sales[5] ← 160
+Sales[6] ← 102
+Total ← 0
+FOR Day ← 1 TO 6
+  Total ← Total + Sales[Day]
+NEXT Day
+OUTPUT &quot;Total sales: &quot;, Total</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Total sales:  708</pre>
+<p>If you forget <code>Total ← 0</code>, the total starts with whatever happened to be in the variable. In an exam the initialisation is often a separate mark point.</p>
+<h2>Counting</h2>
+<p>Counting is totalling where you add 1 instead of a value, usually only when a condition is met. Here we count the days with sales above 100:</p>
+<pre><code>DECLARE Sales : ARRAY[1:6] OF INTEGER
+DECLARE Day, GoodDays : INTEGER
+Sales[1] ← 120
+Sales[2] ← 95
+Sales[3] ← 143
+Sales[4] ← 88
+Sales[5] ← 160
+Sales[6] ← 102
+GoodDays ← 0
+FOR Day ← 1 TO 6
+  IF Sales[Day] &gt; 100
+    THEN
+      GoodDays ← GoodDays + 1
+  ENDIF
+NEXT Day
+OUTPUT &quot;Days above 100: &quot;, GoodDays</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Days above 100:  4</pre>
+<h2>Maximum and minimum</h2>
+<p>To find the largest value, keep a variable holding "the largest seen so far" and replace it whenever a bigger value turns up. The safest starting value is the <strong>first item</strong> in the data, because it is guaranteed to be a real value. Starting at 0 fails if all the values are negative, and starting the minimum at 0 fails for almost any data.</p>
+<p>It is often just as important to know <strong>where</strong> the maximum is, so the program below also records the position.</p>
+<pre><code>DECLARE Sales : ARRAY[1:6] OF INTEGER
+DECLARE Day, Highest, Lowest, BestDay : INTEGER
+Sales[1] ← 120
+Sales[2] ← 95
+Sales[3] ← 143
+Sales[4] ← 88
+Sales[5] ← 160
+Sales[6] ← 102
+Highest ← Sales[1]
+Lowest ← Sales[1]
+BestDay ← 1
+FOR Day ← 2 TO 6
+  IF Sales[Day] &gt; Highest
+    THEN
+      Highest ← Sales[Day]
+      BestDay ← Day
+  ENDIF
+  IF Sales[Day] &lt; Lowest
+    THEN
+      Lowest ← Sales[Day]
+  ENDIF
+NEXT Day
+OUTPUT &quot;Highest: &quot;, Highest, &quot; on day &quot;, BestDay
+OUTPUT &quot;Lowest: &quot;, Lowest</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Highest:  160  on day  5
+Lowest:  88</pre>
+<p>Notice the loop starts at 2, because item 1 has already been used as the starting value.</p>
+<h2>Average</h2>
+<p>The average (mean) is the total divided by the number of values. Two details earn or lose marks: the division happens <strong>after</strong> the loop, and you should not divide by zero if no values were counted. Use <code>ROUND</code> when the question asks for a set number of decimal places.</p>
+<pre><code>DECLARE Sales : ARRAY[1:6] OF INTEGER
+DECLARE Day, Total : INTEGER
+DECLARE Average : REAL
+Sales[1] ← 120
+Sales[2] ← 95
+Sales[3] ← 143
+Sales[4] ← 88
+Sales[5] ← 160
+Sales[6] ← 102
+Total ← 0
+FOR Day ← 1 TO 6
+  Total ← Total + Sales[Day]
+NEXT Day
+Average ← Total / 6
+OUTPUT &quot;Average: &quot;, ROUND(Average, 2)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Average:  118</pre>
+<h2>Putting it together: a worked exam-style question</h2>
+<p><strong>Question.</strong> Students enter quiz scores out of 20. The input ends when -1 is entered. Write an algorithm that outputs the number of scores entered, the highest score and the average score. If no scores are entered, output a suitable message. <em>(7 marks)</em></p>
+<p>Here the number of values is not known in advance, so we cannot use the first array element as a starting value. Instead we use a value below any possible score for the highest (-1 works, as scores are 0 to 20) and a counter to protect the division.</p>
+<pre><code>DECLARE Score, Count, Total, Highest : INTEGER
+DECLARE Average : REAL
+Count ← 0
+Total ← 0
+Highest ← -1
+OUTPUT &quot;Enter a score (-1 to stop)&quot;
+INPUT Score
+WHILE Score &lt;&gt; -1 DO
+  Count ← Count + 1
+  Total ← Total + Score
+  IF Score &gt; Highest
+    THEN
+      Highest ← Score
+  ENDIF
+  OUTPUT &quot;Enter a score (-1 to stop)&quot;
+  INPUT Score
+ENDWHILE
+IF Count = 0
+  THEN
+    OUTPUT &quot;No scores entered&quot;
+  ELSE
+    Average ← Total / Count
+    OUTPUT &quot;Scores entered: &quot;, Count
+    OUTPUT &quot;Highest score: &quot;, Highest
+    OUTPUT &quot;Average score: &quot;, ROUND(Average, 1)
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 14, 18, 9, 17, -1:</p><pre class="pw-output">Enter a score (-1 to stop)
+  (entered) 14
+Enter a score (-1 to stop)
+  (entered) 18
+Enter a score (-1 to stop)
+  (entered) 9
+Enter a score (-1 to stop)
+  (entered) 17
+Enter a score (-1 to stop)
+  (entered) -1
+Scores entered:  4
+Highest score:  18
+Average score:  14.5</pre>
+<p><strong>Mark points:</strong> initialising count, total and highest; a loop that stops on -1 without processing it; counting; totalling; updating the highest; calculating the average after the loop; protecting against no input; output of all three results.</p>
+<p>Try it again with <code>-1</code> as the very first input and check that you get the "No scores entered" message. That one test catches the most common bug in this question.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. Why must a total be set to 0 before the loop and not inside it?</strong>
+If the total is reset inside the loop, every pass throws away the values added so far and the final result is only the last value.</p>
+<p><strong>2. Why is the first array element a safer starting value for a maximum than 0?</strong>
+If every value is negative, a maximum that starts at 0 is never replaced, so the program reports 0, a value that is not in the data. Starting with the first element always gives a real data value.</p>
+<p><strong>3. A count of passes and a total of marks are both needed. Can one loop do both?</strong>
+Yes. One pass through the data can update the total for every item and increase the count only when the IF condition is true. Examiners reward this because it avoids repeating the loop.</p>
+<p><strong>4. What must you check before dividing to find an average?</strong>
+That the count is not zero, otherwise the division fails.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>Totals and counters start at 0 before the loop.</li>
+<li>Maximum and minimum start at the first value, or at a value outside the possible range.</li>
+<li>Record the position as well as the value when the question asks "which" or "where".</li>
+<li>Calculate an average once, after the loop, and guard against dividing by zero.</li>
+<li>Use <code>ROUND</code> only when the question asks for a number of decimal places.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>These methods are combined in longer "write an algorithm" questions, often 6 to 15 marks, where the stem describes data in arrays (for example names in one array and marks in another). Mark schemes reward each method separately, so even an answer that is not perfect overall can earn most of the marks if the initialisation, update and output of each method are correct. Write them in a clear order and use meaningful names such as <code>HighestMark</code>, not <code>x</code>.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Initialising inside the loop, so the total resets on every pass.</li>
+<li>Starting the minimum at 0.</li>
+<li>Calculating the average inside the loop (it may be marked as inefficient or wrong).</li>
+<li>Dividing by a fixed number when the count is variable.</li>
+<li>Including the sentinel value (-1) in the total.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Extend the worked answer to output the lowest score too.</li>
+<li>An array holds 30 temperatures. Output how many were below freezing and the average of those that were.</li>
+<li>Explain why <code>Lowest ← 0</code> is a poor initial value when finding the smallest of a set of exam marks.</li>
+</ol>
+<p><strong>Answer to 3.</strong> Marks cannot be below 0, so <code>Lowest</code> would never be replaced unless someone scored exactly 0, and the output would wrongly be 0.</p>
+<p>Next: find a specific value with <a href="/learn/linear-search.html">linear search</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/loops-for-while-repeat.html">FOR, WHILE and REPEAT Loops in CIE Pseudocode: Which One to Use</a> — FOR…TO…NEXT with STEP, pre-condition WHILE…DO…ENDWHILE, post-condition REPEAT…UNTIL, nested loops and sentinels.</li><li><a href="/learn/linear-search.html">Linear Search in Pseudocode, with a Trace Table</a> — Searching an unsorted array item by item, stopping early with a Boolean flag, and returning the position from a function.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

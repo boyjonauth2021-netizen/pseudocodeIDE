@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Complete a Trace Table (Dry Run) in Paper 2 | pseudocode-web.com</title>
+  <meta name="description" content="A step-by-step method for completing trace tables in Cambridge 2210 and 9618 exams: what to write in each column, how to handle loops and output, with worked examples you can check in the IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/trace-tables.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/trace-tables.html" />
+  <meta property="og:title" content="How to Complete a Trace Table (Dry Run) in Paper 2 | pseudocode-web.com" />
+  <meta property="og:description" content="A step-by-step method for completing trace tables in Cambridge 2210 and 9618 exams: what to write in each column, how to handle loops and output, with worked examples you can check in the IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Complete a Trace Table (Dry Run) in Paper 2", "description": "A step-by-step method for completing trace tables in Cambridge 2210 and 9618 exams: what to write in each column, how to handle loops and output, with worked examples you can check in the IDE.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/trace-tables.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Testing and dry runs</p>
+<article>
+<h1>How to Complete a Trace Table (Dry Run) in Paper 2</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Testing and dry runs</span></div>
+<p>A <strong>trace table</strong> records the values of variables as you work through an algorithm by hand, one step at a time. This "dry run" is how you find out what an algorithm does, check that it is correct, and locate logic errors. Trace table questions appear on nearly every 2210 and 9618 Paper 2 and can be worth 5 marks or more, yet they are very learnable: the method is the same every time.</p>
+<h2>The method</h2>
+<ol>
+<li><strong>Set up the columns.</strong> One column for each variable in the order they appear, a column for any condition you want to keep track of, and an <code>OUTPUT</code> column.</li>
+<li><strong>Write the initial values</strong> on the first row.</li>
+<li><strong>Step through the code line by line.</strong> Every time a variable changes, write its new value. Most mark schemes accept a new row each time a variable changes, or each pass through a loop, as long as you are consistent.</li>
+<li><strong>Only write values that change.</strong> Leave other cells blank rather than copying values down; it is faster and clearer.</li>
+<li><strong>Record outputs</strong> in the OUTPUT column at the moment they happen.</li>
+<li><strong>Stop when the algorithm stops.</strong> Check that the final values make sense.</li>
+</ol>
+<h2>Example 1: a simple loop</h2>
+<pre><code>DECLARE Count, Total : INTEGER
+Total ← 0
+Count ← 1
+WHILE Count &lt;= 4 DO
+  Total ← Total + Count * 2
+  Count ← Count + 1
+ENDWHILE
+OUTPUT Total</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">20</pre>
+<table>
+<thead>
+<tr>
+<th>Count</th>
+<th>Total</th>
+<th>Count &lt;= 4?</th>
+<th>OUTPUT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>TRUE</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>TRUE</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td>TRUE</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>12</td>
+<td>TRUE</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>20</td>
+<td>FALSE</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>Read each row as "after one pass of the loop". When <code>Count</code> becomes 5 the condition is FALSE, the loop ends and 20 is output, which matches the IDE output above.</p>
+<h2>Example 2: input and selection</h2>
+<p>Trace tables often come with a list of input values. Use them in order, one per <code>INPUT</code> statement.</p>
+<pre><code>DECLARE Number, Biggest, HowMany : INTEGER
+Biggest ← 0
+HowMany ← 0
+INPUT Number
+WHILE Number &lt;&gt; -1 DO
+  HowMany ← HowMany + 1
+  IF Number &gt; Biggest
+    THEN
+      Biggest ← Number
+  ENDIF
+  INPUT Number
+ENDWHILE
+OUTPUT HowMany, &quot; numbers, largest &quot;, Biggest</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 7, 12, 3, -1:</p><pre class="pw-output">  (entered) 7
+  (entered) 12
+  (entered) 3
+  (entered) -1
+3  numbers, largest  12</pre>
+<p>Input values: 7, 12, 3, -1</p>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Biggest</th>
+<th>HowMany</th>
+<th>OUTPUT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>12</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>-1</td>
+<td></td>
+<td></td>
+<td>3 numbers, largest 12</td>
+</tr>
+</tbody>
+</table>
+<p>On the row for 3, <code>Biggest</code> does not change because 3 is not greater than 12, so the cell is left blank.</p>
+<h2>Example 3: tracing a nested loop</h2>
+<pre><code>DECLARE Outer, Inner, Product : INTEGER
+FOR Outer ← 1 TO 2
+  FOR Inner ← 1 TO 3
+    Product ← Outer * Inner
+    IF Product &gt; 2
+      THEN
+        OUTPUT Outer, &quot; x &quot;, Inner
+    ENDIF
+  NEXT Inner
+NEXT Outer</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">1  x  3
+2  x  2
+2  x  3</pre>
+<table>
+<thead>
+<tr>
+<th>Outer</th>
+<th>Inner</th>
+<th>Product</th>
+<th>OUTPUT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>3</td>
+<td>3</td>
+<td>1 x 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>2</td>
+<td>4</td>
+<td>2 x 2</td>
+</tr>
+<tr>
+<td></td>
+<td>3</td>
+<td>6</td>
+<td>2 x 3</td>
+</tr>
+</tbody>
+</table>
+<p>The inner loop runs completely (1, 2, 3) for each value of the outer loop.</p>
+<h2>Using a dry run to find a logic error</h2>
+<p>Dry runs are the fastest way to find logic errors, which produce wrong answers without crashing. This algorithm is meant to count how many of five values are <strong>at least</strong> 50:</p>
+<pre><code>Passes ← 0
+FOR Index ← 1 TO 5
+  IF Marks[Index] &gt; 50
+    THEN
+      Passes ← Passes + 1
+  ENDIF
+NEXT Index</code></pre>
+<p>Trace it with the marks 50, 72, 49, 50, 91. The table gives <code>Passes</code> = 2, but the correct answer is 4: the two marks of exactly 50 were not counted. The fix is to change <code>&gt;</code> to <code>&gt;=</code>. Choosing test data <strong>on the boundary</strong> (here, 50) is what exposed the error. See <a href="/learn/validation-and-verification.html">validation and verification</a> for more on choosing test data.</p>
+<h2>Checking your trace with the IDE</h2>
+<p>You can type an exam algorithm into the <a href="/">pseudocode IDE</a> and add temporary <code>OUTPUT</code> statements inside the loop to print the variables on each pass. The printed lines are your trace table, row by row. This is an excellent way to check practice answers, but in the exam you must do it by hand, so practise both.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> Complete a trace table for the algorithm below using the input values 4 and 6. <em>(4 marks)</em></p>
+<pre><code>DECLARE A, B, Answer : INTEGER
+INPUT A
+INPUT B
+Answer ← 1
+WHILE B &gt; 0 DO
+  IF MOD(B, 2) = 1
+    THEN
+      Answer ← Answer * A
+  ENDIF
+  A ← A * A
+  B ← DIV(B, 2)
+ENDWHILE
+OUTPUT Answer</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 4, 6:</p><pre class="pw-output">  (entered) 4
+  (entered) 6
+4096</pre>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>Answer</th>
+<th>OUTPUT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>6</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>256</td>
+<td>1</td>
+<td>16</td>
+<td></td>
+</tr>
+<tr>
+<td>65536</td>
+<td>0</td>
+<td>4096</td>
+<td>4096</td>
+</tr>
+</tbody>
+</table>
+<p>The algorithm calculates A to the power B (4 to the power 6 is 4096) using repeated squaring. Questions often finish with "State the purpose of this algorithm", so always look at the inputs and output together once the table is complete.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. When should you write a new row in a trace table?</strong>
+Each time a variable changes value or an output is produced, following the order of the statements. Some mark schemes accept one row per loop pass; follow the layout given in the question.</p>
+<p><strong>2. What is the purpose of a dry run?</strong>
+To find out what an algorithm does, or to find logic errors, by following it by hand with test data, without running it on a computer.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>One column per variable, one for key conditions, and one for output.</li>
+<li>Work line by line and record a value only when it changes.</li>
+<li>Re-check loop conditions every time, including the final check that ends the loop.</li>
+<li>Use input values in the order given.</li>
+<li>When finished, read the inputs and outputs together to state the algorithm's purpose.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>You will usually be given an algorithm, a set of input values and a partly drawn table. Marks are typically awarded per column or per group of rows, so a mistake early on does not lose all the marks if the rest follows correctly from it. Neat, consistent rows matter: the examiner must be able to read your sequence of values.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Copying unchanged values onto every row, then making a copying error.</li>
+<li>Updating a variable before its line is reached.</li>
+<li>Forgetting to check the loop condition one final time.</li>
+<li>Writing the output on the wrong row, or forgetting it altogether.</li>
+<li>Using input values out of order.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Trace Example 1 again with the condition changed to <code>Count &lt; 4</code>. What is output?</li>
+<li>Trace the linear search on the <a href="/learn/linear-search.html">linear search page</a> for a value that is not present.</li>
+<li>Write an algorithm with a logic error and swap it with a friend to trace.</li>
+</ol>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/validation-and-verification.html">Validation and Verification Checks with Pseudocode Examples</a> — The difference between validation and verification, the main validation checks with pseudocode, check digits, and choosing test data.</li><li><a href="/learn/logic-gates-truth-tables.html">Logic Gates and Truth Tables: AND, OR, NOT, NAND, NOR, XOR</a> — The six logic gates, truth tables for one and two inputs, combining gates into circuits, logic expressions and checking them with pseudocode.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

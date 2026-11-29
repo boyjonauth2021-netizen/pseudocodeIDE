@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bubble Sort in Pseudocode, with an Early-Exit Flag | pseudocode-web.com</title>
+  <meta name="description" content="The bubble sort standard method for 2210 and 9618: how each pass works, a complete pseudocode solution with a swap flag, a pass-by-pass trace and exam tips." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/bubble-sort.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/bubble-sort.html" />
+  <meta property="og:title" content="Bubble Sort in Pseudocode, with an Early-Exit Flag | pseudocode-web.com" />
+  <meta property="og:description" content="The bubble sort standard method for 2210 and 9618: how each pass works, a complete pseudocode solution with a swap flag, a pass-by-pass trace and exam tips." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bubble Sort in Pseudocode, with an Early-Exit Flag", "description": "The bubble sort standard method for 2210 and 9618: how each pass works, a complete pseudocode solution with a swap flag, a pass-by-pass trace and exam tips.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/bubble-sort.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Sorting</p>
+<article>
+<h1>Bubble Sort in Pseudocode, with an Early-Exit Flag</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Sorting</span></div>
+<p><strong>Bubble sort</strong> puts a list in order by repeatedly comparing <strong>neighbouring</strong> items and swapping them if they are in the wrong order. After the first full pass, the largest item has "bubbled" to the end. After the second pass, the second largest is in place, and so on. It is a named standard method in 2210 and a required algorithm in 9618, so you need to be able to write it without notes.</p>
+<h2>Swapping two values</h2>
+<p>Every sort needs a swap, and every swap needs a <strong>temporary variable</strong>. Without it, the first assignment overwrites one of the values:</p>
+<pre><code>DECLARE First, Second, Temp : INTEGER
+First ← 9
+Second ← 4
+Temp ← First
+First ← Second
+Second ← Temp
+OUTPUT &quot;First is now &quot;, First, &quot;, second is now &quot;, Second</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">First is now  4 , second is now  9</pre>
+<h2>One pass of bubble sort</h2>
+<p>For a list of n items, one pass compares positions 1 and 2, then 2 and 3, and so on up to n-1 and n. That is n-1 comparisons. Here is one pass over six numbers:</p>
+<pre><code>DECLARE List : ARRAY[1:6] OF INTEGER
+DECLARE Index, Temp : INTEGER
+List[1] ← 31
+List[2] ← 7
+List[3] ← 52
+List[4] ← 18
+List[5] ← 4
+List[6] ← 26
+FOR Index ← 1 TO 5
+  IF List[Index] &gt; List[Index + 1]
+    THEN
+      Temp ← List[Index]
+      List[Index] ← List[Index + 1]
+      List[Index + 1] ← Temp
+  ENDIF
+NEXT Index
+OUTPUT List[1], List[2], List[3], List[4], List[5], List[6]</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">7 31 18 4 26 52</pre>
+<p>After one pass the largest value, 52, is in position 6, but the rest is still out of order. More passes are needed.</p>
+<h2>The full algorithm with an early exit</h2>
+<p>Two improvements turn a basic bubble sort into the efficient version examiners like to see:</p>
+<ol>
+<li><strong>A swap flag.</strong> If a whole pass makes no swaps, the list is already sorted and the algorithm can stop.</li>
+<li><strong>A shrinking boundary.</strong> After each pass, one more item at the end is in its final place, so the next pass can stop one position earlier.</li>
+</ol>
+<pre><code>DECLARE List : ARRAY[1:8] OF INTEGER
+DECLARE Index, Temp, Boundary, Passes : INTEGER
+DECLARE Swapped : BOOLEAN
+List[1] ← 31
+List[2] ← 7
+List[3] ← 52
+List[4] ← 18
+List[5] ← 4
+List[6] ← 26
+List[7] ← 40
+List[8] ← 11
+Boundary ← 7
+Passes ← 0
+REPEAT
+  Swapped ← FALSE
+  FOR Index ← 1 TO Boundary
+    IF List[Index] &gt; List[Index + 1]
+      THEN
+        Temp ← List[Index]
+        List[Index] ← List[Index + 1]
+        List[Index + 1] ← Temp
+        Swapped ← TRUE
+    ENDIF
+  NEXT Index
+  Boundary ← Boundary - 1
+  Passes ← Passes + 1
+UNTIL (Swapped = FALSE) OR (Boundary = 0)
+OUTPUT &quot;Sorted after &quot;, Passes, &quot; passes:&quot;
+FOR Index ← 1 TO 8
+  OUTPUT List[Index]
+NEXT Index</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Sorted after  6  passes:
+4
+7
+11
+18
+26
+31
+40
+52</pre>
+<h2>Pass-by-pass trace</h2>
+<p>Starting list: 31, 7, 52, 18, 4, 26, 40, 11</p>
+<table>
+<thead>
+<tr>
+<th>After pass</th>
+<th>List</th>
+<th>Swaps made?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7, 31, 18, 4, 26, 40, 11, 52</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7, 18, 4, 26, 31, 11, 40, 52</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7, 4, 18, 26, 11, 31, 40, 52</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4, 7, 18, 11, 26, 31, 40, 52</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4, 7, 11, 18, 26, 31, 40, 52</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4, 7, 11, 18, 26, 31, 40, 52</td>
+<td>no, so stop</td>
+</tr>
+</tbody>
+</table>
+<p>The algorithm needed six passes, not seven: the sixth pass made no swaps, which proves the list was sorted. On a list that is already sorted, the flag version finishes after a single pass.</p>
+<h2>Sorting as a reusable procedure (9618)</h2>
+<p>At A Level you will often write the sort as a procedure that receives the array <strong>by reference</strong>, so the caller's array is the one that gets sorted. Sorting strings works the same way, because strings are compared alphabetically.</p>
+<pre><code>PROCEDURE BubbleSort(BYREF Names : ARRAY OF STRING, Size : INTEGER)
+  DECLARE Index, Boundary : INTEGER
+  DECLARE Temp : STRING
+  DECLARE Swapped : BOOLEAN
+  Boundary ← Size - 1
+  REPEAT
+    Swapped ← FALSE
+    FOR Index ← 1 TO Boundary
+      IF Names[Index] &gt; Names[Index + 1]
+        THEN
+          Temp ← Names[Index]
+          Names[Index] ← Names[Index + 1]
+          Names[Index + 1] ← Temp
+          Swapped ← TRUE
+      ENDIF
+    NEXT Index
+    Boundary ← Boundary - 1
+  UNTIL (Swapped = FALSE) OR (Boundary = 0)
+ENDPROCEDURE
+DECLARE Team : ARRAY[1:5] OF STRING
+DECLARE Index : INTEGER
+Team[1] ← &quot;Yusuf&quot;
+Team[2] ← &quot;Anaya&quot;
+Team[3] ← &quot;Marc&quot;
+Team[4] ← &quot;Chen&quot;
+Team[5] ← &quot;Leela&quot;
+CALL BubbleSort(Team, 5)
+FOR Index ← 1 TO 5
+  OUTPUT Team[Index]
+NEXT Index</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Anaya
+Chen
+Leela
+Marc
+Yusuf</pre>
+<p>To sort into <strong>descending</strong> order, change the comparison from <code>&gt;</code> to <code>&lt;</code>.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> Describe how the variable <code>Swapped</code> makes a bubble sort more efficient. <em>(2 marks)</em></p>
+<p><strong>Answer.</strong> <code>Swapped</code> is set to FALSE at the start of each pass and to TRUE whenever two items are exchanged. If a complete pass finishes with <code>Swapped</code> still FALSE, no items were out of order, so the list is sorted and the outer loop stops, avoiding unnecessary passes.</p>
+<h2>Efficiency</h2>
+<p>In the worst case (a list in reverse order) bubble sort makes about n²/2 comparisons, so it is slow for large lists. It is still worth knowing because it is simple, sorts the list in place without needing extra memory, and with the flag it is fast for lists that are already almost sorted. <a href="/learn/insertion-sort.html">Insertion sort</a> is usually faster in practice.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. After the first pass of an ascending bubble sort, what is guaranteed?</strong>
+The largest value is in the last position. Each later pass places the next largest value just before it.</p>
+<p><strong>2. Why can each pass check one fewer pair than the pass before?</strong>
+Because the items at the end are already in their final positions, comparing them again cannot cause a swap.</p>
+<p><strong>3. What does the swap flag tell the algorithm?</strong>
+If a complete pass makes no swaps, every pair is already in order, so the list is sorted and the algorithm can stop early.</p>
+<p><strong>4. Why is a temporary variable needed to swap two elements?</strong>
+Assigning one element to the other overwrites its value. The temporary variable keeps a copy so both values survive the swap.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>Bubble sort compares neighbours and swaps them when they are out of order.</li>
+<li>A swap needs a temporary variable.</li>
+<li>After pass k, the k largest items are in their final positions.</li>
+<li>A <code>Swapped</code> flag stops the algorithm as soon as a pass makes no swaps.</li>
+<li>Reducing the inner loop's end point each pass avoids comparing items already in place.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>At 2210 you may be asked to write a bubble sort in full, to complete one with gaps, or to show the state of a small list after each pass. At 9618 you are more likely to be asked to write an efficient version (flag and shrinking boundary), to sort an array of records on one field, or to compare bubble sort with insertion sort. When you write it from memory, check the inner loop bounds first: they are the part examiners check most carefully.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Looping the inner FOR to n instead of n-1, which compares beyond the end of the array.</li>
+<li>Swapping without a temporary variable.</li>
+<li>Resetting <code>Swapped</code> outside the outer loop, so the early exit never happens.</li>
+<li>Comparing <code>List[Index]</code> with <code>List[Index - 1]</code> while also starting the loop at 1.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Show the list 5, 1, 4, 2 after each pass of a bubble sort.</li>
+<li>How many comparisons does the first pass make on a list of 20 items?</li>
+<li>Modify the procedure to sort numbers into descending order.</li>
+</ol>
+<p><strong>Answer to 2.</strong> 19 comparisons, because each item except the last is compared with its right-hand neighbour.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/binary-search.html">Binary Search in Pseudocode for 9618 (with Trace Table)</a> — Halving a sorted list with lower, upper and middle pointers; iterative function; efficiency compared with linear search.</li><li><a href="/learn/insertion-sort.html">Insertion Sort in Pseudocode for 9618 Paper 2</a> — Building a sorted section one item at a time by shifting larger items right; trace table and comparison with bubble sort.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

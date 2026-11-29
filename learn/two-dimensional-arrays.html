@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Arrays in Pseudocode: Rows, Columns, Totals and Searching | pseudocode-web.com</title>
+  <meta name="description" content="Declaring and using two-dimensional arrays in Cambridge 2210 and 9618 pseudocode: nested loops, row and column totals, finding a value and a worked exam question." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/two-dimensional-arrays.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/two-dimensional-arrays.html" />
+  <meta property="og:title" content="2D Arrays in Pseudocode: Rows, Columns, Totals and Searching | pseudocode-web.com" />
+  <meta property="og:description" content="Declaring and using two-dimensional arrays in Cambridge 2210 and 9618 pseudocode: nested loops, row and column totals, finding a value and a worked exam question." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2D Arrays in Pseudocode: Rows, Columns, Totals and Searching", "description": "Declaring and using two-dimensional arrays in Cambridge 2210 and 9618 pseudocode: nested loops, row and column totals, finding a value and a worked exam question.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/two-dimensional-arrays.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Arrays</p>
+<article>
+<h1>2D Arrays in Pseudocode: Rows, Columns, Totals and Searching</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Arrays</span></div>
+<p>A <strong>two-dimensional (2D) array</strong> stores data in a table of rows and columns, all of the same data type. They appear in both 2210 and 9618 papers, typically for things like marks for several students across several tests, seats in a theatre, or a game board. This article explains how to declare, fill and process them, with programs tested in this site's <a href="/">pseudocode IDE</a>.</p>
+<h2>Declaring a 2D array</h2>
+<p>The Cambridge format gives the bounds of each dimension, separated by a comma: rows first, then columns.</p>
+<pre><code>DECLARE &lt;identifier&gt; : ARRAY[&lt;lower&gt;:&lt;upper&gt;, &lt;lower&gt;:&lt;upper&gt;] OF &lt;data type&gt;</code></pre>
+<p>For example, test marks for 4 students in 3 tests:</p>
+<pre><code>DECLARE Marks : ARRAY[1:4, 1:3] OF INTEGER</code></pre>
+<p>An element is accessed with two indexes: <code>Marks[2, 3]</code> is the mark for student 2 in test 3. A useful habit is to always think "row, column" in that order, and to name your loop variables <code>Row</code> and <code>Col</code> (or <code>Student</code> and <code>Test</code>) rather than <code>i</code> and <code>j</code>, so the meaning stays clear.</p>
+<h2>Filling and displaying a 2D array</h2>
+<p>Nested FOR loops visit every element: the outer loop moves down the rows, the inner loop moves across the columns.</p>
+<pre><code>DECLARE Table : ARRAY[1:3, 1:4] OF INTEGER
+DECLARE Row, Col : INTEGER
+DECLARE Line : STRING
+FOR Row ← 1 TO 3
+  FOR Col ← 1 TO 4
+    Table[Row, Col] ← Row * Col
+  NEXT Col
+NEXT Row
+FOR Row ← 1 TO 3
+  Line ← &quot;&quot;
+  FOR Col ← 1 TO 4
+    Line ← Line &amp; NUM_TO_STR(Table[Row, Col]) &amp; &quot;  &quot;
+  NEXT Col
+  OUTPUT Line
+NEXT Row</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">1  2  3  4  
+2  4  6  8  
+3  6  9  12</pre>
+<p>Building each row into a string before outputting it displays the array as a grid, which is much easier to read than one value per line.</p>
+<h2>Row totals and column totals</h2>
+<p>These are the two most common 2D array tasks. For a <strong>row total</strong> the outer loop is the row and the total is reset for each row. For a <strong>column total</strong> the loops swap roles: the outer loop is the column.</p>
+<pre><code>DECLARE Marks : ARRAY[1:4, 1:3] OF INTEGER
+DECLARE Student, Test, Total : INTEGER
+Marks[1, 1] ← 14
+Marks[1, 2] ← 17
+Marks[1, 3] ← 12
+Marks[2, 1] ← 9
+Marks[2, 2] ← 11
+Marks[2, 3] ← 15
+Marks[3, 1] ← 18
+Marks[3, 2] ← 19
+Marks[3, 3] ← 20
+Marks[4, 1] ← 7
+Marks[4, 2] ← 13
+Marks[4, 3] ← 10
+FOR Student ← 1 TO 4
+  Total ← 0
+  FOR Test ← 1 TO 3
+    Total ← Total + Marks[Student, Test]
+  NEXT Test
+  OUTPUT &quot;Student &quot;, Student, &quot; total: &quot;, Total
+NEXT Student
+FOR Test ← 1 TO 3
+  Total ← 0
+  FOR Student ← 1 TO 4
+    Total ← Total + Marks[Student, Test]
+  NEXT Student
+  OUTPUT &quot;Test &quot;, Test, &quot; average: &quot;, Total / 4
+NEXT Test</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Student  1  total:  43
+Student  2  total:  35
+Student  3  total:  57
+Student  4  total:  30
+Test  1  average:  12
+Test  2  average:  15
+Test  3  average:  14.25</pre>
+<p>The position of <code>Total ← 0</code> is the key mark point. It goes <strong>inside</strong> the outer loop but <strong>before</strong> the inner loop, so every row (or column) starts again from zero.</p>
+<h2>Searching a 2D array</h2>
+<p>To find where a value is stored, check every cell and record the row and column when you find it. This example finds the first empty seat (marked with a dot) in a small theatre plan:</p>
+<pre><code>DECLARE Seats : ARRAY[1:3, 1:4] OF CHAR
+DECLARE Row, Col, FoundRow, FoundCol : INTEGER
+FOR Row ← 1 TO 3
+  FOR Col ← 1 TO 4
+    Seats[Row, Col] ← &#x27;X&#x27;
+  NEXT Col
+NEXT Row
+Seats[2, 3] ← &#x27;.&#x27;
+Seats[3, 1] ← &#x27;.&#x27;
+FoundRow ← 0
+FoundCol ← 0
+FOR Row ← 1 TO 3
+  FOR Col ← 1 TO 4
+    IF (Seats[Row, Col] = &#x27;.&#x27;) AND (FoundRow = 0)
+      THEN
+        FoundRow ← Row
+        FoundCol ← Col
+    ENDIF
+  NEXT Col
+NEXT Row
+IF FoundRow = 0
+  THEN
+    OUTPUT &quot;Sorry, the show is full&quot;
+  ELSE
+    OUTPUT &quot;First free seat: row &quot;, FoundRow, &quot;, seat &quot;, FoundCol
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">First free seat: row  2 , seat  3</pre>
+<p>The condition <code>FoundRow = 0</code> makes sure that only the <strong>first</strong> free seat is recorded; later free seats do not overwrite it.</p>
+<h2>2D array or parallel 1D arrays?</h2>
+<p>All elements of a 2D array must share one data type. If you need a name (string) alongside marks (integers), use a 1D array of names in parallel with the 2D array of marks, linked by the same row index:</p>
+<pre><code>DECLARE Names : ARRAY[1:3] OF STRING
+DECLARE Marks : ARRAY[1:3, 1:2] OF INTEGER
+DECLARE Index : INTEGER
+Names[1] ← &quot;Aisha&quot;
+Names[2] ← &quot;Bruno&quot;
+Names[3] ← &quot;Kavi&quot;
+Marks[1, 1] ← 62
+Marks[1, 2] ← 71
+Marks[2, 1] ← 55
+Marks[2, 2] ← 48
+Marks[3, 1] ← 80
+Marks[3, 2] ← 77
+FOR Index ← 1 TO 3
+  OUTPUT Names[Index], &quot;: &quot;, Marks[Index, 1] + Marks[Index, 2]
+NEXT Index</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Aisha :  133
+Bruno :  103
+Kavi :  157</pre>
+<p>In 9618 an array of <strong>records</strong> is often a better design, see <a href="/learn/records-user-defined-types.html">records and user-defined types</a>.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> A 2D array <code>Rainfall[1:12, 1:5]</code> holds the rainfall for each month (rows) at five weather stations (columns). Write pseudocode to output, for each station, the total rainfall for the year. <em>(4 marks)</em></p>
+<p><strong>Answer.</strong></p>
+<pre><code>FOR Station ← 1 TO 5
+  Total ← 0
+  FOR Month ← 1 TO 12
+    Total ← Total + Rainfall[Month, Station]
+  NEXT Month
+  OUTPUT &quot;Station &quot;, Station, &quot; total &quot;, Total
+NEXT Station</code></pre>
+<p>Mark points: outer loop over the 5 stations; total reset inside the outer loop; inner loop over the 12 months with the correct index order; output inside the outer loop after the inner loop.</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. How many elements does <code>DECLARE Seats : ARRAY[1:12, 1:20] OF BOOLEAN</code> hold?</strong>
+12 × 20 = 240 elements.</p>
+<p><strong>2. To total each row of a 2D array, which loop goes on the outside?</strong>
+The row loop. The total for a row is set to 0 just inside the row loop, the column loop adds every value in that row, and the total is output after the column loop ends.</p>
+<p><strong>3. What is the difference between <code>Marks[2, 5]</code> and <code>Marks[5, 2]</code>?</strong>
+With the first index as the row, <code>Marks[2, 5]</code> is row 2, column 5, while <code>Marks[5, 2]</code> is row 5, column 2. Mixing them up is a common error and may even go past the array bounds.</p>
+<p><strong>4. When is a 2D array a better choice than two 1D arrays?</strong>
+When every value has the same data type and naturally belongs in a grid, such as marks for every student in every test. If the values have different types, such as names and marks, use parallel 1D arrays or an array of records.</p>
+<p><strong>5. How do you search a 2D array and stop as soon as a value is found?</strong>
+Use nested loops controlled by a flag, or WHILE loops for both the row and the column, so the search ends when the flag becomes TRUE.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li>Declare 2D arrays with two sets of bounds: rows first, then columns.</li>
+<li>Access elements with two indexes in the same order as the declaration.</li>
+<li>Nested FOR loops visit every element; the outer loop chooses the row (or column) being processed.</li>
+<li>Reset row or column totals inside the outer loop, before the inner loop.</li>
+<li>A 2D array holds one data type; use parallel arrays or records for mixed data.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>2D arrays feature in the longer programming scenarios at both levels, for example sales per salesperson per month, or a seating plan. Typical tasks are: initialise every element, total each row or column, find the largest value and its position, and output the array as a table. Using meaningful loop variable names makes it far easier for you (and the examiner) to check that the indexes are in the right order.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Swapping the index order, such as <code>Marks[Test, Student]</code> when the array is declared as students by tests.</li>
+<li>Resetting the total in the wrong place.</li>
+<li>Using the wrong upper bound for one of the loops.</li>
+<li>Trying to store different data types in the same 2D array.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Output the largest value in a 5 × 5 array and its row and column.</li>
+<li>Count how many cells of <code>Seats</code> are free.</li>
+<li>Explain the difference between <code>Grid[2, 4]</code> and <code>Grid[4, 2]</code>.</li>
+</ol>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/insertion-sort.html">Insertion Sort in Pseudocode for 9618 Paper 2</a> — Building a sorted section one item at a time by shifting larger items right; trace table and comparison with bubble sort.</li><li><a href="/learn/string-handling.html">String Handling in CIE Pseudocode: LENGTH, MID, LEFT, RIGHT, UCASE</a> — LENGTH, LEFT, RIGHT, MID, UCASE, LCASE, ASC, CHR, concatenation with &amp;, looping through characters.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

@@ -3,882 +3,565 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIE 9618 pseudocode — language reference</title>
+  <title>CIE Pseudocode Language Reference (9618 and 2210) | pseudocode-web.com</title>
+  <meta name="description" content="A complete quick reference for Cambridge 9618 and 2210 pseudocode: layout, data types, selection, loops, arrays, records, user-defined types, files, string functions, procedures and functions, with examples tested in the IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/pseudocode-reference.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/pseudocode-reference.html" />
+  <meta property="og:title" content="CIE Pseudocode Language Reference (9618 and 2210) | pseudocode-web.com" />
+  <meta property="og:description" content="A complete quick reference for Cambridge 9618 and 2210 pseudocode: layout, data types, selection, loops, arrays, records, user-defined types, files, string functions, procedures and functions, with examples tested in the IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
   <meta name="google-adsense-account" content="ca-pub-3635078997966836">
-  <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
-  <style>
-    :root {
-      --bg: #0b1220;
-      --card: #111827;
-      --card-border: #1f2937;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --code-bg: #020617;
-      --code-border: #334155;
-      --warn-bg: rgba(251, 191, 36, 0.1);
-      --warn-border: rgba(251, 191, 36, 0.35);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      font-size: 1.05rem;
-    }
-
-    .wrap {
-      max-width: 52rem;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
-    }
-
-    header.doc-head {
-      margin-bottom: 2.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    header.doc-head h1 {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin: 0 0 0.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    header.doc-head .meta {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    nav.toc {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    nav.toc h2 {
-      font-family: system-ui, sans-serif;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin: 0 0 0.75rem;
-    }
-
-    nav.toc ol {
-      margin: 0;
-      padding-left: 1.25rem;
-    }
-
-    nav.toc a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    nav.toc a:hover {
-      text-decoration: underline;
-    }
-
-    section {
-      margin-bottom: 2.75rem;
-    }
-
-    section h2 {
-      font-family: system-ui, sans-serif;
-      font-size: 1.35rem;
-      font-weight: 650;
-      margin: 0 0 1rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 2px solid var(--accent-soft);
-      color: #f1f5f9;
-    }
-
-    section h3 {
-      font-family: system-ui, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin: 1.75rem 0 0.65rem;
-      color: #cbd5e1;
-    }
-
-    p {
-      margin: 0 0 1rem;
-    }
-
-    ul {
-      margin: 0 0 1rem;
-      padding-left: 1.35rem;
-    }
-
-    li { margin-bottom: 0.35rem; }
-
-    .source {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      margin: 1rem 0 1.5rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .note {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      margin: 1.25rem 0;
-      font-size: 0.98rem;
-    }
-
-    .note strong {
-      color: #fcd34d;
-    }
-
-    pre.example {
-      background: var(--code-bg);
-      border: 1px solid var(--code-border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      overflow-x: auto;
-      font-family: "Consolas", "Monaco", "Courier New", monospace;
-      font-size: 0.86rem;
-      line-height: 1.45;
-      margin: 0.75rem 0 1.25rem;
-      white-space: pre;
-    }
-
-    code.inline {
-      font-family: "Consolas", "Monaco", monospace;
-      font-size: 0.9em;
-      background: rgba(15, 23, 42, 0.9);
-      padding: 0.12em 0.4em;
-      border-radius: 4px;
-      border: 1px solid var(--code-border);
-    }
-
-    table.ref {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      margin: 0.75rem 0 1.25rem;
-    }
-
-    table.ref th,
-    table.ref td {
-      border: 1px solid var(--code-border);
-      padding: 0.4rem 0.55rem;
-      text-align: left;
-    }
-
-    table.ref th {
-      background: rgba(15, 23, 42, 0.85);
-    }
-
-    .ad-slot {
-      max-width: 728px;
-      margin: 2rem auto 0.5rem;
-      padding: 0.5rem 0;
-      min-height: 90px;
-      text-align: center;
-    }
-
-    footer.doc-foot {
-      margin-top: 3rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--card-border);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media print {
-      body { background: #fff; color: #111; }
-      .wrap { max-width: none; }
-      pre.example { border: 1px solid #ccc; background: #f8fafc; color: #0f172a; }
-      nav.toc { break-inside: avoid; }
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
 </head>
-<body>
-  <div class="wrap">
-    <header class="doc-head">
-      <h1>Pseudocode — language reference</h1>
-      <p class="meta">
-        Syntax, structure, and examples for CIE 9618–style pseudocode. These notes describe the common
-        notation for teaching and written exams, not a specific programming environment.
-      </p>
-    </header>
-
-    <p class="source">
-      For assessments, use the form of pseudocode and identifier tables required by the mark scheme.
-      The examples here are not tied to any particular interpreter or online IDE.
-    </p>
-
-    <nav class="toc" aria-label="Contents">
-      <h2>Contents</h2>
-      <ol>
-        <li><a href="#conventions">Layout and identifier rules</a></li>
-        <li><a href="#basic-stmts">Input, output, assignment, operators</a></li>
-        <li><a href="#selection">Relational, logic, IF, CASE</a></li>
-        <li><a href="#iteration">FOR, REPEAT, WHILE</a></li>
-        <li><a href="#data-types">Data types and <code class="inline">DECLARE</code></a></li>
-        <li><a href="#records">Records: <code class="inline">TYPE</code> / <code class="inline">ENDTYPE</code></a></li>
-        <li><a href="#user-types">Enumerated, pointer and set types (Paper 3)</a></li>
-        <li><a href="#arrays">Arrays 1D and 2D</a></li>
-        <li><a href="#search-sort">Linear search and bubble sort</a></li>
-        <li><a href="#files">Text files</a></li>
-        <li><a href="#adts">Stacks, queues, linked lists (advanced)</a></li>
-        <li><a href="#linked-list">Linked list set-up</a></li>
-        <li><a href="#string-div">String functions, DIV, MOD, INT, CIE inserts</a></li>
-        <li><a href="#procedures">Procedures, <code class="inline">BYREF</code>, <code class="inline">BYVALUE</code>, <code class="inline">CALL</code></a></li>
-        <li><a href="#functions">Functions, <code class="inline">RETURNS</code>, <code class="inline">RETURN</code></a></li>
-        <li><a href="#worked-menu">Worked menu fragment</a></li>
-      </ol>
-    </nav>
-
-    <section id="conventions">
-      <h2>1. Layout and identifier rules</h2>
-      <p>
-        Each line of pseudocode is usually a single step. Use a fixed-pitch
-        style with <strong>indentation of four spaces</strong> where required; the keywords
-        <code class="inline">THEN</code>, <code class="inline">ELSE</code> and <code class="inline">CASE</code> clauses are only
-        <strong>indented by two spaces</strong> from the keyword line above.
-      </p>
-      <p>
-        Identifier names should be <strong>meaningful</strong>. They use only
-        <code class="inline">A–Z</code>, <code class="inline">a–z</code> and <code class="inline">0–9</code> and
-        <strong>start with a letter</strong>. In pseudocode, identifiers are usually
-        <strong>case-insensitive</strong> (unlike in many real programming languages). Use an
-        <strong>identifier table</strong> in solutions when asked.
-      </p>
-      <p>
-        End-of-line comments starting with <code class="inline">//</code> are used in longer worked
-        examples (e.g. linked list initialisation).
-      </p>
-    </section>
-
-    <section id="basic-stmts">
-      <h2>2. Input, output, assignment, operators</h2>
-      <h3>2.1 Input and output</h3>
-      <p>To input a value (identifier only on the <code class="inline">INPUT</code> line in typical patterns):</p>
-      <pre class="example">INPUT StudentName</pre>
-      <p>To output a message, a value, or a combination of several items:</p>
-      <pre class="example">OUTPUT "You have made an error"
-OUTPUT StudentName
-OUTPUT "Student name is ", StudentName</pre>
-      <p>
-        <code class="inline">PRINT</code> can be used in the same way as another output form; for example, an
-        “average of integers” solution may use
-        <code class="inline">PRINT</code> in parallel with <code class="inline">INPUT</code> in the same algorithm.
-      </p>
-
-      <h3>2.2 Assignment</h3>
-      <p>Assignment uses the left arrow. Examples:</p>
-      <pre class="example">Counter ← 1
-Counter ← Counter + 1
-MyChar ← "A"
-LetterValue ← ASC(MyChar)
-StudentMark ← 40
-Percentage ← (StudentMark / 80) * 100
-Oldstring ← "Your mark is"
-NewString ← Oldstring &amp; " ninety-seven"</pre>
-      <p>
-        <code class="inline">ASC</code> returns the (ASCII) value of a character.
-        String join uses <code class="inline">&amp;</code> (and <code class="inline">+</code> appears in exam-style expressions elsewhere).
-      </p>
-
-      <h3>2.3 Arithmetic in expressions</h3>
-      <p>Operators listed with assignment: addition <code class="inline">+</code>, subtraction <code class="inline">-</code>,
-        multiplication <code class="inline">*</code>, division <code class="inline">/</code>, string concatenation <code class="inline">&amp;</code>,
-        assignment <code class="inline">←</code>.</p>
-    </section>
-
-    <section id="selection">
-      <h2>3. Relational, logic, IF, CASE</h2>
-      <h3>3.1 Relational operators (selection and conditions)</h3>
-      <p>= equal to, &lt;&gt; not equal to, &gt; greater than, &lt; less than,
-        &gt;= greater than or equal to, &lt;= less than or equal to.</p>
-      <h3>3.2 Boolean logic</h3>
-      <p>Comparisons combined with <code class="inline">AND</code>, <code class="inline">OR</code>, and <code class="inline">NOT</code> (e.g. validation
-        with brackets).</p>
-      <h3>3.3 IF — single choice, with alternative, nested</h3>
-      <pre class="example">IF MyValue &gt; YourValue
-THEN
-  OUTPUT "I win"
-ENDIF</pre>
-      <pre class="example">IF MyValue &gt; YourValue
-THEN
-  OUTPUT "I win"
-ELSE
-  OUTPUT "You win"
-ENDIF</pre>
-      <p>Nested exam-grade example:</p>
-      <pre class="example">OUTPUT "Enter your exam mark"
-INPUT Mark
-IF Mark &lt; 40
-THEN
-  Grade ← "Fail"
-ELSE
-  IF Mark &lt; 60
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html" aria-current="page">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-page">
+<p class="pw-crumbs"><a href="/">Home</a> › Reference</p>
+<h1>CIE Pseudocode Language Reference (9618 and 2210)</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a> · Updated <time datetime="2026-11-28">28 November 2026</time></p>
+<p>This page is a compact reference to the pseudocode notation used in Cambridge International <strong>9618 AS &amp; A Level</strong> and <strong>2210 O Level</strong> Computer Science. Each section gives the syntax, a short explanation in plain language, and an example that runs in this site's <a href="/">pseudocode IDE</a>; the output shown under each runnable example is the IDE's real output. For step-by-step teaching with exam questions, see the <a href="/learn/index.html">Learn articles</a>. For assessed work, always follow the pseudocode guide and insert supplied by Cambridge for your exam series.</p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#conventions">Layout and identifier rules</a></li>
+<li><a href="#basic-stmts">Input, output, assignment and operators</a></li>
+<li><a href="#selection">Selection: IF and CASE</a></li>
+<li><a href="#iteration">Iteration: FOR, REPEAT and WHILE</a></li>
+<li><a href="#data-types">Data types, DECLARE and CONSTANT</a></li>
+<li><a href="#records">Records: TYPE … ENDTYPE</a></li>
+<li><a href="#user-types">Enumerated, pointer and set types (Paper 3)</a></li>
+<li><a href="#arrays">Arrays (1D and 2D)</a></li>
+<li><a href="#search-sort">Searching and sorting</a></li>
+<li><a href="#files">Text files</a></li>
+<li><a href="#adts">Stacks and queues</a></li>
+<li><a href="#linked-list">Linked lists</a></li>
+<li><a href="#string-div">String and numeric functions</a></li>
+<li><a href="#procedures">Procedures, BYVAL and BYREF</a></li>
+<li><a href="#functions">Functions and RETURN</a></li>
+<li><a href="#worked-menu">A complete worked program</a></li>
+</ol>
+<h2 id="conventions">1. Layout and identifier rules</h2>
+<ul>
+<li>Write one statement per line. Indent the body of every loop, selection and subroutine so its structure is visible at a glance; Cambridge material indents by a consistent amount (usually two or four spaces).</li>
+<li>Keywords are written in capitals (<code>IF</code>, <code>WHILE</code>, <code>DECLARE</code>), which makes them stand out from your own names.</li>
+<li>Identifiers (names you choose) should describe their purpose, such as <code>NumberOfLaps</code> rather than <code>n</code>. They contain letters and digits only and begin with a letter.</li>
+<li>Treat identifiers as if they were case sensitive: spell each one the same way every time. In this site's IDE <code>Total</code> and <code>total</code> really are different variables.</li>
+<li>Comments start with <code>//</code> and run to the end of the line. Use them to explain <em>why</em>, not to repeat <em>what</em> the code says.</li>
+</ul>
+<h2 id="basic-stmts">2. Input, output, assignment and operators</h2>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assignment</td>
+<td><code>Identifier ← Expression</code> (type <code>&lt;-</code> in the IDE)</td>
+</tr>
+<tr>
+<td>Input</td>
+<td><code>INPUT Identifier</code></td>
+</tr>
+<tr>
+<td>Output</td>
+<td><code>OUTPUT Item1, Item2, …</code></td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td><code>+  -  *  /</code>, plus <code>DIV(x, y)</code> and <code>MOD(x, y)</code></td>
+</tr>
+<tr>
+<td>String join</td>
+<td><code>&amp;</code></td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><code>=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=</code></td>
+</tr>
+<tr>
+<td>Logic</td>
+<td><code>AND  OR  NOT</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code>DECLARE Hours, Rate : INTEGER
+DECLARE Pay : REAL
+OUTPUT &quot;Hours worked?&quot;
+INPUT Hours
+OUTPUT &quot;Hourly rate in rupees?&quot;
+INPUT Rate
+Pay ← Hours * Rate
+OUTPUT &quot;Pay: Rs &quot;, Pay
+OUTPUT &quot;Whole tens of rupees: &quot;, DIV(Pay, 10)
+OUTPUT &quot;Rupees left over: &quot;, MOD(Pay, 10)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 3, 40:</p><pre class="pw-output">Hours worked?
+  (entered) 3
+Hourly rate in rupees?
+  (entered) 40
+Pay: Rs  120
+Whole tens of rupees:  12
+Rupees left over:  0</pre>
+<h2 id="selection">3. Selection: IF and CASE</h2>
+<pre><code>IF &lt;condition&gt;
   THEN
-    Grade ← "Pass"
+    &lt;statements&gt;
   ELSE
-    IF Mark &lt; 80
-    THEN
-      Grade ← "Merit"
-    ELSE
-      Grade ← "Distinction"
-    ENDIF
-  ENDIF
+    &lt;statements&gt;
 ENDIF
-OUTPUT "Your grade is ", Grade</pre>
 
-      <h3>3.4 CASE — multiple choices, with OTHERWISE</h3>
-      <p>Map directions example:</p>
-      <pre class="example">CASE OF Direction
-  "N": Y ← Y + 1
-  "S": Y ← Y – 1
-  "E": X ← X + 1
-  "W": X ← X – 1
+CASE OF &lt;identifier&gt;
+  &lt;value 1&gt; : &lt;statement&gt;
+  &lt;value 2&gt; : &lt;statement&gt;
+  OTHERWISE : &lt;statement&gt;
+ENDCASE</code></pre>
+<p>The <code>ELSE</code> and <code>OTHERWISE</code> parts are optional. Use IF for ranges and combined conditions, and CASE when one value is compared against a list of options.</p>
+<pre><code>DECLARE Code : CHAR
+DECLARE Day : STRING
+INPUT Code
+CASE OF Code
+  &#x27;M&#x27; : Day ← &quot;Monday&quot;
+  &#x27;W&#x27; : Day ← &quot;Wednesday&quot;
+  &#x27;F&#x27; : Day ← &quot;Friday&quot;
+  OTHERWISE : Day ← &quot;No class&quot;
 ENDCASE
+IF Day = &quot;No class&quot;
+  THEN
+    OUTPUT &quot;Code &quot;, Code, &quot; has no class&quot;
+  ELSE
+    OUTPUT &quot;Lesson on &quot;, Day
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input W:</p><pre class="pw-output">  (entered) W
+Lesson on  Wednesday</pre>
+<p>More: <a href="/learn/selection-if-case.html">IF and CASE statements</a>.</p>
+<h2 id="iteration">4. Iteration: FOR, REPEAT and WHILE</h2>
+<pre><code>FOR &lt;identifier&gt; ← &lt;start&gt; TO &lt;end&gt; [STEP &lt;increment&gt;]
+  &lt;statements&gt;
+NEXT &lt;identifier&gt;
 
-CASE OF Direction
-  "N": Y ← Y + 1
-  "S": Y ← Y – 1
-  "E": X ← X + 1
-  "W": X ← X – 1
-OTHERWISE : OUTPUT "Error"
-ENDCASE</pre>
-      <p>Integer menu example — value, range, condition, and <code class="inline">OTHERWISE</code>:</p>
-      <pre class="example">DECLARE choice : INTEGER
-OUTPUT "Please enter your choice "
-INPUT choice
-CASE OF choice
-  1 : OUTPUT "Routine 1 "
-  2 : OUTPUT "Routine 2 "
-  3 : OUTPUT "Routine 3 "
-  4 … 6 : OUTPUT "Routine not written"
-  10 : Exit
-  OTHERWISE OUTPUT "Incorrect choice"
-ENDCASE</pre>
-    </section>
-
-    <section id="iteration">
-      <h2>4. FOR, REPEAT, WHILE</h2>
-      <h3>4.1 FOR — fixed repeats; optional STEP</h3>
-      <p>In a <code class="inline">FOR</code> loop, <code class="inline">STEP</code> is optional and must be a whole number. Examples:</p>
-      <pre class="example">Total ← 0
-FOR Counter ← 1 TO 10
-  OUTPUT "Enter a number "
-  INPUT Number
-  Total ← Total + Number
-NEXT Counter
-OUTPUT "The total is ", Total
-
-FOR Counter ← 1 TO 10 STEP 2
-  OUTPUT Counter
-NEXT Counter</pre>
-      <p>
-        Some algorithms use <code class="inline">=</code> in the <code class="inline">FOR</code> line (e.g. bubble sort) instead of
-        <code class="inline">←</code>. Use the form your course or mark scheme expects; both forms appear in past material.
-      </p>
-      <h3>4.2 REPEAT — UNTIL (post-condition)</h3>
-      <pre class="example">REPEAT
-  OUTPUT "Please enter a positive number "
-  INPUT Number
-UNTIL Number &gt; 0
-
-Number ← 0
-WHILE Number &gt;= 0 DO
-  OUTPUT "Please enter a negative number "
-  INPUT Number
-ENDWHILE</pre>
-      <h3>4.3 REPEAT/UNTIL and INT for validation</h3>
-      <pre class="example">REPEAT
-  OUTPUT "Please enter a positive number less than fifty"
-  INPUT Number
-UNTIL (Number &gt; 0) AND (Number &lt; 50)
-Total ← 0
 REPEAT
-  PRINT "Enter the number of values to average"
-  INPUT Number
-UNTIL (Number &gt; 0) AND (Number = INT(Number))
-FOR Counter ← 1 TO Number
-  REPEAT
-    PRINT "Enter an integer value "
-    INPUT Value
-  UNTIL Value = INT(Value)
-  Total ← Total + Value
-NEXT Counter
-Average ← Total / Number
-PRINT "The average of ", Number, " values is ", Average</pre>
-      <h3>4.4 WHILE — DO — ENDWHILE</h3>
-      <pre class="example">OUTPUT "Please enter the radius of the sphere "
-INPUT radius
-WHILE radius &lt;= 0 DO
-  OUTPUT "Please enter a positive number "
-  INPUT radius
-ENDWHILE</pre>
-      <h3>4.5 Validation loop</h3>
-      <p>REPEAT until value is in range (0–10 inclusive) — two equivalent patterns:</p>
-      <pre class="example">REPEAT
-  OUTPUT "Enter value "
-  INPUT value
-UNTIL value &lt; 0 OR value &gt; 10
+  &lt;statements&gt;
+UNTIL &lt;condition&gt;
 
-OUTPUT "Enter value "
-INPUT value
-WHILE value &lt; 0 OR value &gt; 10 DO
-  OUTPUT "Enter value "
-  INPUT value
-ENDWHILE</pre>
-    </section>
-
-    <section id="data-types">
-      <h2>5. Data types and <code class="inline">DECLARE</code></h2>
-      <p>Basic types you need in pseudocode:</p>
-      <table class="ref" aria-label="Basic data types">
-        <thead>
-          <tr><th>Data type</th><th>Description (short)</th><th>Pseudocode</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Boolean</td><td>True / False</td><td>BOOLEAN</td></tr>
-          <tr><td>char</td><td>Single character</td><td>CHAR</td></tr>
-          <tr><td>date</td><td>Date</td><td>DATE</td></tr>
-          <tr><td>integer</td><td>Whole number</td><td>INTEGER</td></tr>
-          <tr><td>real</td><td>Number with a decimal point</td><td>REAL</td></tr>
-          <tr><td>string</td><td>Sequence of characters</td><td>STRING</td></tr>
-        </tbody>
-      </table>
-      <p>Declaration form in pseudocode:</p>
-      <pre class="example">DECLARE &lt;identifier&gt; : &lt;data type&gt;
-DECLARE h, w, r, Perimeter, Area : REAL
-DECLARE A, B, C, D, E  : BOOLEAN
-DECLARE myBirthday : DATE</pre>
-      <p>Constants:</p>
-      <pre class="example">CONSTANT pi ← 3.142</pre>
-    </section>
-
-    <section id="records">
-      <h2>6. Records: <code class="inline">TYPE</code> / <code class="inline">ENDTYPE</code></h2>
-      <p>Composite type definition; each field is declared inside with <code class="inline">DECLARE</code>.
-        A generic type definition can use <code class="inline">::</code> on its own line between field groups (as in some course materials).
-        Example (<code class="inline">TbookRecord</code>) — field access uses <code class="inline">.</code> (dot) after declaring a
-        <code class="inline">Book</code> of that type.</p>
-      <pre class="example">TYPE
-TbookRecord
-  DECLARE title : STRING
-  DECLARE author : STRING
-  DECLARE publisher : STRING
-  DECLARE noPages : INTEGER
-  DECLARE fiction : BOOLEAN
+WHILE &lt;condition&gt; DO
+  &lt;statements&gt;
+ENDWHILE</code></pre>
+<ul>
+<li>FOR: the number of passes is known when the loop starts.</li>
+<li>REPEAT: post-condition; the body runs at least once and stops when the condition becomes TRUE.</li>
+<li>WHILE: pre-condition; the body may run zero times and continues while the condition is TRUE.</li>
+</ul>
+<pre><code>DECLARE Floor, Lap, Pin : INTEGER
+FOR Floor ← 3 TO 1 STEP -1
+  OUTPUT &quot;Floor &quot;, Floor
+NEXT Floor
+Lap ← 1
+WHILE Lap &lt;= 3 DO
+  OUTPUT &quot;Lap &quot;, Lap
+  Lap ← Lap + 1
+ENDWHILE
+REPEAT
+  OUTPUT &quot;Enter a PIN digit from 1 to 5&quot;
+  INPUT Pin
+UNTIL (Pin &gt;= 1) AND (Pin &lt;= 5)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 9, 0, 4:</p><pre class="pw-output">Floor  3
+Floor  2
+Floor  1
+Lap  1
+Lap  2
+Lap  3
+Enter a PIN digit from 1 to 5
+  (entered) 9
+Enter a PIN digit from 1 to 5
+  (entered) 0
+Enter a PIN digit from 1 to 5
+  (entered) 4</pre>
+<p>More: <a href="/learn/loops-for-while-repeat.html">choosing between FOR, WHILE and REPEAT</a>.</p>
+<h2 id="data-types">5. Data types, DECLARE and CONSTANT</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Holds</th>
+<th>Literal examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INTEGER</code></td>
+<td>whole numbers</td>
+<td><code>0</code>, <code>-12</code>, <code>2026</code></td>
+</tr>
+<tr>
+<td><code>REAL</code></td>
+<td>numbers with a fractional part</td>
+<td><code>3.5</code>, <code>-0.25</code></td>
+</tr>
+<tr>
+<td><code>CHAR</code></td>
+<td>one character</td>
+<td><code>'x'</code>, <code>'7'</code></td>
+</tr>
+<tr>
+<td><code>STRING</code></td>
+<td>any number of characters</td>
+<td><code>"Pamplemousses"</code>, <code>""</code></td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td>logical values</td>
+<td><code>TRUE</code>, <code>FALSE</code></td>
+</tr>
+<tr>
+<td><code>DATE</code></td>
+<td>a calendar date</td>
+<td>written in the format given in the question</td>
+</tr>
+</tbody>
+</table>
+<pre><code>DECLARE &lt;identifier&gt; : &lt;data type&gt;
+DECLARE &lt;identifier1&gt;, &lt;identifier2&gt; : &lt;data type&gt;
+CONSTANT &lt;identifier&gt; ← &lt;value&gt;</code></pre>
+<pre><code>CONSTANT PassMark ← 50
+DECLARE Learner : STRING
+DECLARE Score : INTEGER
+DECLARE Passed : BOOLEAN
+Learner ← &quot;Jade&quot;
+Score ← 57
+Passed ← Score &gt;= PassMark
+IF Passed = TRUE
+  THEN
+    OUTPUT Learner, &quot; passed with &quot;, Score
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Jade  passed with  57</pre>
+<h2 id="records">6. Records: TYPE … ENDTYPE</h2>
+<pre><code>TYPE &lt;type name&gt;
+  DECLARE &lt;field&gt; : &lt;data type&gt;
+  DECLARE &lt;field&gt; : &lt;data type&gt;
+ENDTYPE</code></pre>
+<pre><code>TYPE BusRoute
+  DECLARE Number : STRING
+  DECLARE StartTown : STRING
+  DECLARE EndTown : STRING
+  DECLARE Stops : INTEGER
 ENDTYPE
-
-DECLARE Book : TbookRecord
-Book.author ← "David Watson"
-Book.fiction ← FALSE</pre>
-    </section>
-
-    <section id="user-types">
-      <h2>6b. Enumerated, pointer and set types (9618 Paper 3 §13.1)</h2>
-      <p>These match Cambridge / Hodder Chapter 13.1 user-defined types. Values of an enumerated type are <strong>identifiers</strong> (no quotes) and have an order from the declaration list.</p>
-
-      <h3>Enumerated type</h3>
-      <pre class="example">TYPE Season = (Spring, Summer, Autumn, Winter)
-DECLARE ThisSeason, NextSeason : Season
-ThisSeason ← Spring
-NextSeason ← ThisSeason + 1
-IF ThisSeason = Spring THEN
-  OUTPUT "Start of year"
-ENDIF
-OUTPUT NextSeason</pre>
-
-      <h3>Pointer type</h3>
-      <p><code class="inline">^</code> before a name takes its address (referencing). <code class="inline">^</code> after a pointer name reads the value (dereferencing).</p>
-      <pre class="example">TYPE TIntPointer = ^INTEGER
-DECLARE Counter : INTEGER
-DECLARE MyPointer : TIntPointer
-DECLARE Result : INTEGER
-Counter ← 42
-MyPointer ← ^Counter
-Result ← MyPointer^
-OUTPUT Result
-MyPointer^ ← 100
-OUTPUT Counter</pre>
-
-      <h3>Set type</h3>
-      <pre class="example">TYPE LetterSet = SET OF CHAR
-DEFINE Vowels ('A', 'E', 'I', 'O', 'U') : LetterSet
-DEFINE Soft ('A', 'E', 'O') : LetterSet
-DEFINE Digits ('0', '1', '2') : LetterSet
-DECLARE Combined, Shared, OnlyVowels : LetterSet
-IF 'E' IN Vowels THEN
-  OUTPUT "E is a vowel"
-ENDIF
-Combined ← Vowels UNION Digits
-Shared ← Vowels INTERSECTION Soft
-OnlyVowels ← Vowels DIFFERENCE Soft
-OUTPUT Combined
-OUTPUT Shared
-OUTPUT OnlyVowels</pre>
-      <p>Use <code class="inline">TYPE Name = SET OF BaseType</code> then <code class="inline">DEFINE setName (values) : Name</code>. Membership uses <code class="inline">IN</code>. Binary set operations: <code class="inline">UNION</code>, <code class="inline">INTERSECTION</code>, <code class="inline">DIFFERENCE</code> (both sides must be the same set type).</p>
-    </section>
-
-    <section id="arrays">
-      <h2>7. Arrays 1D and 2D</h2>
-      <h3>7.1 One-dimensional (list)</h3>
-      <pre class="example">DECLARE myList : ARRAY[0:8] OF INTEGER
-myList[7] ← 16</pre>
-      <h3>7.2 Two-dimensional (table)</h3>
-      <pre class="example">DECLARE myArray : ARRAY[0:8,0:2] OF INTEGER
-myArray[7,0] ← 16</pre>
-    </section>
-
-    <section id="search-sort">
-      <h2>8. Linear search and bubble sort</h2>
-      <h3>8.1 Linear search</h3>
-      <pre class="example">DECLARE myList : ARRAY[0:8] OF INTEGER
-DECLARE upperBound : INTEGER
-DECLARE lowerBound : INTEGER
-DECLARE index : INTEGER
-DECLARE item : INTEGER
-DECLARE found : BOOLEAN
-upperBound ← 8
-lowerBound ← 0
-OUTPUT "Please enter item to be found"
-INPUT item
-found ← FALSE
-index ← lowerBound
-REPEAT
-  IF item = myList[index]
+DECLARE Route : BusRoute
+Route.Number ← &quot;215&quot;
+Route.StartTown ← &quot;Goodlands&quot;
+Route.EndTown ← &quot;Port Louis&quot;
+Route.Stops ← 28
+OUTPUT &quot;Route &quot;, Route.Number, &quot;: &quot;, Route.StartTown, &quot; to &quot;, Route.EndTown</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Route  215 :  Goodlands  to  Port Louis</pre>
+<p>More: <a href="/learn/records-user-defined-types.html">records and user-defined types</a>.</p>
+<h2 id="user-types">7. Enumerated, pointer and set types (Paper 3)</h2>
+<p>Paper 3 (section 13.1) adds non-composite and composite user-defined types. This IDE supports all three of the forms below; the <a href="/datarepp3.html">Paper 3 data types page</a> explains them in depth with more practice.</p>
+<p><strong>Enumerated type</strong>: an ordered list of named values, written without quotes.</p>
+<pre><code>TYPE Weekday = (Mon, Tue, Wed, Thu, Fri)
+DECLARE Today : Weekday
+Today ← Wed
+OUTPUT &quot;Today is &quot;, Today
+Today ← Today + 1
+OUTPUT &quot;Tomorrow is &quot;, Today</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Today is  Wed
+Tomorrow is  Thu</pre>
+<p><strong>Pointer type</strong>: <code>^</code> before a variable gives its address; <code>^</code> after a pointer reaches the value it points to.</p>
+<pre><code>TYPE TRealPointer = ^REAL
+DECLARE Balance : REAL
+DECLARE Ptr : TRealPointer
+Balance ← 150.5
+Ptr ← ^Balance
+OUTPUT &quot;Read through pointer: &quot;, Ptr^
+Ptr^ ← 99.5
+OUTPUT &quot;Balance is now &quot;, Balance</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Read through pointer:  150.5
+Balance is now  99.5</pre>
+<p><strong>Set type</strong>: an unordered collection of distinct values of one base type, created with <code>DEFINE</code> and tested with <code>IN</code>.</p>
+<pre><code>TYPE DigitSet = SET OF INTEGER
+DEFINE Primes (2, 3, 5, 7) : DigitSet
+DEFINE Odds (1, 3, 5, 7, 9) : DigitSet
+IF 5 IN Primes
   THEN
-    found ← TRUE
-  ENDIF
-  index ← index + 1
-UNTIL (found = TRUE) OR (index &gt; upperBound)
-IF found
-THEN
-  OUTPUT "Item found"
-ELSE
-  OUTPUT "Item not found"
-ENDIF</pre>
-      <h3>8.2 Bubble sort (note <code class="inline">=</code> in <code class="inline">FOR</code> and assignment with array elements)</h3>
-      <pre class="example">DECLARE myList : ARRAY[0:8] OF INTEGER
-DECLARE upperBound : INTEGER
-DECLARE lowerBound : INTEGER
-DECLARE index : INTEGER
-DECLARE swap : BOOLEAN
-DECLARE temp : INTEGER
-DECLARE top : INTEGER
-upperBound ← 8
-lowerBound ← 0
-top ← upperBound
+    OUTPUT &quot;5 is a prime digit&quot;
+ENDIF
+IF 9 IN Primes
+  THEN
+    OUTPUT &quot;9 is a prime digit&quot;
+  ELSE
+    OUTPUT &quot;9 is a composite digit&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">5 is a prime digit
+9 is a composite digit</pre>
+<h2 id="arrays">8. Arrays (1D and 2D)</h2>
+<pre><code>DECLARE &lt;identifier&gt; : ARRAY[&lt;lower&gt;:&lt;upper&gt;] OF &lt;data type&gt;
+DECLARE &lt;identifier&gt; : ARRAY[&lt;lower1&gt;:&lt;upper1&gt;, &lt;lower2&gt;:&lt;upper2&gt;] OF &lt;data type&gt;</code></pre>
+<p>Elements are accessed with an index in square brackets, such as <code>Temps[3]</code> or <code>Grid[2, 5]</code> (row, then column). Lower bounds of 1 are common in Cambridge questions, but use whatever the question declares.</p>
+<pre><code>DECLARE Temps : ARRAY[1:7] OF INTEGER
+DECLARE Grid : ARRAY[1:2, 1:3] OF CHAR
+DECLARE Day, Row, Col : INTEGER
+FOR Day ← 1 TO 7
+  Temps[Day] ← 20 + Day
+NEXT Day
+OUTPUT &quot;Sunday: &quot;, Temps[7]
+FOR Row ← 1 TO 2
+  FOR Col ← 1 TO 3
+    Grid[Row, Col] ← &#x27;-&#x27;
+  NEXT Col
+NEXT Row
+Grid[2, 3] ← &#x27;X&#x27;
+OUTPUT Grid[1, 3], Grid[2, 3]</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Sunday:  27
+- X</pre>
+<p>More: <a href="/learn/two-dimensional-arrays.html">2D arrays</a>.</p>
+<h2 id="search-sort">9. Searching and sorting</h2>
+<p>The standard algorithms each have a full article with a trace table:</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Needs sorted data?</th>
+<th>Article</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear search</td>
+<td>no</td>
+<td><a href="/learn/linear-search.html">Linear search</a></td>
+</tr>
+<tr>
+<td>Binary search (9618)</td>
+<td>yes</td>
+<td><a href="/learn/binary-search.html">Binary search</a></td>
+</tr>
+<tr>
+<td>Bubble sort</td>
+<td>n/a</td>
+<td><a href="/learn/bubble-sort.html">Bubble sort</a></td>
+</tr>
+<tr>
+<td>Insertion sort (9618)</td>
+<td>n/a</td>
+<td><a href="/learn/insertion-sort.html">Insertion sort</a></td>
+</tr>
+</tbody>
+</table>
+<p>A compact linear search that stops at the first match:</p>
+<pre><code>DECLARE Ids : ARRAY[1:5] OF INTEGER
+DECLARE Wanted, Index : INTEGER
+DECLARE Found : BOOLEAN
+Ids[1] ← 305
+Ids[2] ← 118
+Ids[3] ← 442
+Ids[4] ← 260
+Ids[5] ← 199
+Wanted ← 260
+Found ← FALSE
+Index ← 0
 REPEAT
-  FOR index = lowerBound TO top - 1
-    Swap ← FALSE
-    IF myList[index] &gt; myList[index + 1]
+  Index ← Index + 1
+  IF Ids[Index] = Wanted
     THEN
-      temp ← myList[index]
-      myList[index] ← myList[index + 1]
-      myList[index + 1] ← temp
-      swap ← TRUE
-    ENDIF
-  NEXT
-  top ← top - 1
-UNTIL (NOT swap) OR (top = 0)</pre>
-    </section>
-
-    <section id="files">
-      <h2>9. Text files</h2>
-      <p>Open modes: <code class="inline">READ</code>, <code class="inline">WRITE</code> (overwrites), <code class="inline">APPEND</code> (end of file). Variable for a line
-        is <code class="inline">STRING</code>. <code class="inline">EOF(&lt;file identifier&gt;)</code> is boolean.</p>
-      <p>Typical form (commas and identifiers must match your question; ask your teacher if uncertain):</p>
-      <pre class="example">OPEN &lt;file identifier&gt; FOR READ
-READFILE &lt;file identifier&gt;, &lt;variable&gt;
-OPEN &lt;file identifier&gt; FOR WRITE
-WRITEFILE &lt;file identifier&gt;, &lt;variable&gt;
-WRITEFILE &lt;file identifier&gt;, &lt;variable&gt;   // APPEND context in activities
-EOF(&lt;file identifier&gt;)
-CLOSEFILE &lt;file identifier&gt;</pre>
-    </section>
-
-    <section id="adts">
-      <h2>10. Stacks, queues, linked lists (advanced)</h2>
-      <p>Overview and pointer diagrams; stack and queue algorithms in pseudocode appear in full
-        advanced courses. Full linked-list <strong>implementation</strong> is often for reference; at AS you may only
-        need to explain adding and removing items. Examples include:</p>
-      <h3>10.1 Stack</h3>
-      <h4>To set up a stack</h4>
-      <pre class="example">DECLARE stack ARRAY[1:10] OF INTEGER
-DECLARE topPointer : INTEGER
-DECLARE basePointer : INTEGER
-DECLARE stackful : INTEGER
-basePointer ← 1
-topPointer ← 0
-stackful ← 10</pre>
-      <h4>To push an item, stored in item, onto a stack</h4>
-      <pre class="example">IF topPointer &lt; stackful
-THEN
-  topPointer ← topPointer + 1
-  stack[topPointer] ← item
-ELSE
-  OUTPUT "Stack is full, cannot push"
-ENDIF</pre>
-      <h4>To pop an item, stored in item, from the stack</h4>
-      <pre class="example">IF topPointer = basePointer - 1
-THEN
-  OUTPUT "Stack is empty, cannot pop"
-ELSE
-  Item ← stack[topPointer]
-  topPointer ← topPointer - 1
-ENDIF</pre>
-      <h3>10.2 Queue (circular)</h3>
-      <p>
-        In this set-up, <code class="inline">endPointer ← 0</code> appears in the initialisation, while enqueue and dequeue
-        use <code class="inline">rearPointer</code> (check your course notes for the exact naming your examiner uses).
-      </p>
-      <h4>10.2.1 To set up a queue</h4>
-      <pre class="example">DECLARE queue ARRAY[1:10] OF INTEGER
-DECLARE rearPointer : INTEGER
-DECLARE frontPointer : INTEGER
-DECLARE queueful : INTEGER
-DECLARE queueLength : INTEGER
-frontPointer ← 1
-endPointer ← 0
-upperBound ← 10
-queueful ← 10
-queueLength ← 0</pre>
-      <h4>10.2.2 To add an item, stored in item, onto a queue</h4>
-      <pre class="example">IF queueLength &lt; queueful
-THEN
-  IF rearPointer &lt; upperBound
-  THEN
-    rearPointer ← rearPointer + 1
-  ELSE
-    rearPointer ← 1
+      Found ← TRUE
   ENDIF
-  queueLength ← queueLength + 1
-  queue[rearPointer] ← item
-ELSE
-  OUTPUT "Queue is full, cannot enqueue"
-ENDIF</pre>
-      <h4>10.2.3 To remove an item from the queue and store in item</h4>
-      <pre class="example">IF queueLength = 0
-THEN
-  OUTPUT "Queue is empty, cannot dequeue"
-ELSE
-  Item ← queue[frontPointer]
-  IF frontPointer = upperBound
+UNTIL (Found = TRUE) OR (Index = 5)
+IF Found = TRUE
   THEN
-    frontPointer ← 1
+    OUTPUT Wanted, &quot; is at index &quot;, Index
   ELSE
-    frontPointer ← frontPointer + 1
-  ENDIF
-  queueLength ← queueLength - 1
-ENDIF</pre>
-
-      <h3 id="linked-list">10.3 Linked list — set-up</h3>
-      <p>
-        This code <strong>sets up a linked list</strong> using two parallel arrays (data and next-pointers) and
-        pointer variables. At AS you may not need to write a full implementation, but you should
-        understand how items are added and removed.
-      </p>
-      <p><em>To set up a linked list</em> (note: the first <code class="inline">DECLARE</code> uses
-        <code class="inline">mylinkedList</code>; the identifier table below uses
-        <code class="inline">myLinkedList</code> — match the spelling your question uses):</p>
-      <pre class="example">DECLARE mylinkedList ARRAY[0:11] OF INTEGER
-DECLARE myLinkedListPointers ARRAY[0:11] OF INTEGER
-DECLARE startPointer : INTEGER
-DECLARE heapStartPointer : INTEGER
-DECLARE index : INTEGER
-heapStartPointer ← 0
-startPointer ← -1 // list empty
-FOR index ← 0 TO 11
-  myLinkedListPointers[index] ← index + 1
-NEXT index
-// the linked list heap is a linked list of all the
-// spaces in the linked list, this is set up when the
-// linked list is initialised
-myLinkedListPointers[11] ← -1
-// the final heap pointer is set to -1 to show no
-// further links</pre>
-      <p>Identifier table:</p>
-      <table class="ref" aria-label="Linked list identifiers">
-        <thead>
-          <tr><th>Identifier</th><th>Description</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code class="inline">myLinkedList</code></td><td>Linked list to be searched</td></tr>
-          <tr><td><code class="inline">myLinkedListPointers</code></td><td>Pointers for linked list</td></tr>
-          <tr><td><code class="inline">startPointer</code></td><td>Start of the linked list</td></tr>
-          <tr><td><code class="inline">heapStartPointer</code></td><td>Start of the heap</td></tr>
-          <tr><td><code class="inline">index</code></td><td>Pointer to current element in the linked list</td></tr>
-        </tbody>
-      </table>
-
-      <h3>10.4 <code class="inline">BYVALUE</code> with procedures (examination-style)</h3>
-      <pre class="example">PROCEDURE AddName(BYVALUE NewName : STRING)
-  // ... body as required by the question
-ENDPROCEDURE</pre>
-    </section>
-
-    <section id="string-div">
-      <h2>11. String functions, DIV, MOD, INT, library</h2>
-      <h3>11.1 DIV and MOD</h3>
-      <p>Example: <code class="inline">DIV(10,3)</code> returns 3, <code class="inline">MOD(10,3)</code> returns 1. Use the form your
-        examination paper uses. <code class="inline">INT(x)</code> gives the integer part of a real <code class="inline">x</code>.</p>
-      <h3>11.2 String functions</h3>
-      <pre class="example">LENGTH(anyString : STRING) RETURNS INTEGER
-RIGHT(anyString: STRING, x : INTEGER) RETURNS STRING
-LEFT(anyString: STRING, x : INTEGER) RETURNS STRING
-MID(anyString: STRING, x : INTEGER, y : INTEGER) RETURNS STRING
-SUBSTRING(anyString: STRING, x : INTEGER, y : INTEGER) RETURNS STRING</pre>
-      <p><code class="inline">SUBSTRING</code> is accepted as an alias for <code class="inline">MID</code> with the same arguments and behaviour.</p>
-      <p>Function header example: <code class="inline">SQUAREROOT(anyPosVal : REAL) RETURNS REAL</code></p>
-      <h3>11.3 CIE insert functions</h3>
-      <p>These match Cambridge 9618 Paper 2 insert functions used in exam-style pseudocode:</p>
-      <pre class="example">RAND(x : INTEGER) RETURNS REAL
-IS_NUM(ThisString : STRING) RETURNS BOOLEAN
-NUM_TO_STR(x) RETURNS STRING
-STR_TO_NUM(x : STRING) RETURNS REAL/INTEGER
-TO_UPPER(x : STRING/CHAR) RETURNS STRING/CHAR
-TO_LOWER(x : STRING/CHAR) RETURNS STRING/CHAR</pre>
-      <ul>
-        <li><code class="inline">RAND(x)</code> returns a real in the range <strong>0 ≤ result &lt; x</strong> (not including <code class="inline">x</code>).</li>
-        <li><code class="inline">IS_NUM</code> is <code class="inline">TRUE</code> for valid numeric strings, including negatives such as <code class="inline">"-12.36"</code>.</li>
-        <li><code class="inline">NUM_TO_STR</code> / <code class="inline">STR_TO_NUM</code> convert between numbers and strings; a leading <code class="inline">'-'</code> means negative.</li>
-        <li><code class="inline">UCASE</code> / <code class="inline">LCASE</code> are accepted as aliases for <code class="inline">TO_UPPER</code> / <code class="inline">TO_LOWER</code>.</li>
-      </ul>
-      <p>This IDE also provides <code class="inline">RANDOM(low, high)</code> as a convenience helper for an inclusive integer range. That is separate from CIE <code class="inline">RAND</code>.</p>
-    </section>
-
-    <section id="procedures">
-      <h2>12. Procedures, <code class="inline">BYREF</code>, <code class="inline">CALL</code></h2>
-      <h3>12.1 No parameters</h3>
-      <pre class="example">PROCEDURE &lt;identifier&gt;
+    OUTPUT Wanted, &quot; is missing&quot;
+ENDIF</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">260  is at index  4</pre>
+<h2 id="files">10. Text files</h2>
+<pre><code>OPENFILE &lt;file name&gt; FOR READ | WRITE | APPEND
+READFILE &lt;file name&gt;, &lt;variable&gt;
+WRITEFILE &lt;file name&gt;, &lt;data&gt;
+EOF(&lt;file name&gt;)
+CLOSEFILE &lt;file name&gt;</code></pre>
+<p>In the IDE, a file opened for READ asks you to type its lines separated by commas, and any file you write is printed after the program's output.</p>
+<pre><code>DECLARE Colour : STRING
+OPENFILE &quot;colours.txt&quot; FOR READ
+OPENFILE &quot;loud.txt&quot; FOR WRITE
+WHILE NOT EOF(&quot;colours.txt&quot;) DO
+  READFILE &quot;colours.txt&quot;, Colour
+  WRITEFILE &quot;loud.txt&quot;, UCASE(Colour)
+ENDWHILE
+CLOSEFILE &quot;colours.txt&quot;
+CLOSEFILE &quot;loud.txt&quot;</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with input red, green, blue:</p><pre class="pw-output">Contents of loud.txt
+RED
+GREEN
+BLUE</pre>
+<p>More: <a href="/learn/file-handling.html">file handling</a>.</p>
+<h2 id="adts">11. Stacks and queues</h2>
+<p>A <strong>stack</strong> is last-in, first-out with one top pointer; a <strong>queue</strong> is first-in, first-out with front and rear pointers. Both are usually stored in an array in exam questions. Full push, pop, enqueue and dequeue code is in <a href="/learn/stacks-and-queues.html">stacks and queues</a>. A minimal stack:</p>
+<pre><code>DECLARE Undo : ARRAY[1:3] OF STRING
+DECLARE Top : INTEGER
+Top ← 0
+Top ← Top + 1
+Undo[Top] ← &quot;typed hello&quot;
+Top ← Top + 1
+Undo[Top] ← &quot;made bold&quot;
+OUTPUT &quot;Undo: &quot;, Undo[Top]
+Top ← Top - 1
+OUTPUT &quot;Next undo: &quot;, Undo[Top]</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Undo:  made bold
+Next undo:  typed hello</pre>
+<h2 id="linked-list">12. Linked lists</h2>
+<p>A linked list stores nodes holding data and a pointer to the next node, with a start pointer, a null pointer (often 0 or -1) to mark the end, and a free list of unused nodes. The order comes from the pointers, not the storage positions. See <a href="/learn/linked-lists.html">linked lists</a> for initialising, inserting in order, traversing and searching.</p>
+<pre><code>DECLARE Item : ARRAY[1:3] OF STRING
+DECLARE Link : ARRAY[1:3] OF INTEGER
+DECLARE Start, Current : INTEGER
+Item[1] ← &quot;C&quot;
+Item[2] ← &quot;A&quot;
+Item[3] ← &quot;B&quot;
+Start ← 2
+Link[2] ← 3
+Link[3] ← 1
+Link[1] ← 0
+Current ← Start
+WHILE Current &lt;&gt; 0 DO
+  OUTPUT Item[Current]
+  Current ← Link[Current]
+ENDWHILE</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">A
+B
+C</pre>
+<h2 id="string-div">13. String and numeric functions</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LENGTH(S)</code></td>
+<td>number of characters in S</td>
+</tr>
+<tr>
+<td><code>LEFT(S, n)</code>, <code>RIGHT(S, n)</code></td>
+<td>first or last n characters</td>
+</tr>
+<tr>
+<td><code>MID(S, p, n)</code></td>
+<td>n characters starting at position p (the first position is 1)</td>
+</tr>
+<tr>
+<td><code>UCASE(S)</code> / <code>TO_UPPER(S)</code>, <code>LCASE(S)</code> / <code>TO_LOWER(S)</code></td>
+<td>case conversion</td>
+</tr>
+<tr>
+<td><code>ASC(C)</code>, <code>CHR(n)</code></td>
+<td>character code and the character for a code</td>
+</tr>
+<tr>
+<td><code>NUM_TO_STR(x)</code>, <code>STR_TO_NUM(S)</code></td>
+<td>conversion between numbers and strings</td>
+</tr>
+<tr>
+<td><code>IS_NUM(S)</code></td>
+<td>TRUE if S represents a number</td>
+</tr>
+<tr>
+<td><code>INT(x)</code></td>
+<td>whole-number part of x</td>
+</tr>
+<tr>
+<td><code>ROUND(x, places)</code></td>
+<td>x rounded to the given number of decimal places</td>
+</tr>
+<tr>
+<td><code>DIV(x, y)</code>, <code>MOD(x, y)</code></td>
+<td>integer quotient and remainder</td>
+</tr>
+<tr>
+<td><code>RAND(x)</code></td>
+<td>a random real number from 0 up to (but not including) x</td>
+</tr>
+</tbody>
+</table>
+<pre><code>DECLARE Word : STRING
+Word ← &quot;Chamarel&quot;
+OUTPUT LENGTH(Word), &quot; letters&quot;
+OUTPUT LEFT(Word, 4), &quot; / &quot;, RIGHT(Word, 3), &quot; / &quot;, MID(Word, 3, 3)
+OUTPUT TO_UPPER(Word)
+OUTPUT INT(7.8), &quot; &quot;, ROUND(7.856, 1)
+OUTPUT DIV(23, 4), &quot; remainder &quot;, MOD(23, 4)
+OUTPUT STR_TO_NUM(&quot;12&quot;) + 8</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">8  letters
+Cham  /  rel  /  ama
+CHAMAREL
+7   7.9
+5  remainder  3
+20</pre>
+<p>More: <a href="/learn/string-handling.html">string handling</a>.</p>
+<h2 id="procedures">14. Procedures, BYVAL and BYREF</h2>
+<pre><code>PROCEDURE &lt;name&gt;(&lt;param&gt; : &lt;type&gt;, BYREF &lt;param&gt; : &lt;type&gt;)
   &lt;statements&gt;
 ENDPROCEDURE
 
-CALL &lt;identifier&gt;</pre>
-      <h3>12.2 With parameters (by value) — form and call</h3>
-      <pre class="example">PROCEDURE &lt;identifier&gt;(&lt;parameter1&gt;:&lt;datatype&gt;, &lt;parameter2&gt;:&lt;datatype&gt;...)
-  &lt;statements&gt;
+CALL &lt;name&gt;(&lt;arguments&gt;)</code></pre>
+<p>Parameters are passed by value unless marked <code>BYREF</code>. A by-value parameter is a copy; a by-reference parameter lets the procedure change the caller's variable.</p>
+<pre><code>PROCEDURE AddVat(BYREF Amount : REAL, Rate : REAL)
+  Amount ← Amount + Amount * Rate
 ENDPROCEDURE
-
-CALL &lt;identifier&gt; (Value1, Value2...)</pre>
-      <h3>12.3 Example: line of stars</h3>
-      <p>Some handouts omit the arrow in the <code class="inline">FOR</code> line; the usual pattern is:</p>
-      <pre class="example">PROCEDURE stars (Number : INTEGER)
-  FOR Counter ← 1 TO Number
-    OUTPUT "*"
-  NEXT Counter
-ENDPROCEDURE
-
-CALL stars (7)
-// or
-myNumber ← 7
-CALL stars (myNumber)</pre>
-      <h3>12.4 By reference</h3>
-      <pre class="example">PROCEDURE celsius(BYREF temperature : REAL)
-  temperature ← (temperature – 32) / 1.8
-ENDPROCEDURE
-
-CALL celsius(myTemp)</pre>
-      <p>General form (parameters may mix <code class="inline">BYREF</code> and by value):</p>
-      <pre class="example">PROCEDURE &lt;identifier&gt; (BYREF &lt;parameter1&gt;:&lt;datatype&gt;, &lt;parameter2&gt;:&lt;datatype&gt;...)
+DECLARE Bill : REAL
+Bill ← 400
+CALL AddVat(Bill, 0.15)
+OUTPUT &quot;Bill including VAT: &quot;, Bill</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">Bill including VAT:  460</pre>
+<h2 id="functions">15. Functions and RETURN</h2>
+<pre><code>FUNCTION &lt;name&gt;(&lt;param&gt; : &lt;type&gt;) RETURNS &lt;type&gt;
   &lt;statements&gt;
-ENDPROCEDURE</pre>
-    </section>
-
-    <section id="functions">
-      <h2>13. Functions, <code class="inline">RETURNS</code>, <code class="inline">RETURN</code></h2>
-      <h3>13.1 No parameters</h3>
-      <pre class="example">FUNCTION &lt;identifier&gt; RETURNS &lt;data type&gt;
-  &lt;statements&gt;
-ENDFUNCTION</pre>
-      <h3>13.2 With parameters</h3>
-      <pre class="example">FUNCTION &lt;identifier&gt;(&lt;parameter1&gt;:&lt;datatype&gt;, &lt;parameter2&gt;:&lt;datatype&gt;...)
-  RETURNS &lt;data type&gt;
-  &lt;statements&gt;
-ENDFUNCTION</pre>
-      <h3>13.3 Temperature as function; substring example with RETURN</h3>
-      <pre class="example">FUNCTION celsius (temperature : REAL) RETURNS REAL
-  RETURN (temperature – 32) / 1.8
+  RETURN &lt;value&gt;
+ENDFUNCTION</code></pre>
+<p>A function returns exactly one value and is used inside an expression rather than with <code>CALL</code>.</p>
+<pre><code>FUNCTION Initials(First : STRING, Last : STRING) RETURNS STRING
+  RETURN LEFT(First, 1) &amp; LEFT(Last, 1)
 ENDFUNCTION
-
-myTemp ← celsius(myTemp)
-
-FUNCTION substring (myString : STRING, start : INTEGER, length : INTEGER)
-  RETURNS STRING
-  IF LENGTH (myString) &gt;= length + start
-  THEN
-    RETURN MID (myString, start, length)
-  ELSE
-    RETURN ""
-  ENDIF
-ENDFUNCTION</pre>
-    </section>
-
-    <section id="worked-menu">
-      <h2>14. Worked program fragment (examination style)</h2>
-      <p>REPEAT/IF/ENDIF structure: temperature conversion menu (with line numbers as in a past paper
-        style):</p>
-      <pre class="example">01  REPEAT
-02    OUTPUT "Menu Temperature Conversion"
-03    OUTPUT "Celsius to Fahrenheit  1"
-04    OUTPUT "Fahrenheit to Celsius  2"
-05    OUTPUT "Exit  3"
-06    OUTPUT "Enter choice"
-07    IF Choice = 1 OR Choice = 2
-08    THEN
-09      OUTPUT "Enter temperature"
-10      INPUT Temperature
-11      IF Choice = 1
-12      THEN
-13        ConvertedTemperature ← 1.8*Temperature + 32
-14      ELSE
-15        ConvertedTemperature ← (Temperature – 32) * 5 / 9
-16      ENDIF
-17      OUTPUT "Converted temperature is ", ConvertedTemperature
-18    ELSE
-19      IF Choice &lt;&gt; 3
-20      THEN
-21        OUTPUT "Error in choice"
-22      ENDIF
-23    ENDIF
-24  UNTIL Choice = 3</pre>
-    </section>
-
-    <div class="ad-slot" aria-label="Advertisement">
-      <!-- pseudocode-footer -->
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-3635078997966836"
-           data-ad-slot="7168611717"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-
-    <footer class="doc-foot">
-      <p>
-        Your teacher or centre may provide a formal pseudocode guide; use that for assessed work if it
-        differs from any detail here.
-      </p>
-      <p><a href="privacy-policy.html">Privacy Policy</a></p>
-    </footer>
-  </div>
+FUNCTION Cube(N : INTEGER) RETURNS INTEGER
+  RETURN N * N * N
+ENDFUNCTION
+OUTPUT Initials(&quot;Kavya&quot;, &quot;Ramsamy&quot;)
+OUTPUT &quot;3 cubed is &quot;, Cube(3)</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">KR
+3 cubed is  27</pre>
+<p>More: <a href="/learn/procedures-functions-byref-byval.html">procedures and functions</a>.</p>
+<h2 id="worked-menu">16. A complete worked program</h2>
+<p>This menu-driven program combines most of the reference in one place: a REPEAT loop around a menu, CASE for the choice, a function, a procedure with a BYREF parameter and validation of the menu option. Option 1 needs several statements, so they are placed in a procedure and the CASE branch makes a single CALL, which keeps each branch short and readable. Try it in the IDE with different inputs.</p>
+<pre><code>FUNCTION Square(N : INTEGER) RETURNS INTEGER
+  RETURN N * N
+ENDFUNCTION
+PROCEDURE SquareOption(BYREF Uses : INTEGER)
+  DECLARE Number : INTEGER
+  OUTPUT &quot;Number?&quot;
+  INPUT Number
+  OUTPUT Number, &quot; squared is &quot;, Square(Number)
+  Uses ← Uses + 1
+ENDPROCEDURE
+DECLARE Choice, Uses : INTEGER
+Uses ← 0
+REPEAT
+  OUTPUT &quot;1 Square a number   2 Show usage   3 Quit&quot;
+  INPUT Choice
+  CASE OF Choice
+    1 : CALL SquareOption(Uses)
+    2 : OUTPUT &quot;Squares calculated: &quot;, Uses
+    3 : OUTPUT &quot;Goodbye&quot;
+    OTHERWISE : OUTPUT &quot;Please choose 1, 2, 3&quot;
+  ENDCASE
+UNTIL Choice = 3</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a> with inputs 1, 12, 5, 2, 3:</p><pre class="pw-output">1 Square a number   2 Show usage   3 Quit
+  (entered) 1
+Number?
+  (entered) 12
+12  squared is  144
+1 Square a number   2 Show usage   3 Quit
+  (entered) 5
+Please choose 1, 2, 3
+1 Square a number   2 Show usage   3 Quit
+  (entered) 2
+Squares calculated:  1
+1 Square a number   2 Show usage   3 Quit
+  (entered) 3
+Goodbye</pre>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
 </body>
 </html>

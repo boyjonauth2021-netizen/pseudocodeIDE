@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL for 2210 and 9618: SELECT, WHERE, ORDER BY, GROUP BY, JOIN and DDL | pseudocode-web.com</title>
+  <meta name="description" content="The SQL you need for Cambridge 2210 Paper 2 and 9618 Paper 1: SELECT queries, conditions, sorting, SUM and COUNT, GROUP BY, INNER JOIN, CREATE TABLE and keys, all tested in the SQL IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/sql-for-2210-and-9618.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/sql-for-2210-and-9618.html" />
+  <meta property="og:title" content="SQL for 2210 and 9618: SELECT, WHERE, ORDER BY, GROUP BY, JOIN and DDL | pseudocode-web.com" />
+  <meta property="og:description" content="The SQL you need for Cambridge 2210 Paper 2 and 9618 Paper 1: SELECT queries, conditions, sorting, SUM and COUNT, GROUP BY, INNER JOIN, CREATE TABLE and keys, all tested in the SQL IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL for 2210 and 9618: SELECT, WHERE, ORDER BY, GROUP BY, JOIN and DDL", "description": "The SQL you need for Cambridge 2210 Paper 2 and 9618 Paper 1: SELECT queries, conditions, sorting, SUM and COUNT, GROUP BY, INNER JOIN, CREATE TABLE and keys, all tested in the SQL IDE.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/sql-for-2210-and-9618.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Databases and SQL</p>
+<article>
+<h1>SQL for 2210 and 9618: SELECT, WHERE, ORDER BY, GROUP BY, JOIN and DDL</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Databases and SQL</span></div>
+<p>Structured Query Language (SQL) is how programs and people ask a relational database for data. <strong>2210</strong> expects you to read and write simple queries using <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>SUM</code> and <code>COUNT</code>. <strong>9618</strong> adds <code>GROUP BY</code>, <code>INNER JOIN</code>, <code>AVG</code>, the data definition language (DDL) for creating tables and keys, and the data manipulation statements <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code>. Every query here was run in this site's <a href="/sql-ide.html">SQL IDE</a> in <strong>Exam (strict)</strong> mode.</p>
+<h2>The example database</h2>
+<p>A small club database with two tables. <code>Member</code> holds one row per member; <code>Booking</code> holds one row per court booking and uses <code>MemberID</code> as a <strong>foreign key</strong> that links back to <code>Member</code>.</p>
+<pre><code>CREATE DATABASE Club;
+CREATE TABLE Member(MemberID CHARACTER, FirstName VARCHAR(20), Town VARCHAR(20), JoinYear INTEGER);
+ALTER TABLE Member ADD PRIMARY KEY (MemberID);
+CREATE TABLE Booking(BookingID INTEGER, MemberID CHARACTER, Court INTEGER, Hours REAL);
+ALTER TABLE Booking ADD PRIMARY KEY (BookingID);
+ALTER TABLE Booking ADD FOREIGN KEY (MemberID) REFERENCES Member(MemberID);
+INSERT INTO Member VALUES(&#x27;M01&#x27;, &#x27;Anil&#x27;, &#x27;Goodlands&#x27;, 2021);
+INSERT INTO Member VALUES(&#x27;M02&#x27;, &#x27;Beatrice&#x27;, &#x27;Curepipe&#x27;, 2019);
+INSERT INTO Member VALUES(&#x27;M03&#x27;, &#x27;Chris&#x27;, &#x27;Goodlands&#x27;, 2024);
+INSERT INTO Member VALUES(&#x27;M04&#x27;, &#x27;Divya&#x27;, &#x27;Quatre Bornes&#x27;, 2022);
+INSERT INTO Booking VALUES(1, &#x27;M01&#x27;, 2, 1.5);
+INSERT INTO Booking VALUES(2, &#x27;M02&#x27;, 1, 2);
+INSERT INTO Booking VALUES(3, &#x27;M01&#x27;, 1, 1);
+INSERT INTO Booking VALUES(4, &#x27;M04&#x27;, 3, 2.5);
+INSERT INTO Booking VALUES(5, &#x27;M01&#x27;, 2, 1);</code></pre>
+<p>The <strong>primary key</strong> uniquely identifies each row (<code>MemberID</code>, <code>BookingID</code>). The <strong>foreign key</strong> in <code>Booking</code> must match a primary key value in <code>Member</code>. That is how the two tables are related.</p>
+<h2>SELECT, FROM and WHERE (2210 and 9618)</h2>
+<p><code>SELECT</code> lists the fields you want, <code>FROM</code> names the table, and <code>WHERE</code> filters the rows.</p>
+<pre><code>SELECT FirstName, JoinYear
+FROM Member
+WHERE Town = &#x27;Goodlands&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+FirstName	JoinYear
+Anil	2021
+Chris	2024</pre>
+<p>Text values go in single quotes; numbers do not. Combine conditions with <code>AND</code> and <code>OR</code>:</p>
+<pre><code>SELECT FirstName
+FROM Member
+WHERE Town = &#x27;Goodlands&#x27; AND JoinYear &lt; 2023;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+FirstName
+Anil</pre>
+<h2>ORDER BY</h2>
+<p><code>ORDER BY</code> sorts the results, ascending by default. Add <code>DESC</code> for descending order.</p>
+<pre><code>SELECT FirstName, JoinYear
+FROM Member
+ORDER BY JoinYear DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+FirstName	JoinYear
+Chris	2024
+Divya	2022
+Anil	2021
+Beatrice	2019</pre>
+<h2>Aggregate functions: SUM, COUNT and AVG</h2>
+<p><code>COUNT</code> counts rows and <code>SUM</code> adds a numeric field (both are in 2210 and 9618); <code>AVG</code> gives the mean (9618).</p>
+<pre><code>SELECT COUNT(BookingID), SUM(Hours)
+FROM Booking
+WHERE MemberID = &#x27;M01&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+COUNT(BookingID)	SUM(Hours)
+3	3.5</pre>
+<h2>GROUP BY (9618)</h2>
+<p><code>GROUP BY</code> produces one result row per group, so the aggregate is calculated separately for each value of the grouping field. Here: total hours booked per court.</p>
+<pre><code>SELECT Court, SUM(Hours)
+FROM Booking
+GROUP BY Court;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Court	SUM(Hours)
+1	3
+2	2.5
+3	2.5</pre>
+<h2>INNER JOIN (9618)</h2>
+<p>A join combines rows from two tables where the linking fields match. Qualify field names with the table name (<code>Member.MemberID</code>) whenever the same name exists in both tables.</p>
+<pre><code>SELECT Member.FirstName, Booking.Court, Booking.Hours
+FROM Member INNER JOIN Booking ON Member.MemberID = Booking.MemberID
+ORDER BY Member.FirstName;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+FirstName	Court	Hours
+Anil	2	1.5
+Anil	1	1
+Anil	2	1
+Beatrice	1	2
+Divya	3	2.5</pre>
+<p>Notice that Chris (M03) does not appear: an inner join only returns members who have at least one matching booking. Combining a join with <code>GROUP BY</code> gives a summary per member:</p>
+<pre><code>SELECT Member.FirstName, SUM(Booking.Hours)
+FROM Member INNER JOIN Booking ON Member.MemberID = Booking.MemberID
+GROUP BY Member.FirstName;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+FirstName	SUM(Booking.Hours)
+Anil	3.5
+Beatrice	2
+Divya	2.5</pre>
+<h2>Data definition language (9618)</h2>
+<p>The setup script at the top of this page is the DDL you need: <code>CREATE DATABASE</code>, <code>CREATE TABLE</code> with a data type for each field, and <code>ALTER TABLE … ADD PRIMARY KEY</code> and <code>ADD FOREIGN KEY … REFERENCES</code>. The data types used in Cambridge SQL include <code>CHARACTER</code>, <code>VARCHAR(n)</code>, <code>BOOLEAN</code>, <code>INTEGER</code>, <code>REAL</code>, <code>DATE</code> and <code>TIME</code>.</p>
+<h2>Changing data: INSERT, UPDATE and DELETE (9618)</h2>
+<pre><code>INSERT INTO Member VALUES(&#x27;M05&#x27;, &#x27;Emma&#x27;, &#x27;Flacq&#x27;, 2026);
+UPDATE Member SET Town = &#x27;Triolet&#x27; WHERE MemberID = &#x27;M03&#x27;;
+DELETE FROM Booking WHERE BookingID = 2;
+SELECT MemberID, FirstName, Town FROM Member ORDER BY MemberID;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+1 row affected.
+Statement 3
+1 row affected.
+Statement 4
+MemberID	FirstName	Town
+M01	Anil	Goodlands
+M02	Beatrice	Curepipe
+M03	Chris	Triolet
+M04	Divya	Quatre Bornes
+M05	Emma	Flacq</pre>
+<p>Always include a <code>WHERE</code> clause with <code>UPDATE</code> and <code>DELETE</code> unless you really mean every row: <code>DELETE FROM Booking;</code> empties the whole table.</p>
+<h2>What the strict exam mode rejects</h2>
+<p>The SQL IDE's exam mode refuses statements outside the syllabus, which is a useful way to check your answers. For example, <code>LIMIT</code> is common in real databases but is not part of the Cambridge SQL subset:</p>
+<pre><code>SELECT FirstName FROM Member LIMIT 2;</code></pre><p class="pw-out-label">Actual error message in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Error: LIMIT is not in the syllabus.</pre>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> Using the tables above, write an SQL query to output the first name and town of every member who joined before 2022, in alphabetical order of first name. <em>(4 marks)</em></p>
+<pre><code>SELECT FirstName, Town
+FROM Member
+WHERE JoinYear &lt; 2022
+ORDER BY FirstName;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+FirstName	Town
+Anil	Goodlands
+Beatrice	Curepipe</pre>
+<p><strong>Mark points:</strong> <code>SELECT</code> with exactly the two fields; <code>FROM Member</code>; correct condition; <code>ORDER BY FirstName</code> (ascending is the default).</p>
+<h2>Check your understanding</h2>
+<p>Try to answer each question before reading the answer.</p>
+<p><strong>1. Which clause filters rows, and which sorts them?</strong>
+<code>WHERE</code> filters rows; <code>ORDER BY</code> sorts the result, ascending unless you add <code>DESC</code>.</p>
+<p><strong>2. A query must show how many books each author has written. Which two features are needed?</strong>
+The aggregate <code>COUNT</code> and <code>GROUP BY</code> on the author field, so one count is produced for each author.</p>
+<p><strong>3. Why do text values need single quotes but numbers do not?</strong>
+Quotes tell the database the value is a string. Without them, a word would be read as a field name and a number in quotes would be compared as text.</p>
+<p><strong>4. What must an INNER JOIN include so that rows are matched correctly?</strong>
+An <code>ON</code> condition that links the foreign key in one table to the primary key in the other. Without it, every row in one table would be paired with every row in the other.</p>
+<p><strong>5. Why is an UPDATE without WHERE dangerous?</strong>
+It changes every row in the table, not just the one you meant to change.</p>
+<h2>Key points to remember</h2>
+<ul>
+<li><code>SELECT</code> fields, <code>FROM</code> table, <code>WHERE</code> condition, <code>ORDER BY</code> field.</li>
+<li>Text values go in single quotes; numbers do not.</li>
+<li><code>COUNT</code>, <code>SUM</code> and <code>AVG</code> summarise rows; <code>GROUP BY</code> gives one summary per group.</li>
+<li><code>INNER JOIN … ON</code> combines tables where the key values match.</li>
+<li><code>UPDATE</code> and <code>DELETE</code> need a <code>WHERE</code> clause unless every row should change.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>At 2210, SQL questions usually give a table and ask you to complete or write a query, or to state what a query outputs. At 9618, Paper 1 adds DDL (create a table with a primary key and a foreign key), joins and grouping. Read the table and field names in the question carefully and copy them exactly; a misspelt field name is a common way to lose an otherwise correct mark.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Double quotes or no quotes around text values.</li>
+<li>Forgetting the <code>ON</code> condition in a join.</li>
+<li>Selecting a field in a <code>GROUP BY</code> query that is neither grouped nor aggregated.</li>
+<li>Missing the semicolon at the end of each statement in the IDE.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Output the number of members from Goodlands.</li>
+<li>Output the average booking length for court 2.</li>
+<li>Write the SQL to add a field <code>Email</code> of type <code>VARCHAR(40)</code> to the <code>Member</code> table. <em>(9618, <code>ALTER TABLE … ADD</code>)</em></li>
+</ol>
+<p>See the full <a href="/sql-reference.html">SQL reference</a> for every statement in the syllabus.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a> or the <a href='/sql-ide.html'>SQL IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/linked-lists.html">Linked Lists in 9618 Pseudocode: Start Pointer, Free List and Traversal</a> — Nodes with data and pointer fields, null pointers, the free list, ordered insertion, traversal and searching.</li><li><a href="/learn/validation-and-verification.html">Validation and Verification Checks with Pseudocode Examples</a> — The difference between validation and verification, the main validation checks with pseudocode, check digits, and choosing test data.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

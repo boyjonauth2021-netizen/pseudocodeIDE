@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Gates and Truth Tables: AND, OR, NOT, NAND, NOR, XOR | pseudocode-web.com</title>
+  <meta name="description" content="Logic gates for Cambridge 2210 and 9618: the six gates, their truth tables, writing logic expressions, and generating truth tables with a short pseudocode program." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/logic-gates-truth-tables.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/logic-gates-truth-tables.html" />
+  <meta property="og:title" content="Logic Gates and Truth Tables: AND, OR, NOT, NAND, NOR, XOR | pseudocode-web.com" />
+  <meta property="og:description" content="Logic gates for Cambridge 2210 and 9618: the six gates, their truth tables, writing logic expressions, and generating truth tables with a short pseudocode program." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Logic Gates and Truth Tables: AND, OR, NOT, NAND, NOR, XOR", "description": "Logic gates for Cambridge 2210 and 9618: the six gates, their truth tables, writing logic expressions, and generating truth tables with a short pseudocode program.", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "Kevin Boyjonauth"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/logic-gates-truth-tables.html"}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › Logic gates</p>
+<article>
+<h1>Logic Gates and Truth Tables: AND, OR, NOT, NAND, NOR, XOR</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-28">28 November 2026</time></p>
+<div class="pw-tags"><span>O Level 2210</span><span>AS &amp; A Level 9618</span><span>Logic gates</span></div>
+<p>Every decision a computer makes comes down to logic gates: tiny electronic circuits that take one or two binary inputs (0 or 1) and produce a binary output. Both 2210 (topic 10) and 9618 (section 3.2) require you to know the six standard gates, complete truth tables, and move between a written statement, a logic expression and a logic circuit. This article covers those skills, and shows how you can check a truth table with pseudocode in this site's <a href="/">IDE</a>.</p>
+<h2>The six gates</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Output is 1 when…</th>
+<th>Expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOT</td>
+<td>the input is 0 (it inverts)</td>
+<td>X = NOT A</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>both inputs are 1</td>
+<td>X = A AND B</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>at least one input is 1</td>
+<td>X = A OR B</td>
+</tr>
+<tr>
+<td>NAND</td>
+<td>NOT AND: unless both inputs are 1</td>
+<td>X = A NAND B</td>
+</tr>
+<tr>
+<td>NOR</td>
+<td>NOT OR: only when both inputs are 0</td>
+<td>X = A NOR B</td>
+</tr>
+<tr>
+<td>XOR</td>
+<td>the inputs are different</td>
+<td>X = A XOR B</td>
+</tr>
+</tbody>
+</table>
+<p>In circuit diagrams, NOT is a triangle with a small circle at its output; AND has a flat back and a round front; OR has a curved back and a pointed front. NAND and NOR are AND and OR with a small circle (the "not bubble") at the output, and XOR is OR with an extra curved line at the back.</p>
+<h2>Truth tables for two inputs</h2>
+<p>With two inputs there are 2 × 2 = 4 combinations, listed in binary counting order: 00, 01, 10, 11.</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>AND</th>
+<th>OR</th>
+<th>NAND</th>
+<th>NOR</th>
+<th>XOR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>A quick way to remember NAND and NOR: work out AND or OR, then flip every output.</p>
+<h2>Generating a truth table with pseudocode</h2>
+<p>Logic gates are the same idea as Boolean operators in programs. A nested loop can run through every combination of inputs and calculate each output, which is a good way to check your own truth tables. The heading uses Boolean algebra notation (A.B for AND, A+B for OR). Here 1 and 0 are integers, so AND and OR are calculated arithmetically: A AND B is <code>A * B</code>, NOT A is <code>1 - A</code>, and A OR B is 1 when <code>A + B</code> is at least 1.</p>
+<pre><code>DECLARE A, B, AndOut, OrOut, XorOut, NandOut : INTEGER
+OUTPUT &quot;A B | A.B A+B XOR NAND&quot;
+FOR A ← 0 TO 1
+  FOR B ← 0 TO 1
+    AndOut ← A * B
+    IF A + B &gt;= 1
+      THEN
+        OrOut ← 1
+      ELSE
+        OrOut ← 0
+    ENDIF
+    IF A &lt;&gt; B
+      THEN
+        XorOut ← 1
+      ELSE
+        XorOut ← 0
+    ENDIF
+    NandOut ← 1 - AndOut
+    OUTPUT A, B, &quot; | &quot;, AndOut, &quot;  &quot;, OrOut, &quot;  &quot;, XorOut, &quot;  &quot;, NandOut
+  NEXT B
+NEXT A</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">A B | A.B A+B XOR NAND
+0 0  |  0    0    0    1
+0 1  |  0    1    1    1
+1 0  |  0    1    1    1
+1 1  |  1    1    0    0</pre>
+<h2>Three-input circuits</h2>
+<p>With three inputs there are 2 × 2 × 2 = 8 rows, from 000 to 111. For a circuit, add a column for each intermediate gate output: it makes the final column easy and lets the examiner give marks for working.</p>
+<p>Take the expression <strong>X = (A AND B) OR (NOT C)</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>A AND B</th>
+<th>NOT C</th>
+<th>X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The same table produced by a program:</p>
+<pre><code>DECLARE A, B, C, AandB, NotC, X : INTEGER
+OUTPUT &quot;A B C | X&quot;
+FOR A ← 0 TO 1
+  FOR B ← 0 TO 1
+    FOR C ← 0 TO 1
+      AandB ← A * B
+      NotC ← 1 - C
+      IF AandB + NotC &gt;= 1
+        THEN
+          X ← 1
+        ELSE
+          X ← 0
+      ENDIF
+      OUTPUT A, B, C, &quot; | &quot;, X
+    NEXT C
+  NEXT B
+NEXT A</code></pre><p class="pw-out-label">Actual output in the <a href="/">Pseudocode IDE</a>:</p><pre class="pw-output">A B C | X
+0 0 0  |  1
+0 0 1  |  0
+0 1 0  |  1
+0 1 1  |  0
+1 0 0  |  1
+1 0 1  |  0
+1 1 0  |  1
+1 1 1  |  1</pre>
+<h2>From a problem statement to an expression</h2>
+<p>Exam questions often describe a situation in words. Turn each condition into an input, then build the expression.</p>
+<p><strong>Example.</strong> An alarm (X) sounds if the door is open (D = 1) and the system is armed (S = 1), or if the panic button is pressed (P = 1).</p>
+<p>Expression: <strong>X = (D AND S) OR P</strong>. This needs an AND gate feeding one input of an OR gate, with P as the OR gate's other input.</p>
+<h2>Worked exam-style question</h2>
+<p><strong>Question.</strong> A greenhouse fan (F) must switch on when the temperature is too high (T = 1) and the window is not open (W = 0), or when the humidity is too high (H = 1). Write the logic expression and complete the truth table. <em>(5 marks)</em></p>
+<p><strong>Answer.</strong> F = (T AND NOT W) OR H</p>
+<table>
+<thead>
+<tr>
+<th>T</th>
+<th>W</th>
+<th>H</th>
+<th>NOT W</th>
+<th>T AND NOT W</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2>Key points to remember</h2>
+<ul>
+<li>NOT inverts; AND needs both inputs to be 1; OR needs at least one.</li>
+<li>NAND and NOR are AND and OR followed by NOT.</li>
+<li>XOR is 1 when the inputs differ.</li>
+<li>n inputs give 2 to the power n rows, listed in binary order.</li>
+<li>Add intermediate columns for each gate to build complex truth tables step by step.</li>
+</ul>
+<h2>How this topic is examined</h2>
+<p>Both 2210 and 9618 ask you to draw circuits from expressions or descriptions, write expressions from circuits, and complete truth tables. 9618 also includes Boolean algebra and Karnaugh maps. Symbols must be drawn clearly: an OR gate drawn like an AND gate will not get the mark, so practise drawing all six shapes.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Listing the input combinations in a random order, which makes it easy to miss or repeat a row. Always count in binary.</li>
+<li>Confusing XOR with OR on the 1, 1 row (OR gives 1, XOR gives 0).</li>
+<li>Forgetting the bubble when drawing NAND and NOR.</li>
+<li>Writing "not" in the wrong place: NOT (A AND B) is not the same as (NOT A) AND B.</li>
+</ul>
+<h2>Practice questions</h2>
+<ol>
+<li>Complete the truth table for X = NOT (A OR B). Which single gate gives the same result?</li>
+<li>Write the expression for: a car starts if the key is turned and either the brake is pressed or the gear is in park.</li>
+<li>Modify the first program to output the NOR column too.</li>
+</ol>
+<p><strong>Answer to 1.</strong> The output is 1 only when A and B are both 0, which is a NOR gate.</p>
+</article>
+<div class="pw-box"><strong>Try it yourself:</strong> copy any program above into the <a href="/">pseudocode IDE</a>, run it, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/trace-tables.html">How to Complete a Trace Table (Dry Run) in Paper 2</a> — What a trace table is, the row-by-row method, loops, conditions and output columns, and finding errors with a dry run.</li><li><a href="/learn/index.html">All tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

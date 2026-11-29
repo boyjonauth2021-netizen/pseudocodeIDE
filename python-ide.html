@@ -163,14 +163,17 @@
     }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css" />
+  <link rel="canonical" href="https://pseudocode-web.com/python-ide.html" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
 </head>
-<body>
+<body class="pw-tool">
+  <div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html" aria-current="page">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
   <header>
     <div class="header-titles">
       <h1>CIE 9618 Paper 4 Python IDE</h1>
       <p class="header-line2">By Mr Boyjonauth, Computer Science Educator, Goodlands, Mauritius</p>
-      <p class="header-line3">Tel No: +230 57155060. Email: boyjonauth@gmail.com</p>
-      <div class="subtitle">Console Python from the syllabus and Hodder textbook: if / elif, for and while, functions, lists, classes, files, try / except. CIE functions such as LENGTH, MID and TO_UPPER work here too. Type a name or <code>object.</code> for suggestions.</div>
+      <div class="subtitle">Console Python from the Cambridge 9618 syllabus: if / elif, for and while, functions, lists, classes, files, try / except. CIE functions such as LENGTH, MID and TO_UPPER work here too. Type a name or <code>object.</code> for suggestions.</div>
     </div>
     <div class="header-links">
       <a class="doc-link" href="index.html">Pseudocode IDE</a>
@@ -202,18 +205,76 @@
       <div class="console" id="output"></div>
     </section>
   </main>
-  <div class="ad-slot" aria-label="Advertisement">
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3635078997966836"
-         data-ad-slot="7168611717"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-  <footer class="site-foot">
-    <a href="privacy-policy.html">Privacy Policy</a> &middot; pseudocode-web.com
-  </footer>
+  <section class="pw-guide" aria-label="Guide: using the Python IDE">
+<h2>How to use this Python IDE</h2>
+<p>This editor runs real Python 3 in your browser using Pyodide, a version of Python compiled for the web. It is designed for the Python tasks in <strong>Cambridge 9618 Paper 4</strong> and for <strong>2210</strong> students who want to turn their pseudocode into a working program. The first run takes a few seconds while Python loads; after that, programs start almost instantly.</p>
+<ol>
+<li><strong>Write or paste your program</strong> in the editor. Indentation matters in Python, so use four spaces for each level inside <code>if</code>, <code>for</code>, <code>while</code>, <code>def</code> and <code>class</code> blocks.</li>
+<li><strong>Press Run Code.</strong> Anything printed with <code>print()</code> appears in the output panel.</li>
+<li><strong>Answer <code>input()</code> prompts.</strong> A small box appears; type your answer and press OK. Remember that <code>input()</code> always returns a string, so convert numbers with <code>int()</code> or <code>float()</code>.</li>
+<li><strong>Read tracebacks from the bottom up.</strong> The last line names the error (for example <code>NameError</code> or <code>IndentationError</code>), and the line number tells you where to look.</li>
+<li><strong>Use the example buttons</strong> (<strong>Load IF example</strong>, <strong>Load class example</strong>, <strong>Load file example</strong>) to load programs that show selection, object-oriented programming and file handling, then change them to explore. <strong>Clear Editor</strong> and <strong>Clear Output</strong> reset each panel.</li>
+</ol>
+<p>Because Python runs locally, files your program creates with <code>open(..., "w")</code> exist only while the page is open. That is enough to practise writing a file and reading it back in the same program, which is exactly how many Paper 4 file tasks are structured.</p>
+<h3>From pseudocode to Python</h3>
+<p>Most marks in Paper 4 come from translating an algorithm correctly. A few equivalences cover most programs:</p>
+<table>
+<thead>
+<tr>
+<th>Pseudocode</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DECLARE Total : INTEGER</code> then <code>Total ← 0</code></td>
+<td><code>total = 0</code></td>
+</tr>
+<tr>
+<td><code>FOR I ← 1 TO 10 … NEXT I</code></td>
+<td><code>for i in range(1, 11):</code></td>
+</tr>
+<tr>
+<td><code>WHILE X &gt; 0 DO … ENDWHILE</code></td>
+<td><code>while x &gt; 0:</code></td>
+</tr>
+<tr>
+<td><code>REPEAT … UNTIL Done</code></td>
+<td><code>while True:</code> with <code>if done: break</code> at the end</td>
+</tr>
+<tr>
+<td><code>DIV(A, B)</code> and <code>MOD(A, B)</code></td>
+<td><code>a // b</code> and <code>a % b</code></td>
+</tr>
+<tr>
+<td><code>OUTPUT "Total: ", Total</code></td>
+<td><code>print("Total:", total)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Note that <code>range(1, 11)</code> stops <em>before</em> 11, which is the most common cause of an off-by-one error when converting a FOR loop.</p>
+<h3>A short worked example</h3>
+<p>This function performs a linear search and returns the position of the target, or -1 if it is missing. Paste it into the editor and run it.</p>
+<pre><code>def find(items, target):
+    for index in range(len(items)):
+        if items[index] == target:
+            return index
+    return -1
+
+towns = [&quot;Goodlands&quot;, &quot;Curepipe&quot;, &quot;Mahebourg&quot;, &quot;Flacq&quot;]
+print(&quot;Mahebourg is at index&quot;, find(towns, &quot;Mahebourg&quot;))
+print(&quot;Rose Hill is at index&quot;, find(towns, &quot;Rose Hill&quot;))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Mahebourg is at index 2
+Rose Hill is at index -1</pre>
+<p>Python lists start at index 0, while most Cambridge pseudocode arrays start at 1. When you convert an exam algorithm, decide which you are using and adjust loop bounds to match.</p>
+<h3>Learn more</h3>
+<p>The <a href="/python-reference.html">Python reference</a> summarises the syntax you need. For the algorithms behind Paper 4 tasks, read <a href="/learn/linear-search.html">linear search</a>, <a href="/learn/binary-search.html">binary search</a>, <a href="/learn/insertion-sort.html">insertion sort</a>, <a href="/learn/stacks-and-queues.html">stacks and queues</a> and <a href="/learn/linked-lists.html">linked lists</a>, then write each one in Python here. You can also test the pseudocode version first in the <a href="/">pseudocode IDE</a>. All tutorials are in the <a href="/learn/index.html">Learn section</a>.</p>
+  </section>
+  <div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  <footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
   <ul id="typeHintMenu" class="type-hint-menu" hidden role="listbox" aria-label="Suggestions"></ul>
 
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
