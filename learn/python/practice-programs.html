@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Practice Programs for Beginners: 8 Exercises with Solutions | pseudocode-web.com</title>
+  <meta name="description" content="Eight beginner Python practice programs with full solutions, from a temperature converter and FizzBuzz to a word counter, password checker and guessing game, each tested in a free online Python IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/python/practice-programs.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/python/practice-programs.html" />
+  <meta property="og:title" content="Python Practice Programs for Beginners: 8 Exercises with Solutions | pseudocode-web.com" />
+  <meta property="og:description" content="Eight beginner Python practice programs with full solutions, from a temperature converter and FizzBuzz to a word counter, password checker and guessing game, each tested in a free online Python IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python Practice Programs for Beginners: 8 Exercises with Solutions", "description": "Eight beginner Python practice programs with full solutions, from a temperature converter and FizzBuzz to a word counter, password checker and guessing game, each tested in a free online Python IDE.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/python/practice-programs.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "Python tutorials", "item": "https://pseudocode-web.com/learn/index.html#python"}, {"@type": "ListItem", "position": 4, "name": "Python Practice Programs for Beginners: 8 Exercises with Solutions", "item": "https://pseudocode-web.com/learn/python/practice-programs.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#python">Python tutorials</a></p>
+<article>
+<h1>Python Practice Programs for Beginners: 8 Exercises with Solutions</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>Python 3</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>The best way to learn programming is to write programs. After you have worked through the basics of <a href="/learn/python/variables-and-input.html">variables and input</a>, <a href="/learn/python/if-elif-else.html">decisions</a>, <a href="/learn/python/loops.html">loops</a>, <a href="/learn/python/lists-and-dictionaries.html">lists and dictionaries</a>, <a href="/learn/python/functions.html">functions</a> and <a href="/learn/python/string-methods.html">string methods</a>, the next step is to combine them to solve small, complete problems. This page gives you eight beginner exercises, each with a short description, a hint, a full solution and its output. Every solution was run in the free <a href="/python-ide.html">online Python IDE</a> on this site, and the output shown, including any values typed into input boxes, is exactly what the IDE printed.</p>
+<h2>How to use these exercises</h2>
+<p>Read the task, then close your eyes to the solution and try it yourself in the <a href="/python-ide.html">Python IDE</a> first. Struggling for a few minutes is not wasted time: that is when learning actually happens. If you get stuck, read only the hint and try again. When your program works, compare it with the solution. There is almost always more than one correct way to write a program, so a different solution that produces the right output is just as good. Finally, change the program: give it different inputs, add a feature, or make the output tidier.</p>
+<h2>1. Temperature converter</h2>
+<p><strong>Task:</strong> ask the user for a temperature in Celsius and print it in Fahrenheit, rounded to one decimal place.</p>
+<p><strong>Hint:</strong> <code>input()</code> returns a string, so convert it with <code>float()</code>. The formula is Celsius × 9 ÷ 5 + 32.</p>
+<pre><code>print(&quot;Temperature in Celsius:&quot;)
+celsius = float(input())
+fahrenheit = celsius * 9 / 5 + 32
+print(f&quot;{celsius} C is {fahrenheit:.1f} F&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with input 21.5:</p><pre class="pw-output">Temperature in Celsius:
+21.5
+21.5 C is 70.7 F</pre>
+<p><strong>Skills used:</strong> input, type conversion, arithmetic, f-string formatting.</p>
+<h2>2. Times table</h2>
+<p><strong>Task:</strong> ask for a number and print its times table from 1 to 10, one line per row.</p>
+<p><strong>Hint:</strong> use <code>for i in range(1, 11)</code>, because <code>range</code> stops before its second value.</p>
+<pre><code>print(&quot;Which times table?&quot;)
+n = int(input())
+for i in range(1, 11):
+    print(f&quot;{i} x {n} = {i * n}&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with input 7:</p><pre class="pw-output">Which times table?
+7
+1 x 7 = 7
+2 x 7 = 14
+3 x 7 = 21
+4 x 7 = 28
+5 x 7 = 35
+6 x 7 = 42
+7 x 7 = 49
+8 x 7 = 56
+9 x 7 = 63
+10 x 7 = 70</pre>
+<p><strong>Skills used:</strong> <code>for</code> loops, <code>range()</code>, f-strings.</p>
+<h2>3. FizzBuzz</h2>
+<p><strong>Task:</strong> print the numbers from 1 to 15, but print "Fizz" instead of multiples of 3, "Buzz" instead of multiples of 5, and "FizzBuzz" instead of multiples of both. This small puzzle is famous because it tests whether you can order conditions correctly.</p>
+<p><strong>Hint:</strong> check the "both" case first. A number is a multiple of 3 when <code>n % 3 == 0</code>.</p>
+<pre><code>for n in range(1, 16):
+    if n % 3 == 0 and n % 5 == 0:
+        print(&quot;FizzBuzz&quot;)
+    elif n % 3 == 0:
+        print(&quot;Fizz&quot;)
+    elif n % 5 == 0:
+        print(&quot;Buzz&quot;)
+    else:
+        print(n)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz</pre>
+<p>If you put the <code>n % 3 == 0</code> test first, 15 would print "Fizz", because Python stops at the first true branch of an <code>elif</code> chain.</p>
+<p><strong>Skills used:</strong> loops, the remainder operator, <code>if</code>, <code>elif</code>, <code>else</code>.</p>
+<h2>4. Shopping bill</h2>
+<p><strong>Task:</strong> given a list of items, each with a name, a price and a quantity, print each line of the bill and the total. Orders over 50 get a 10% discount.</p>
+<p><strong>Hint:</strong> store each item as a dictionary and keep a running total.</p>
+<pre><code>basket = [
+    {&quot;name&quot;: &quot;Notebook&quot;, &quot;price&quot;: 3.25, &quot;qty&quot;: 4},
+    {&quot;name&quot;: &quot;Desk lamp&quot;, &quot;price&quot;: 27.00, &quot;qty&quot;: 1},
+    {&quot;name&quot;: &quot;Gel pens&quot;, &quot;price&quot;: 6.50, &quot;qty&quot;: 3},
+]
+total = 0
+for item in basket:
+    line = item[&quot;price&quot;] * item[&quot;qty&quot;]
+    total += line
+    print(f&quot;{item[&#x27;name&#x27;]:&lt;12}{item[&#x27;qty&#x27;]:&gt;3} x {item[&#x27;price&#x27;]:&gt;6.2f} = {line:&gt;7.2f}&quot;)
+if total &gt; 50:
+    discount = total * 0.10
+    print(f&quot;Discount: -{discount:.2f}&quot;)
+    total -= discount
+print(f&quot;Total: {total:.2f}&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Notebook      4 x   3.25 =   13.00
+Desk lamp     1 x  27.00 =   27.00
+Gel pens      3 x   6.50 =   19.50
+Discount: -5.95
+Total: 53.55</pre>
+<p><strong>Skills used:</strong> lists of dictionaries, running totals, decisions, aligned f-string output.</p>
+<h2>5. Word counter</h2>
+<p><strong>Task:</strong> count how many times each word appears in a sentence, ignoring capital letters and full stops.</p>
+<p><strong>Hint:</strong> clean the text with <code>lower()</code> and <code>replace()</code>, split it into words, and count with a dictionary.</p>
+<pre><code>text = &quot;The cat sat on the mat. The mat was flat.&quot;
+words = text.lower().replace(&quot;.&quot;, &quot;&quot;).split()
+counts = {}
+for w in words:
+    counts[w] = counts.get(w, 0) + 1
+for word, number in counts.items():
+    print(word, number)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">the 3
+cat 1
+sat 1
+on 1
+mat 2
+was 1
+flat 1</pre>
+<p><code>counts.get(w, 0)</code> returns the current count, or 0 for a word not seen yet, which avoids an <code>if</code> statement.</p>
+<p><strong>Skills used:</strong> string methods, dictionaries, <code>get()</code>, looping over <code>items()</code>.</p>
+<h2>6. Password checker</h2>
+<p><strong>Task:</strong> write a function that checks a password and returns a list of problems: shorter than 8 characters, no digit, or no capital letter. Test it on two passwords.</p>
+<p><strong>Hint:</strong> loop over the characters and use <code>isdigit()</code> and <code>isupper()</code>.</p>
+<pre><code>def check_password(password):
+    problems = []
+    if len(password) &lt; 8:
+        problems.append(&quot;at least 8 characters&quot;)
+    has_digit = False
+    has_upper = False
+    for ch in password:
+        if ch.isdigit():
+            has_digit = True
+        if ch.isupper():
+            has_upper = True
+    if not has_digit:
+        problems.append(&quot;a digit&quot;)
+    if not has_upper:
+        problems.append(&quot;a capital letter&quot;)
+    return problems
+
+for pw in [&quot;sunshine&quot;, &quot;Sunshine2026&quot;]:
+    missing = check_password(pw)
+    if missing:
+        print(pw, &quot;needs:&quot;, &quot;, &quot;.join(missing))
+    else:
+        print(pw, &quot;is strong enough&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">sunshine needs: a digit, a capital letter
+Sunshine2026 is strong enough</pre>
+<p><strong>Skills used:</strong> functions, Boolean flags, string methods, lists, <code>join()</code>.</p>
+<h2>7. Prime numbers</h2>
+<p><strong>Task:</strong> print every prime number up to 30. A prime has exactly two factors: 1 and itself.</p>
+<p><strong>Hint:</strong> write a function <code>is_prime(n)</code> that tries dividing <code>n</code> by every number from 2 up to <code>n - 1</code> and returns <code>False</code> as soon as one divides exactly.</p>
+<pre><code>def is_prime(n):
+    if n &lt; 2:
+        return False
+    for d in range(2, n):
+        if n % d == 0:
+            return False
+    return True
+
+primes = []
+for n in range(1, 31):
+    if is_prime(n):
+        primes.append(n)
+print(primes)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</pre>
+<p>Trying every divisor is slow for big numbers. An easy improvement is to stop once <code>d * d</code> is greater than <code>n</code>, because any larger factor would pair with a smaller one already tested.</p>
+<p><strong>Skills used:</strong> functions, early <code>return</code>, loops, building a list.</p>
+<h2>8. Guessing game</h2>
+<p><strong>Task:</strong> the program has a secret number between 1 and 20. The player keeps guessing; after each guess the program says "too high" or "too low", and at the end it reports how many guesses were needed.</p>
+<p><strong>Hint:</strong> use <code>while True:</code> and <code>break</code> when the guess is right. Here the secret is fixed so that the output can be checked; in a real game you would pick it at random.</p>
+<pre><code>secret = 14
+guesses = 0
+while True:
+    print(&quot;Guess a number from 1 to 20:&quot;)
+    guess = int(input())
+    guesses += 1
+    if guess &lt; secret:
+        print(&quot;Too low.&quot;)
+    elif guess &gt; secret:
+        print(&quot;Too high.&quot;)
+    else:
+        print(f&quot;Correct! You needed {guesses} guesses.&quot;)
+        break</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with inputs 10, 15, 13, 14:</p><pre class="pw-output">Guess a number from 1 to 20:
+10
+Too low.
+Guess a number from 1 to 20:
+15
+Too high.
+Guess a number from 1 to 20:
+13
+Too low.
+Guess a number from 1 to 20:
+14
+Correct! You needed 4 guesses.</pre>
+<p>The player tried 10, 15, 13 and finally 14. Narrowing the range with each guess, as this player did, is the idea behind the binary search algorithm; always guessing the middle of the remaining range finds any number from 1 to 20 in at most five guesses.</p>
+<p><strong>Skills used:</strong> <code>while True</code>, <code>break</code>, counters, comparisons.</p>
+<h2>Common problems when you check your solution</h2>
+<p>If your program does not produce the output shown, these are the usual causes:</p>
+<ul>
+<li><strong>Wrong type.</strong> Forgetting <code>int()</code> or <code>float()</code> around <code>input()</code> makes Python treat the number as text.</li>
+<li><strong>Off by one.</strong> <code>range(1, 10)</code> stops at 9; you need <code>range(1, 11)</code> for ten numbers.</li>
+<li><strong>Indentation.</strong> A line indented one level too far runs inside a loop or <code>if</code> when it should run after it, or the other way round.</li>
+<li><strong>Order of conditions.</strong> In an <code>elif</code> chain only the first true branch runs, so put the most specific test first.</li>
+<li><strong>Resetting a total inside the loop.</strong> Set totals and counters to zero before the loop starts.</li>
+</ul>
+<h2>Where to go next</h2>
+<p>When these feel comfortable, set yourself bigger projects that combine several exercises: a quiz that keeps score, a to-do list that adds and removes items, or a simple bank account with deposits and withdrawals. Write each feature as its own function and test it before moving on to the next. Small, steady steps are how every large program gets built.</p>
+</article>
+<div class="pw-box"><strong>Try it in the Python IDE:</strong> open the free <a href="/python-ide.html">online Python IDE</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/python/string-methods.html">Python String Methods: upper, lower, strip, split, join, replace and More</a> — Indexing and slicing strings, changing case, strip, split and join, find, count and replace, checking content with is… methods and formatting.</li><li><a href="/learn/index.html#python">All Python tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

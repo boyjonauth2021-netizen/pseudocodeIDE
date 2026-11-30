@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL CREATE TABLE, Primary Keys and Foreign Keys: Designing Tables | pseudocode-web.com</title>
+  <meta name="description" content="Learn SQL CREATE TABLE, data types, PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, DEFAULT and ALTER TABLE, with every example tested in a free online SQL editor that runs SQLite in your browser." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/sql/create-table-keys.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/sql/create-table-keys.html" />
+  <meta property="og:title" content="SQL CREATE TABLE, Primary Keys and Foreign Keys: Designing Tables | pseudocode-web.com" />
+  <meta property="og:description" content="Learn SQL CREATE TABLE, data types, PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, DEFAULT and ALTER TABLE, with every example tested in a free online SQL editor that runs SQLite in your browser." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL CREATE TABLE, Primary Keys and Foreign Keys: Designing Tables", "description": "Learn SQL CREATE TABLE, data types, PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, DEFAULT and ALTER TABLE, with every example tested in a free online SQL editor that runs SQLite in your browser.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/sql/create-table-keys.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "SQL tutorials", "item": "https://pseudocode-web.com/learn/index.html#sql"}, {"@type": "ListItem", "position": 4, "name": "SQL CREATE TABLE, Primary Keys and Foreign Keys: Designing Tables", "item": "https://pseudocode-web.com/learn/sql/create-table-keys.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#sql">SQL tutorials</a></p>
+<article>
+<h1>SQL CREATE TABLE, Primary Keys and Foreign Keys: Designing Tables</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>SQL</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>Before a database can store anything, someone has to decide what tables it has, what columns each table holds, and how the tables relate to one another. In SQL that design is written with the data definition language (DDL), mainly <code>CREATE TABLE</code> and <code>ALTER TABLE</code>. Good table design makes every later query simpler, and keys in particular stop bad data from getting in at all. This tutorial walks through building a small school library database from nothing. Each example was run in this site's free <a href="/sql-ide.html">online SQL editor</a>, which runs SQLite in your browser, and the output shown is exactly what it produced.</p>
+<h2>Starting a database</h2>
+<p>In this editor, <code>CREATE DATABASE</code> starts a new, empty database and makes it active. Put it at the top of your script so that each run begins from a clean slate:</p>
+<pre><code>CREATE DATABASE Library;</code></pre>
+<p>The examples below all start from this empty database.</p>
+<h2>CREATE TABLE</h2>
+<p><code>CREATE TABLE</code> gives the table a name, then lists its columns in brackets. Each column has a name and a data type, separated from the next column by a comma.</p>
+<pre><code>CREATE TABLE Book (BookID INTEGER PRIMARY KEY, Title VARCHAR(60), Author VARCHAR(40), YearPublished INTEGER, Price REAL);
+INSERT INTO Book VALUES (1, &#x27;The Hobbit&#x27;, &#x27;J. R. R. Tolkien&#x27;, 1937, 8.99);
+SELECT * FROM Book;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Table &#x27;Book&#x27; created.
+Statement 2
+1 row affected.
+Statement 3
+BookID	Title	Author	YearPublished	Price
+1	The Hobbit	J. R. R. Tolkien	1937	8.99</pre>
+<p>Choose names that describe the data and use the same style everywhere, for example singular table names (<code>Book</code>, not <code>Books</code>) and one consistent form of capitalisation.</p>
+<h2>Data types</h2>
+<p>A data type tells the database what kind of value a column holds. Common types and how this editor treats them:</p>
+<table>
+<thead>
+<tr>
+<th>Type you write</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INTEGER</code></td>
+<td>whole numbers: IDs, quantities, years</td>
+</tr>
+<tr>
+<td><code>REAL</code></td>
+<td>numbers with decimals: prices, measurements</td>
+</tr>
+<tr>
+<td><code>VARCHAR(n)</code> or <code>CHARACTER</code></td>
+<td>text such as names and titles</td>
+</tr>
+<tr>
+<td><code>DATE</code> and <code>TIME</code></td>
+<td>dates and times, written as text like <code>'2026-11-29'</code></td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td>true or false, stored as 1 or 0</td>
+</tr>
+</tbody>
+</table>
+<p>The editor uses SQLite, which is flexible about types. It accepts the names above and quietly stores <code>VARCHAR</code>, <code>CHARACTER</code>, <code>DATE</code> and <code>TIME</code> columns as text, and <code>BOOLEAN</code> columns as whole numbers. Writing the specific type still matters, because it documents what the column is for and it is the form other database systems expect.</p>
+<h2>Primary keys</h2>
+<p>A <strong>primary key</strong> is a column, or set of columns, whose value identifies exactly one row. It must be unique and must not be empty. You can mark it directly on the column, as with <code>BookID INTEGER PRIMARY KEY</code> above, or add it afterwards with <code>ALTER TABLE</code>:</p>
+<pre><code>CREATE TABLE Student (StudentID CHARACTER, FirstName VARCHAR(30), LastName VARCHAR(30), Form CHARACTER);
+ALTER TABLE Student ADD PRIMARY KEY (StudentID);
+INSERT INTO Student VALUES (&#x27;S001&#x27;, &#x27;Maya&#x27;, &#x27;Patel&#x27;, &#x27;10B&#x27;);
+INSERT INTO Student VALUES (&#x27;S001&#x27;, &#x27;Leo&#x27;, &#x27;Smith&#x27;, &#x27;11A&#x27;);</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a> (the last statement is rejected, as intended):</p><pre class="pw-output">Statement 1
+Table &#x27;Student&#x27; created.
+Statement 2
+Table &#x27;Student&#x27; altered successfully.
+Statement 3
+1 row affected.
+Statement 4
+Error: UNIQUE constraint failed: Student.StudentID</pre>
+<p>The second insert fails, because <code>S001</code> already belongs to Maya. That is the key doing its job.</p>
+<p>Some tables need two columns together to identify a row. A loan of a book to a student on a particular day, for example, could be identified by the book and the date. List both columns in <code>ALTER TABLE … ADD PRIMARY KEY (…)</code> to create such a <strong>composite key</strong>:</p>
+<pre><code>CREATE TABLE Reservation (BookID INTEGER, ReserveDate DATE, StudentID CHARACTER);
+ALTER TABLE Reservation ADD PRIMARY KEY (BookID, ReserveDate);
+INSERT INTO Reservation VALUES (1, &#x27;2026-12-01&#x27;, &#x27;S001&#x27;);
+INSERT INTO Reservation VALUES (1, &#x27;2026-12-02&#x27;, &#x27;S001&#x27;);
+INSERT INTO Reservation VALUES (1, &#x27;2026-12-01&#x27;, &#x27;S002&#x27;);</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a> (the last statement is rejected, as intended):</p><pre class="pw-output">Statement 1
+Table &#x27;Reservation&#x27; created.
+Statement 2
+Table &#x27;Reservation&#x27; altered successfully.
+Statement 3
+1 row affected.
+Statement 4
+1 row affected.
+Statement 5
+Error: UNIQUE constraint failed: Reservation.BookID, Reservation.ReserveDate</pre>
+<p>The same book can be reserved on different days, but not twice on the same day.</p>
+<h2>Foreign keys</h2>
+<p>A <strong>foreign key</strong> is a column whose values must match the primary key of another table. It is how a relational database links tables. In this editor the reliable way to declare one is <code>ALTER TABLE … ADD FOREIGN KEY</code>, after both tables exist:</p>
+<pre><code>CREATE TABLE Book (BookID INTEGER PRIMARY KEY, Title VARCHAR(60));
+CREATE TABLE Student (StudentID CHARACTER PRIMARY KEY, FirstName VARCHAR(30));
+CREATE TABLE Loan (LoanID INTEGER PRIMARY KEY, BookID INTEGER, StudentID CHARACTER, LoanDate DATE);
+ALTER TABLE Loan ADD FOREIGN KEY (BookID) REFERENCES Book(BookID);
+ALTER TABLE Loan ADD FOREIGN KEY (StudentID) REFERENCES Student(StudentID);
+INSERT INTO Book VALUES (1, &#x27;The Hobbit&#x27;);
+INSERT INTO Student VALUES (&#x27;S001&#x27;, &#x27;Maya&#x27;);
+INSERT INTO Loan VALUES (1, 1, &#x27;S001&#x27;, &#x27;2026-11-29&#x27;);
+INSERT INTO Loan VALUES (2, 7, &#x27;S001&#x27;, &#x27;2026-11-29&#x27;);</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a> (the last statement is rejected, as intended):</p><pre class="pw-output">Statement 1
+Table &#x27;Book&#x27; created.
+Statement 2
+Table &#x27;Student&#x27; created.
+Statement 3
+Table &#x27;Loan&#x27; created.
+Statement 4
+Table &#x27;Loan&#x27; altered successfully.
+Statement 5
+Table &#x27;Loan&#x27; altered successfully.
+Statement 6
+1 row affected.
+Statement 7
+1 row affected.
+Statement 8
+1 row affected.
+Statement 9
+Error: FOREIGN KEY constraint failed</pre>
+<p>The first loan is accepted because book 1 and student S001 both exist. The second is rejected: there is no book 7. Foreign key checks are switched on in this editor, so this protection is real, not just decoration. A short form on the column itself, <code>BookID INTEGER REFERENCES Book(BookID)</code>, also works here. A separate <code>FOREIGN KEY (…) REFERENCES …</code> line inside the brackets of <code>CREATE TABLE</code> is valid in standard SQL, but this editor's table parser does not accept it, so use <code>ALTER TABLE</code> as shown.</p>
+<h2>NOT NULL, UNIQUE, DEFAULT and CHECK</h2>
+<p>Constraints are extra rules attached to columns. They are written after the data type.</p>
+<ul>
+<li><code>NOT NULL</code>: the column must always have a value.</li>
+<li><code>UNIQUE</code>: no two rows may share a value, useful for email addresses.</li>
+<li><code>DEFAULT value</code>: the value used when an insert does not give one.</li>
+<li><code>CHECK (condition)</code>: every value must pass the condition.</li>
+</ul>
+<pre><code>CREATE TABLE Member (MemberID INTEGER PRIMARY KEY, Email VARCHAR(50) NOT NULL UNIQUE, MaxLoans INTEGER DEFAULT 3, Age INTEGER CHECK (Age &gt;= 11));
+INSERT INTO Member (MemberID, Email, Age) VALUES (1, &#x27;maya@example.com&#x27;, 15);
+SELECT * FROM Member;
+INSERT INTO Member (MemberID, Email, Age) VALUES (2, &#x27;maya@example.com&#x27;, 16);</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a> (the last statement is rejected, as intended):</p><pre class="pw-output">Statement 1
+Table &#x27;Member&#x27; created.
+Statement 2
+1 row affected.
+Statement 3
+MemberID	Email	MaxLoans	Age
+1	maya@example.com	3	15
+Statement 4
+Error: UNIQUE constraint failed: Member.Email</pre>
+<p>Member 1 receives the default of three loans. Member 2 is refused because the email address is already used. Try changing the second insert to a new email but an age of 9 and run it again: the <code>CHECK</code> constraint rejects that instead.</p>
+<h2>Changing a table with ALTER TABLE</h2>
+<p>Requirements change. <code>ALTER TABLE … ADD</code> adds a new column to an existing table, and existing rows get <code>NULL</code> in it:</p>
+<pre><code>CREATE TABLE Book (BookID INTEGER PRIMARY KEY, Title VARCHAR(60));
+INSERT INTO Book VALUES (1, &#x27;The Hobbit&#x27;);
+ALTER TABLE Book ADD ISBN VARCHAR(13);
+SELECT * FROM Book;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Table &#x27;Book&#x27; created.
+Statement 2
+1 row affected.
+Statement 3
+Table &#x27;Book&#x27; altered successfully.
+Statement 4
+BookID	Title	ISBN
+1	The Hobbit	NULL</pre>
+<p>Use <strong>Show Schema</strong> in the editor at any time to list your tables, their columns, and which columns are keys.</p>
+<h2>Planning a table on paper</h2>
+<p>Before typing <code>CREATE TABLE</code>, list the facts you need to store and decide which table each one belongs in. Each table should describe one kind of thing, such as books, students or loans, and each column should hold one simple value. A column like <code>Authors</code> containing "Smith, Jones" is a warning sign: it should usually become a separate table. Then pick a primary key for every table and draw a line from each foreign key to the table it refers to.</p>
+<h2>Design tips</h2>
+<ul>
+<li>Give every table a primary key. A simple whole-number ID is often the easiest choice.</li>
+<li>Store each fact once and link tables with foreign keys instead of copying data.</li>
+<li>Prefer several small, focused tables to one wide table full of repeated values.</li>
+<li>Add <code>NOT NULL</code> to columns that must always be filled.</li>
+</ul>
+<h2>Practise</h2>
+<p>In the <a href="/sql-ide.html">SQL editor</a>, design a database for a sports club with a <code>Team</code> table and a <code>Player</code> table. Give each a primary key, link every player to a team with a foreign key, insert a few rows, and prove the foreign key works by inserting a player for a team that does not exist. Then put your tables to work with <a href="/learn/sql/select-where.html">SELECT and WHERE</a> and <a href="/learn/sql/joins.html">INNER JOIN</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the SQL IDE:</strong> open the free <a href="/sql-ide.html">online SQL editor</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/sql/insert-update-delete.html">SQL INSERT, UPDATE and DELETE: Adding, Changing and Removing Rows</a> — Adding rows with INSERT INTO, changing values with UPDATE … SET, removing rows with DELETE, and how keys protect your data.</li><li><a href="/learn/sql/filtering-in-between-like-null.html">SQL WHERE Filters: IN, BETWEEN, LIKE, NOT and IS NULL Explained</a> — Matching lists with IN, ranges with BETWEEN, text patterns with LIKE, reversing conditions with NOT and finding missing values with IS NULL.</li><li><a href="/learn/index.html#sql">All SQL tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

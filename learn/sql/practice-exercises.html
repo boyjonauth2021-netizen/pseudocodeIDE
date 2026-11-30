@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Practice Exercises with Answers: 12 Queries on a Sample Shop Database | pseudocode-web.com</title>
+  <meta name="description" content="Practise SQL with 12 graded exercises on a ready-made sample database, from simple SELECT queries to joins and GROUP BY, each with a worked answer and the real output from a free online SQL editor." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/sql/practice-exercises.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/sql/practice-exercises.html" />
+  <meta property="og:title" content="SQL Practice Exercises with Answers: 12 Queries on a Sample Shop Database | pseudocode-web.com" />
+  <meta property="og:description" content="Practise SQL with 12 graded exercises on a ready-made sample database, from simple SELECT queries to joins and GROUP BY, each with a worked answer and the real output from a free online SQL editor." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL Practice Exercises with Answers: 12 Queries on a Sample Shop Database", "description": "Practise SQL with 12 graded exercises on a ready-made sample database, from simple SELECT queries to joins and GROUP BY, each with a worked answer and the real output from a free online SQL editor.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/sql/practice-exercises.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "SQL tutorials", "item": "https://pseudocode-web.com/learn/index.html#sql"}, {"@type": "ListItem", "position": 4, "name": "SQL Practice Exercises with Answers: 12 Queries on a Sample Shop Database", "item": "https://pseudocode-web.com/learn/sql/practice-exercises.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#sql">SQL tutorials</a></p>
+<article>
+<h1>SQL Practice Exercises with Answers: 12 Queries on a Sample Shop Database</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>SQL</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>Reading about SQL is useful, but you only really learn it by writing queries and checking the answers. This page gives you a complete sample database and twelve exercises that start easy and get steadily harder. They cover everything in the other <a href="/learn/index.html#sql">SQL tutorials</a>: selecting and filtering, sorting, aggregates and grouping, joins, and changing data. Every answer below was run in the free <a href="/sql-ide.html">online SQL editor</a> on this site, and the output under each answer is exactly what the editor returned, so you can compare your own results line by line.</p>
+<h2>How to use this practice set</h2>
+<ol>
+<li>Open the <a href="/sql-ide.html">SQL editor</a> in a second tab or window.</li>
+<li>Paste the sample database script and press <strong>Run SQL</strong> once to check that it runs without errors.</li>
+<li>Read an exercise, write your own query underneath the script and run it.</li>
+<li>Only then open the answer and compare. If your query is different but returns the same rows, it is probably also correct: there is often more than one good way to write a query.</li>
+</ol>
+<p>Because the script begins with <code>CREATE DATABASE Shop;</code>, the data is rebuilt from scratch every time you run it. Exercises that change data cannot spoil the later ones.</p>
+<h2>The sample database</h2>
+<p>The database belongs to a small online shop. <code>Customer</code> stores customers, <code>Product</code> stores items for sale with their price and stock level, and <code>Orders</code> stores one row per order, linked to a customer and a product by foreign keys.</p>
+<pre><code>CREATE DATABASE Shop;
+CREATE TABLE Customer (CustomerID INTEGER PRIMARY KEY, Name VARCHAR(30), City VARCHAR(20), JoinYear INTEGER);
+CREATE TABLE Product (ProductID INTEGER PRIMARY KEY, Name VARCHAR(30), Category VARCHAR(20), Price REAL, Stock INTEGER);
+CREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, CustomerID INTEGER, ProductID INTEGER, Quantity INTEGER, OrderDate DATE);
+ALTER TABLE Orders ADD FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID);
+ALTER TABLE Orders ADD FOREIGN KEY (ProductID) REFERENCES Product(ProductID);
+INSERT INTO Customer VALUES (1, &#x27;Amira&#x27;, &#x27;London&#x27;, 2021);
+INSERT INTO Customer VALUES (2, &#x27;Ben&#x27;, &#x27;Manchester&#x27;, 2023);
+INSERT INTO Customer VALUES (3, &#x27;Chloe&#x27;, &#x27;London&#x27;, 2022);
+INSERT INTO Customer VALUES (4, &#x27;Dev&#x27;, &#x27;Port Louis&#x27;, 2020);
+INSERT INTO Customer VALUES (5, &#x27;Elena&#x27;, &#x27;Paris&#x27;, 2024);
+INSERT INTO Customer VALUES (6, &#x27;Farid&#x27;, &#x27;Manchester&#x27;, 2022);
+INSERT INTO Product VALUES (1, &#x27;Wireless Mouse&#x27;, &#x27;Electronics&#x27;, 18.5, 40);
+INSERT INTO Product VALUES (2, &#x27;USB-C Cable&#x27;, &#x27;Electronics&#x27;, 9.99, 120);
+INSERT INTO Product VALUES (3, &#x27;Notebook A5&#x27;, &#x27;Stationery&#x27;, 3.25, 300);
+INSERT INTO Product VALUES (4, &#x27;Desk Lamp&#x27;, &#x27;Home&#x27;, 27, 15);
+INSERT INTO Product VALUES (5, &#x27;Gel Pens&#x27;, &#x27;Stationery&#x27;, 6.5, 80);
+INSERT INTO Product VALUES (6, &#x27;Laptop Stand&#x27;, &#x27;Electronics&#x27;, 34, 0);
+INSERT INTO Product VALUES (7, &#x27;Coffee Mug&#x27;, &#x27;Home&#x27;, 8.75, 60);
+INSERT INTO Orders VALUES (101, 1, 2, 3, &#x27;2026-09-02&#x27;);
+INSERT INTO Orders VALUES (102, 2, 1, 1, &#x27;2026-09-05&#x27;);
+INSERT INTO Orders VALUES (103, 1, 4, 1, &#x27;2026-09-11&#x27;);
+INSERT INTO Orders VALUES (104, 3, 3, 10, &#x27;2026-10-01&#x27;);
+INSERT INTO Orders VALUES (105, 4, 2, 2, &#x27;2026-10-03&#x27;);
+INSERT INTO Orders VALUES (106, 3, 1, 1, &#x27;2026-10-15&#x27;);
+INSERT INTO Orders VALUES (107, 6, 7, 4, &#x27;2026-11-02&#x27;);
+INSERT INTO Orders VALUES (108, 1, 5, 2, &#x27;2026-11-08&#x27;);
+INSERT INTO Orders VALUES (109, 2, 3, 5, &#x27;2026-11-20&#x27;);</code></pre>
+<p>Take a minute to read the data before you start. Knowing roughly what is in each table makes it much easier to tell whether a result is believable.</p>
+<h2>Level 1: SELECT, WHERE and ORDER BY</h2>
+<p><strong>Exercise 1.</strong> List the name and city of every customer, in alphabetical order of name.</p>
+<pre><code>SELECT Name, City FROM Customer ORDER BY Name;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	City
+Amira	London
+Ben	Manchester
+Chloe	London
+Dev	Port Louis
+Elena	Paris
+Farid	Manchester</pre>
+<p><strong>Exercise 2.</strong> List the name and price of every product that costs more than 10, most expensive first.</p>
+<pre><code>SELECT Name, Price FROM Product WHERE Price &gt; 10 ORDER BY Price DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Price
+Laptop Stand	34
+Desk Lamp	27
+Wireless Mouse	18.5</pre>
+<p><strong>Exercise 3.</strong> List the names of the products in the Stationery or Home categories that have at least 60 items in stock.</p>
+<pre><code>SELECT Name, Category, Stock FROM Product WHERE Category IN (&#x27;Stationery&#x27;, &#x27;Home&#x27;) AND Stock &gt;= 60;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Category	Stock
+Notebook A5	Stationery	300
+Gel Pens	Stationery	80
+Coffee Mug	Home	60</pre>
+<p>If you wrote <code>Category = 'Stationery' OR Category = 'Home'</code>, remember the brackets: <code>(Category = 'Stationery' OR Category = 'Home') AND Stock &gt;= 60</code>. Without them, <code>AND</code> is applied first and the meaning changes.</p>
+<p><strong>Exercise 4.</strong> List the orders placed in November 2026, showing the order ID and date.</p>
+<pre><code>SELECT OrderID, OrderDate FROM Orders WHERE OrderDate BETWEEN &#x27;2026-11-01&#x27; AND &#x27;2026-11-30&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+OrderID	OrderDate
+107	2026-11-02
+108	2026-11-08
+109	2026-11-20</pre>
+<h2>Level 2: aggregates and GROUP BY</h2>
+<p><strong>Exercise 5.</strong> How many customers are there, and in how many different cities do they live?</p>
+<pre><code>SELECT COUNT(*) AS Customers, COUNT(DISTINCT City) AS Cities FROM Customer;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Customers	Cities
+6	4</pre>
+<p><strong>Exercise 6.</strong> For each product category, show the number of products and the average price, rounded to two decimal places.</p>
+<pre><code>SELECT Category, COUNT(*) AS Products, ROUND(AVG(Price), 2) AS AveragePrice FROM Product GROUP BY Category ORDER BY Category;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Category	Products	AveragePrice
+Electronics	3	20.83
+Home	2	17.88
+Stationery	2	4.88</pre>
+<p><strong>Exercise 7.</strong> Show the total quantity ordered for each <code>ProductID</code>, largest total first.</p>
+<pre><code>SELECT ProductID, SUM(Quantity) AS TotalQuantity FROM Orders GROUP BY ProductID ORDER BY TotalQuantity DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+ProductID	TotalQuantity
+3	15
+2	5
+7	4
+5	2
+1	2
+4	1</pre>
+<p>The Notebook A5, product 3, is the best seller by number of items, mostly thanks to one large order.</p>
+<h2>Level 3: joins</h2>
+<p><strong>Exercise 8.</strong> List every order with the customer's name and the product's name, in order of order ID.</p>
+<pre><code>SELECT o.OrderID, c.Name AS Customer, p.Name AS Product
+FROM Orders o
+INNER JOIN Customer c ON o.CustomerID = c.CustomerID
+INNER JOIN Product p ON o.ProductID = p.ProductID
+ORDER BY o.OrderID;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+OrderID	Customer	Product
+101	Amira	USB-C Cable
+102	Ben	Wireless Mouse
+103	Amira	Desk Lamp
+104	Chloe	Notebook A5
+105	Dev	USB-C Cable
+106	Chloe	Wireless Mouse
+107	Farid	Coffee Mug
+108	Amira	Gel Pens
+109	Ben	Notebook A5</pre>
+<p><strong>Exercise 9.</strong> Show the total amount each city has spent, rounded to two decimal places, highest first.</p>
+<pre><code>SELECT c.City, ROUND(SUM(o.Quantity * p.Price), 2) AS Spent
+FROM Orders o
+INNER JOIN Customer c ON o.CustomerID = c.CustomerID
+INNER JOIN Product p ON o.ProductID = p.ProductID
+GROUP BY c.City
+ORDER BY Spent DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+City	Spent
+London	120.97
+Manchester	69.75
+Port Louis	19.98</pre>
+<p>Paris does not appear, because its only customer, Elena, has not placed an order and an inner join keeps only matching rows.</p>
+<p><strong>Exercise 10.</strong> List the names of the different products that Amira has bought.</p>
+<pre><code>SELECT DISTINCT p.Name
+FROM Orders o
+INNER JOIN Customer c ON o.CustomerID = c.CustomerID
+INNER JOIN Product p ON o.ProductID = p.ProductID
+WHERE c.Name = &#x27;Amira&#x27;
+ORDER BY p.Name;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name
+Desk Lamp
+Gel Pens
+USB-C Cable</pre>
+<h2>Level 4: changing data</h2>
+<p><strong>Exercise 11.</strong> The Laptop Stand has been restocked with 12 units and its price reduced by 4. Make both changes in one statement, then show the product.</p>
+<pre><code>UPDATE Product SET Stock = 12, Price = Price - 4 WHERE Name = &#x27;Laptop Stand&#x27;;
+SELECT Name, Price, Stock FROM Product WHERE Name = &#x27;Laptop Stand&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+Name	Price	Stock
+Laptop Stand	30	12</pre>
+<p><strong>Exercise 12.</strong> Ben has cancelled order 109. Delete it, then show how many orders Ben still has.</p>
+<pre><code>DELETE FROM Orders WHERE OrderID = 109;
+SELECT COUNT(*) AS BenOrders FROM Orders WHERE CustomerID = 2;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+BenOrders
+1</pre>
+<p>Using the primary key <code>OrderID</code> in the <code>WHERE</code> clause guarantees that exactly one row is deleted.</p>
+<h2>Checking your own answers</h2>
+<p>When your result differs from the one shown here, work through these questions in order:</p>
+<ul>
+<li><strong>Same columns?</strong> Check that you selected the same columns in the same order. A missing comma between two column names can silently turn the second one into an alias.</li>
+<li><strong>Same rows?</strong> If you have extra rows, your <code>WHERE</code> condition is too loose; if rows are missing, it is too strict. Look at the boundary values, such as whether you used <code>&gt;</code> or <code>&gt;=</code>.</li>
+<li><strong>Same order?</strong> Rows only come back in a guaranteed order if you used <code>ORDER BY</code>.</li>
+<li><strong>Brackets?</strong> Mixing <code>AND</code> and <code>OR</code> without brackets is the most common cause of wrong results.</li>
+<li><strong>Join conditions?</strong> In a join, each table needs an <code>ON</code> condition linking a foreign key to the right primary key.</li>
+</ul>
+<h2>What each level tests</h2>
+<p>The four levels follow the order most SQL courses use. Level 1 checks that you can read one table, filter rows and sort them, which covers the majority of everyday queries. Level 2 moves from individual rows to summaries, where the main trap is selecting a column that is neither grouped nor aggregated. Level 3 combines tables, and the key skill is matching each foreign key to the right primary key in the <code>ON</code> condition. Level 4 changes data, where the habit that matters most is a precise <code>WHERE</code> clause. If one level feels much harder than the others, go back to the matching tutorial: <a href="/learn/sql/select-where.html">SELECT and WHERE</a>, <a href="/learn/sql/group-by-aggregates.html">GROUP BY</a>, <a href="/learn/sql/joins.html">joins</a> or <a href="/learn/sql/insert-update-delete.html">INSERT, UPDATE and DELETE</a>.</p>
+<h2>Ideas for extra practice</h2>
+<p>Once you have finished the twelve exercises, make up your own questions about the same data, for example "which product has never been ordered?" or "which customer placed the most orders?", and try to answer them with the commands you know. Then extend the database: add a <code>Supplier</code> table, link it to <code>Product</code> with a foreign key as shown in the <a href="/learn/sql/create-table-keys.html">CREATE TABLE tutorial</a>, and write joins across four tables. Building and querying your own small database is the fastest way to become confident with SQL.</p>
+</article>
+<div class="pw-box"><strong>Try it in the SQL IDE:</strong> open the free <a href="/sql-ide.html">online SQL editor</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/sql/filtering-in-between-like-null.html">SQL WHERE Filters: IN, BETWEEN, LIKE, NOT and IS NULL Explained</a> — Matching lists with IN, ranges with BETWEEN, text patterns with LIKE, reversing conditions with NOT and finding missing values with IS NULL.</li><li><a href="/learn/index.html#sql">All SQL tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

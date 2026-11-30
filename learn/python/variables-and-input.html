@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Variables, Data Types and input(): A Beginner&#x27;s Guide | pseudocode-web.com</title>
+  <meta name="description" content="Learn Python variables, the int, float, str and bool data types, converting between types, reading user input with input() and formatting output with f-strings, all tested in a free online Python IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/python/variables-and-input.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/python/variables-and-input.html" />
+  <meta property="og:title" content="Python Variables, Data Types and input(): A Beginner&#x27;s Guide | pseudocode-web.com" />
+  <meta property="og:description" content="Learn Python variables, the int, float, str and bool data types, converting between types, reading user input with input() and formatting output with f-strings, all tested in a free online Python IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python Variables, Data Types and input(): A Beginner's Guide", "description": "Learn Python variables, the int, float, str and bool data types, converting between types, reading user input with input() and formatting output with f-strings, all tested in a free online Python IDE.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/python/variables-and-input.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "Python tutorials", "item": "https://pseudocode-web.com/learn/index.html#python"}, {"@type": "ListItem", "position": 4, "name": "Python Variables, Data Types and input(): A Beginner's Guide", "item": "https://pseudocode-web.com/learn/python/variables-and-input.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#python">Python tutorials</a></p>
+<article>
+<h1>Python Variables, Data Types and input(): A Beginner&#x27;s Guide</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>Python 3</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>A program that can only print fixed text is not very useful. Real programs remember values, change them, and respond to what the user types. In Python, values are remembered in <strong>variables</strong>, and the user's typing is read with the <code>input()</code> function. This tutorial explains both, along with the four basic data types and how to convert between them. Every program here was run in the free <a href="/python-ide.html">online Python IDE</a> on this site; the output under each one is exactly what the IDE printed, including the answers typed into the input boxes.</p>
+<h2>Creating a variable</h2>
+<p>A variable is a name that refers to a value. You create one with the assignment operator <code>=</code>: the name goes on the left, the value on the right.</p>
+<pre><code>city = &quot;Port Louis&quot;
+population = 149000
+print(city, &quot;has about&quot;, population, &quot;people&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Port Louis has about 149000 people</pre>
+<p>Read <code>=</code> as "is set to", not "equals". The line <code>city = "Port Louis"</code> means "set the name <code>city</code> to refer to the string Port Louis". After that, whenever Python sees <code>city</code>, it uses that value.</p>
+<h2>Changing a variable</h2>
+<p>A variable can be given a new value at any time, and the new value replaces the old one. The right-hand side is worked out first, so a variable can even be updated using its own current value:</p>
+<pre><code>score = 10
+print(score)
+score = score + 5
+print(score)
+score += 5
+print(score)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">10
+15
+20</pre>
+<p><code>score += 5</code> is a shorter way of writing <code>score = score + 5</code>. The same short forms exist for the other operators: <code>-=</code>, <code>*=</code> and <code>/=</code>.</p>
+<h2>Naming rules and conventions</h2>
+<p>Variable names can contain letters, digits and underscores, but cannot start with a digit and cannot contain spaces. Names are case-sensitive, so <code>Score</code> and <code>score</code> are two different variables. Python also reserves a few dozen words, such as <code>if</code>, <code>for</code> and <code>class</code>, for its own use.</p>
+<p>By convention, Python programmers write variable names in lower case with underscores between words, such as <code>total_price</code> or <code>number_of_students</code>. Choose names that say what the value means: <code>total_price</code> is far clearer than <code>tp</code> or <code>x</code>.</p>
+<h2>The four basic data types</h2>
+<p>Every value in Python has a type. The four you will use most are:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Name</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>whole numbers</td>
+<td><code>int</code></td>
+<td><code>0</code>, <code>42</code>, <code>-7</code></td>
+</tr>
+<tr>
+<td>decimal numbers</td>
+<td><code>float</code></td>
+<td><code>3.14</code>, <code>0.5</code>, <code>-2.0</code></td>
+</tr>
+<tr>
+<td>text</td>
+<td><code>str</code></td>
+<td><code>"hello"</code>, <code>'A'</code>, <code>""</code></td>
+</tr>
+<tr>
+<td>true or false</td>
+<td><code>bool</code></td>
+<td><code>True</code>, <code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>Python works out the type from the value you assign, so you never have to declare it. The <code>type</code> function shows what Python decided:</p>
+<pre><code>age = 16
+height = 1.72
+name = &quot;Maya&quot;
+is_member = True
+print(type(age), type(height), type(name), type(is_member))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">&lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt; &lt;class &#x27;str&#x27;&gt; &lt;class &#x27;bool&#x27;&gt;</pre>
+<h2>Converting between types</h2>
+<p>Sometimes you need a value as a different type. The functions <code>int()</code>, <code>float()</code> and <code>str()</code> convert a value when it makes sense:</p>
+<pre><code>print(int(&quot;25&quot;) + 5)
+print(float(&quot;2.5&quot;) * 2)
+print(&quot;Level &quot; + str(3))
+print(int(9.99))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">30
+5.0
+Level 3
+9</pre>
+<p>Notice that <code>int(9.99)</code> gives <code>9</code>: converting a float to an int cuts off the decimal part rather than rounding. To round, use <code>round(9.99)</code> instead. Conversions that make no sense, such as <code>int("hello")</code>, cause a <code>ValueError</code>.</p>
+<h2>Reading input from the user</h2>
+<p>The <code>input()</code> function pauses the program, waits for the user to type something, and returns what they typed. In this IDE a small box pops up for you to type into; after you press OK, your answer is also copied into the output panel so you can see the whole conversation.</p>
+<p>A tip for this IDE: print your question with <code>print()</code> on its own line first, then call <code>input()</code>. Python can also show the question inside the brackets, as in <code>input("Name? ")</code>, but in this browser IDE that text only reaches the output panel after your answer, which makes the output harder to read.</p>
+<pre><code>print(&quot;What is your name?&quot;)
+name = input()
+print(&quot;How old are you?&quot;)
+age = int(input())
+print(&quot;Hello,&quot;, name)
+print(&quot;In five years you will be&quot;, age + 5)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with inputs Maya, 16:</p><pre class="pw-output">What is your name?
+Maya
+How old are you?
+16
+Hello, Maya
+In five years you will be 21</pre>
+<p>The most important fact about <code>input()</code> is that it <strong>always returns a string</strong>, even when the user types digits. That is why the program wraps the second call in <code>int(...)</code>. Without the conversion, <code>age + 5</code> would try to add a number to a string and Python would stop with a <code>TypeError</code>.</p>
+<h2>Formatting output with f-strings</h2>
+<p>Joining text and values with commas works, but it adds spaces you may not want. An <strong>f-string</strong> is a string with the letter <code>f</code> in front of it. Inside it, any expression in curly brackets is replaced by its value:</p>
+<pre><code>item = &quot;Coffee Mug&quot;
+price = 8.75
+quantity = 3
+print(f&quot;{quantity} x {item} costs {price * quantity}&quot;)
+print(f&quot;Total with tax: {price * quantity * 1.2:.2f}&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">3 x Coffee Mug costs 26.25
+Total with tax: 31.50</pre>
+<p>The <code>:.2f</code> after the expression means "show as a decimal number with exactly two places", which is ideal for money. f-strings are the most common way to build output in modern Python, so they are worth getting used to early.</p>
+<h2>A complete example</h2>
+<p>This short program puts everything together: it asks for a price and a quantity, converts them to numbers, calculates a total, and prints it neatly.</p>
+<pre><code>print(&quot;Price of one ticket?&quot;)
+price = float(input())
+print(&quot;How many tickets?&quot;)
+quantity = int(input())
+total = price * quantity
+print(f&quot;{quantity} tickets at {price:.2f} each cost {total:.2f}&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with inputs 4.50, 6:</p><pre class="pw-output">Price of one ticket?
+4.50
+How many tickets?
+6
+6 tickets at 4.50 each cost 27.00</pre>
+<h2>Several variables at once</h2>
+<p>Python lets you assign more than one variable in a single line by separating the names and the values with commas. The values are matched to the names in order. It is a neat way to set up related values, and it also lets you swap two variables without a temporary third one:</p>
+<pre><code>x, y = 3, 8
+print(x, y)
+x, y = y, x
+print(x, y)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">3 8
+8 3</pre>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Forgetting to convert input.</strong> <code>input()</code> gives a string; use <code>int()</code> or <code>float()</code> before doing arithmetic.</li>
+<li><strong>Quotes around a variable name.</strong> <code>print("name")</code> prints the word name; <code>print(name)</code> prints the value.</li>
+<li><strong>Mixing up <code>=</code> and <code>==</code>.</strong> A single <code>=</code> assigns a value. Comparing two values uses <code>==</code>, which you will meet in the <a href="/learn/python/if-elif-else.html">if, elif and else tutorial</a>.</li>
+<li><strong>Inconsistent capitals.</strong> <code>Total</code> and <code>total</code> are different names.</li>
+</ul>
+<h2>Key points</h2>
+<ul>
+<li><code>name = value</code> creates or updates a variable.</li>
+<li>The main types are <code>int</code>, <code>float</code>, <code>str</code> and <code>bool</code>.</li>
+<li><code>int()</code>, <code>float()</code> and <code>str()</code> convert between types.</li>
+<li><code>input()</code> always returns a string.</li>
+<li>f-strings, such as <code>f"{total:.2f}"</code>, build tidy output.</li>
+</ul>
+<h2>Try it yourself</h2>
+<p>In the <a href="/python-ide.html">Python IDE</a>, write a program that asks for a temperature in degrees Celsius and prints it in Fahrenheit, using the formula <code>fahrenheit = celsius * 9 / 5 + 32</code>. Then move on to making decisions with <a href="/learn/python/if-elif-else.html">if, elif and else</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the Python IDE:</strong> open the free <a href="/python-ide.html">online Python IDE</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/python/getting-started.html">Python for Beginners: Write and Run Your First Python Program Online</a> — Running Python in the browser, print(), Python as a calculator, comments, the order statements run in and reading error messages.</li><li><a href="/learn/python/if-elif-else.html">Python if, elif and else: Making Decisions in Your Programs</a> — Comparison operators, if, if-else and if-elif-else chains, indentation, and, or, not, nested decisions and common mistakes.</li><li><a href="/learn/index.html#python">All Python tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

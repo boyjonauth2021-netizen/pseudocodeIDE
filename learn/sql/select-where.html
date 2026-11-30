@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL SELECT and WHERE: How to Query a Table, with Examples | pseudocode-web.com</title>
+  <meta name="description" content="Learn the SQL SELECT statement and the WHERE clause step by step: choosing columns, filtering rows with comparison operators, AND and OR, with real examples you can run free in your browser." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/sql/select-where.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/sql/select-where.html" />
+  <meta property="og:title" content="SQL SELECT and WHERE: How to Query a Table, with Examples | pseudocode-web.com" />
+  <meta property="og:description" content="Learn the SQL SELECT statement and the WHERE clause step by step: choosing columns, filtering rows with comparison operators, AND and OR, with real examples you can run free in your browser." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL SELECT and WHERE: How to Query a Table, with Examples", "description": "Learn the SQL SELECT statement and the WHERE clause step by step: choosing columns, filtering rows with comparison operators, AND and OR, with real examples you can run free in your browser.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/sql/select-where.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "SQL tutorials", "item": "https://pseudocode-web.com/learn/index.html#sql"}, {"@type": "ListItem", "position": 4, "name": "SQL SELECT and WHERE: How to Query a Table, with Examples", "item": "https://pseudocode-web.com/learn/sql/select-where.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#sql">SQL tutorials</a></p>
+<article>
+<h1>SQL SELECT and WHERE: How to Query a Table, with Examples</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>SQL</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>Almost every conversation with a database starts with <code>SELECT</code>. It is the statement that reads data, and once you understand it you can answer real questions: which customers live in London, which products are out of stock, which orders were placed this month. This tutorial explains <code>SELECT</code> and its partner <code>WHERE</code> from the beginning. You do not need to install anything. Every example below was run in the free <a href="/sql-ide.html">online SQL editor</a> on this site, and the result shown under each query is the exact output the editor produced.</p>
+<h2>The sample database</h2>
+<p>The examples use a small online shop with three tables. <code>Customer</code> holds one row per customer, <code>Product</code> holds one row per item for sale, and <code>Orders</code> records who bought what, how many and when. Copy the script below into the <a href="/sql-ide.html">SQL editor</a>, press <strong>Run SQL</strong>, and keep it at the top of the editor while you try each query underneath it. The first line, <code>CREATE DATABASE Shop;</code>, starts a fresh, empty database every time, so you can press Run as often as you like. The editor shows one numbered result block per statement; the answer to your own query is in the last block at the bottom of the output panel.</p>
+<pre><code>CREATE DATABASE Shop;
+CREATE TABLE Customer (CustomerID INTEGER PRIMARY KEY, Name VARCHAR(30), City VARCHAR(20), JoinYear INTEGER);
+CREATE TABLE Product (ProductID INTEGER PRIMARY KEY, Name VARCHAR(30), Category VARCHAR(20), Price REAL, Stock INTEGER);
+CREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, CustomerID INTEGER, ProductID INTEGER, Quantity INTEGER, OrderDate DATE);
+ALTER TABLE Orders ADD FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID);
+ALTER TABLE Orders ADD FOREIGN KEY (ProductID) REFERENCES Product(ProductID);
+INSERT INTO Customer VALUES (1, &#x27;Amira&#x27;, &#x27;London&#x27;, 2021);
+INSERT INTO Customer VALUES (2, &#x27;Ben&#x27;, &#x27;Manchester&#x27;, 2023);
+INSERT INTO Customer VALUES (3, &#x27;Chloe&#x27;, &#x27;London&#x27;, 2022);
+INSERT INTO Customer VALUES (4, &#x27;Dev&#x27;, &#x27;Port Louis&#x27;, 2020);
+INSERT INTO Customer VALUES (5, &#x27;Elena&#x27;, &#x27;Paris&#x27;, 2024);
+INSERT INTO Customer VALUES (6, &#x27;Farid&#x27;, &#x27;Manchester&#x27;, 2022);
+INSERT INTO Product VALUES (1, &#x27;Wireless Mouse&#x27;, &#x27;Electronics&#x27;, 18.5, 40);
+INSERT INTO Product VALUES (2, &#x27;USB-C Cable&#x27;, &#x27;Electronics&#x27;, 9.99, 120);
+INSERT INTO Product VALUES (3, &#x27;Notebook A5&#x27;, &#x27;Stationery&#x27;, 3.25, 300);
+INSERT INTO Product VALUES (4, &#x27;Desk Lamp&#x27;, &#x27;Home&#x27;, 27, 15);
+INSERT INTO Product VALUES (5, &#x27;Gel Pens&#x27;, &#x27;Stationery&#x27;, 6.5, 80);
+INSERT INTO Product VALUES (6, &#x27;Laptop Stand&#x27;, &#x27;Electronics&#x27;, 34, 0);
+INSERT INTO Product VALUES (7, &#x27;Coffee Mug&#x27;, &#x27;Home&#x27;, 8.75, 60);
+INSERT INTO Orders VALUES (101, 1, 2, 3, &#x27;2026-09-02&#x27;);
+INSERT INTO Orders VALUES (102, 2, 1, 1, &#x27;2026-09-05&#x27;);
+INSERT INTO Orders VALUES (103, 1, 4, 1, &#x27;2026-09-11&#x27;);
+INSERT INTO Orders VALUES (104, 3, 3, 10, &#x27;2026-10-01&#x27;);
+INSERT INTO Orders VALUES (105, 4, 2, 2, &#x27;2026-10-03&#x27;);
+INSERT INTO Orders VALUES (106, 3, 1, 1, &#x27;2026-10-15&#x27;);
+INSERT INTO Orders VALUES (107, 6, 7, 4, &#x27;2026-11-02&#x27;);
+INSERT INTO Orders VALUES (108, 1, 5, 2, &#x27;2026-11-08&#x27;);
+INSERT INTO Orders VALUES (109, 2, 3, 5, &#x27;2026-11-20&#x27;);</code></pre>
+<p>Each <code>CREATE TABLE</code> line defines a table and its columns, and each <code>INSERT INTO</code> line adds one row. You will learn how to write those in later tutorials. For now, think of the three tables as three spreadsheets that already contain data.</p>
+<h2>Your first SELECT</h2>
+<p>A <code>SELECT</code> statement has two essential parts. After the word <code>SELECT</code> you list the columns you want, separated by commas. After <code>FROM</code> you name the table. End the statement with a semicolon so the editor knows where it stops.</p>
+<pre><code>SELECT Name, City FROM Customer;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	City
+Amira	London
+Ben	Manchester
+Chloe	London
+Dev	Port Louis
+Elena	Paris
+Farid	Manchester</pre>
+<p>The result is a new, temporary table with exactly the two columns you asked for, in the order you listed them. Nothing in the stored data changes; a <code>SELECT</code> only reads. If you want every column, use an asterisk instead of a list:</p>
+<pre><code>SELECT * FROM Product;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+ProductID	Name	Category	Price	Stock
+1	Wireless Mouse	Electronics	18.5	40
+2	USB-C Cable	Electronics	9.99	120
+3	Notebook A5	Stationery	3.25	300
+4	Desk Lamp	Home	27	15
+5	Gel Pens	Stationery	6.5	80
+6	Laptop Stand	Electronics	34	0
+7	Coffee Mug	Home	8.75	60</pre>
+<p><code>SELECT *</code> is handy when you are exploring a table for the first time, but in real programs it is better to name the columns you need. The query is easier to read, it returns less data, and it keeps working the same way if someone adds a new column to the table later.</p>
+<h2>Filtering rows with WHERE</h2>
+<p>Most of the time you do not want every row. The <code>WHERE</code> clause keeps only the rows for which a condition is true. It goes after the table name:</p>
+<pre><code>SELECT Name, JoinYear FROM Customer WHERE City = &#x27;London&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	JoinYear
+Amira	2021
+Chloe	2022</pre>
+<p>Notice the single quotes around <code>'London'</code>. Text values must always be written in single quotes, while numbers are written without quotes. The column name <code>City</code> has no quotes because it is the name of a column, not a value. Getting the quotes wrong is the most common beginner mistake in SQL: without quotes, the database thinks <code>London</code> is the name of a column and reports an error.</p>
+<h2>Comparison operators</h2>
+<p>The condition in a <code>WHERE</code> clause can use any of these comparison operators:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>equal to</td>
+<td><code>City = 'Paris'</code></td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code></td>
+<td>not equal to</td>
+<td><code>Category &lt;&gt; 'Home'</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code> and <code>&gt;</code></td>
+<td>less than, greater than</td>
+<td><code>Price &lt; 10</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code> and <code>&gt;=</code></td>
+<td>less than or equal, greater than or equal</td>
+<td><code>Stock &gt;= 100</code></td>
+</tr>
+</tbody>
+</table>
+<p>Here is a query that finds every product under 10 in price, a typical "budget items" question:</p>
+<pre><code>SELECT Name, Price FROM Product WHERE Price &lt; 10;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Price
+USB-C Cable	9.99
+Notebook A5	3.25
+Gel Pens	6.5
+Coffee Mug	8.75</pre>
+<p>And here is one that finds products that are completely out of stock, which a shop owner might run every morning:</p>
+<pre><code>SELECT Name FROM Product WHERE Stock = 0;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name
+Laptop Stand</pre>
+<p>The editor stores this shop's prices as decimal numbers, so <code>9.99</code> and <code>3.25</code> compare exactly as you would expect. Comparisons also work on text, where they follow alphabetical order, and on dates written in the <code>YYYY-MM-DD</code> format, because that format sorts correctly as text:</p>
+<pre><code>SELECT OrderID, OrderDate FROM Orders WHERE OrderDate &gt;= &#x27;2026-11-01&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+OrderID	OrderDate
+107	2026-11-02
+108	2026-11-08
+109	2026-11-20</pre>
+<h2>Combining conditions with AND and OR</h2>
+<p>Real questions often have more than one condition. <code>AND</code> keeps a row only when both conditions are true. <code>OR</code> keeps a row when at least one of them is true.</p>
+<pre><code>SELECT Name, Price, Stock FROM Product WHERE Category = &#x27;Electronics&#x27; AND Stock &gt; 0;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Price	Stock
+Wireless Mouse	18.5	40
+USB-C Cable	9.99	120</pre>
+<p>The query above finds electronics you can actually ship today. The next one finds customers in either of two cities:</p>
+<pre><code>SELECT Name, City FROM Customer WHERE City = &#x27;Manchester&#x27; OR City = &#x27;Paris&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	City
+Ben	Manchester
+Elena	Paris
+Farid	Manchester</pre>
+<p>When you mix <code>AND</code> and <code>OR</code> in one condition, use brackets to make your meaning clear. SQL evaluates <code>AND</code> before <code>OR</code>, just as arithmetic does multiplication before addition, so <code>A OR B AND C</code> means <code>A OR (B AND C)</code>. Writing the brackets yourself removes any doubt:</p>
+<pre><code>SELECT Name, Category, Price FROM Product WHERE (Category = &#x27;Home&#x27; OR Category = &#x27;Stationery&#x27;) AND Price &gt; 5;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Category	Price
+Desk Lamp	Home	27
+Gel Pens	Stationery	6.5
+Coffee Mug	Home	8.75</pre>
+<h2>Calculations in the SELECT list</h2>
+<p>The list after <code>SELECT</code> can contain calculations as well as plain column names. The database works out the value for every row it returns. For example, the value of the stock held for each product is its price multiplied by the quantity in stock:</p>
+<pre><code>SELECT Name, Price * Stock FROM Product WHERE Category = &#x27;Stationery&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Price * Stock
+Notebook A5	975
+Gel Pens	520</pre>
+<p>The column heading is the calculation itself. In the <a href="/learn/sql/order-by-distinct-aliases.html">ORDER BY, DISTINCT and aliases tutorial</a> you will see how to give such a column a readable name with <code>AS</code>.</p>
+<h2>When a query goes wrong</h2>
+<p>The editor shows a clear message when it cannot run a statement. Misspelling a column name is a good example:</p>
+<pre><code>SELECT Name, Town FROM Customer;</code></pre><p class="pw-out-label">Actual error message in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Error: no such column: Town</pre>
+<p>The table has a <code>City</code> column but no <code>Town</code> column, so the database refuses the query instead of guessing. Read error messages carefully: they usually name the exact word that caused the problem. When a script contains several statements, the editor stops at the first error, so fix the earliest one first.</p>
+<h2>Key points</h2>
+<ul>
+<li><code>SELECT columns FROM table;</code> reads data and never changes it.</li>
+<li><code>WHERE</code> filters rows; only rows where the condition is true are returned.</li>
+<li>Text values go in single quotes; numbers and column names do not.</li>
+<li>Combine conditions with <code>AND</code> and <code>OR</code>, and add brackets when you mix them.</li>
+<li>End each statement with a semicolon, and read the error message when something fails.</li>
+</ul>
+<h2>Practise</h2>
+<p>Try writing these queries yourself in the <a href="/sql-ide.html">SQL editor</a>, then check that the results make sense against the data in the setup script:</p>
+<ol>
+<li>List the name and price of every product in the Home category.</li>
+<li>List the customers who joined in 2022 or later.</li>
+<li>List the orders with a quantity of more than 2.</li>
+<li>List the electronics that cost more than 15.</li>
+</ol>
+<p>When you are comfortable with these, continue with <a href="/learn/sql/order-by-distinct-aliases.html">sorting results with ORDER BY</a>, or jump to <a href="/learn/sql/filtering-in-between-like-null.html">more ways to filter rows</a> with <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code> and <code>NULL</code>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the SQL IDE:</strong> open the free <a href="/sql-ide.html">online SQL editor</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/sql/order-by-distinct-aliases.html">SQL ORDER BY, DISTINCT and AS: Sorting Results and Naming Columns</a> — Sorting with ORDER BY, ASC and DESC, multi-column sorts, DISTINCT, column aliases with AS and calculated columns.</li><li><a href="/learn/index.html#sql">All SQL tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

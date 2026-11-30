@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python for and while Loops Explained, with range(), break and continue | pseudocode-web.com</title>
+  <meta name="description" content="Learn Python for loops, range(), while loops, break and continue, running totals and nested loops, with beginner examples whose output was tested in a free online Python IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/python/loops.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/python/loops.html" />
+  <meta property="og:title" content="Python for and while Loops Explained, with range(), break and continue | pseudocode-web.com" />
+  <meta property="og:description" content="Learn Python for loops, range(), while loops, break and continue, running totals and nested loops, with beginner examples whose output was tested in a free online Python IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python for and while Loops Explained, with range(), break and continue", "description": "Learn Python for loops, range(), while loops, break and continue, running totals and nested loops, with beginner examples whose output was tested in a free online Python IDE.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/python/loops.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "Python tutorials", "item": "https://pseudocode-web.com/learn/index.html#python"}, {"@type": "ListItem", "position": 4, "name": "Python for and while Loops Explained, with range(), break and continue", "item": "https://pseudocode-web.com/learn/python/loops.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#python">Python tutorials</a></p>
+<article>
+<h1>Python for and while Loops Explained, with range(), break and continue</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>Python 3</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>Computers are good at doing the same thing many times without getting bored or making mistakes. A <strong>loop</strong> tells Python to repeat a block of code. Python has two kinds: the <code>for</code> loop, which repeats once for each item in a sequence or a known number of times, and the <code>while</code> loop, which repeats as long as a condition stays true. This tutorial covers both, together with <code>range()</code>, <code>break</code>, <code>continue</code> and the common patterns you will use again and again. Every program here was run in the free <a href="/python-ide.html">online Python IDE</a> on this site, and the output shown is exactly what it printed.</p>
+<h2>The for loop and range()</h2>
+<p>The simplest use of a <code>for</code> loop is to repeat something a fixed number of times. <code>range(5)</code> produces the numbers 0, 1, 2, 3 and 4, and the loop variable takes each value in turn:</p>
+<pre><code>for i in range(5):
+    print(&quot;Lap&quot;, i)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Lap 0
+Lap 1
+Lap 2
+Lap 3
+Lap 4</pre>
+<p>Like <code>if</code>, the <code>for</code> line ends with a colon and the repeated block is indented. Notice that <code>range(5)</code> starts at 0 and stops <strong>before</strong> 5. This "up to but not including" rule catches out almost every beginner at least once.</p>
+<p><code>range</code> can take up to three values: a start, a stop, and a step:</p>
+<pre><code>for n in range(1, 6):
+    print(n, end=&quot; &quot;)
+print()
+for n in range(10, 0, -2):
+    print(n, end=&quot; &quot;)
+print()</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">1 2 3 4 5 
+10 8 6 4 2</pre>
+<p><code>range(1, 6)</code> counts from 1 to 5. <code>range(10, 0, -2)</code> counts down from 10 in steps of 2 and stops before reaching 0. The <code>end=" "</code> part tells <code>print</code> to finish with a space instead of starting a new line, so the numbers appear side by side; the empty <code>print()</code> then ends the line.</p>
+<h2>Looping over a sequence</h2>
+<p>A <code>for</code> loop can go through any sequence directly, such as the characters of a string or the items of a list. You do not need <code>range</code> at all:</p>
+<pre><code>for letter in &quot;Python&quot;:
+    print(letter)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">P
+y
+t
+h
+o
+n</pre>
+<pre><code>fruits = [&quot;mango&quot;, &quot;lychee&quot;, &quot;papaya&quot;]
+for fruit in fruits:
+    print(&quot;I like&quot;, fruit)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">I like mango
+I like lychee
+I like papaya</pre>
+<p>This style is clearer than counting with an index, and it is the usual way to process lists in Python. You will see much more of it in the <a href="/learn/python/lists-and-dictionaries.html">lists and dictionaries tutorial</a>.</p>
+<h2>Running totals and counters</h2>
+<p>Two patterns appear in loop after loop. A <strong>running total</strong> starts at zero and adds each value. A <strong>counter</strong> starts at zero and adds one each time something happens:</p>
+<pre><code>scores = [12, 18, 7, 15, 20]
+total = 0
+high_scores = 0
+for s in scores:
+    total += s
+    if s &gt;= 15:
+        high_scores += 1
+print(&quot;Total:&quot;, total)
+print(&quot;Average:&quot;, total / len(scores))
+print(&quot;Scores of 15 or more:&quot;, high_scores)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Total: 72
+Average: 14.4
+Scores of 15 or more: 3</pre>
+<p>The variables are set up <strong>before</strong> the loop. If <code>total = 0</code> were inside the loop, it would be reset every time and the result would be wrong. Python also has a built-in <code>sum()</code> that adds up a list in one step, but writing the loop yourself teaches the pattern behind it.</p>
+<h2>The while loop</h2>
+<p>A <code>while</code> loop repeats as long as its condition is true. It is the right choice when you do not know in advance how many repetitions are needed:</p>
+<pre><code>balance = 100
+years = 0
+while balance &lt; 150:
+    balance = balance * 1.08
+    years += 1
+print(&quot;Years needed:&quot;, years)
+print(f&quot;Final balance: {balance:.2f}&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Years needed: 6
+Final balance: 158.69</pre>
+<p>The condition is checked before each repetition. When <code>balance</code> reaches 150 or more, the loop stops and the program continues with the first unindented line.</p>
+<p>A <code>while</code> loop is also the natural way to keep asking until the user gives an acceptable answer:</p>
+<pre><code>print(&quot;Enter a number from 1 to 10:&quot;)
+number = int(input())
+while number &lt; 1 or number &gt; 10:
+    print(&quot;Out of range, try again:&quot;)
+    number = int(input())
+print(&quot;Thank you, you chose&quot;, number)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with inputs 0, 12, 7:</p><pre class="pw-output">Enter a number from 1 to 10:
+0
+Out of range, try again:
+12
+Out of range, try again:
+7
+Thank you, you chose 7</pre>
+<p>The program was given 0, then 12, then 7. The first two answers failed the check, so the loop asked again; 7 was accepted.</p>
+<h2>Avoiding infinite loops</h2>
+<p>If the condition of a <code>while</code> loop never becomes false, the loop runs forever. The usual cause is forgetting to change the variable the condition depends on, for example leaving out <code>years += 1</code> or <code>balance = balance * 1.08</code> above. Before you run a <code>while</code> loop, ask yourself: what changes inside the loop, and will it eventually make the condition false?</p>
+<h2>break and continue</h2>
+<p><code>break</code> leaves a loop immediately. <code>continue</code> skips the rest of the current repetition and moves on to the next one.</p>
+<pre><code>for n in range(1, 20):
+    if n % 3 == 0:
+        continue
+    if n &gt; 10:
+        break
+    print(n, end=&quot; &quot;)
+print()</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">1 2 4 5 7 8 10</pre>
+<p>Multiples of 3 are skipped by <code>continue</code>, and the loop ends completely when <code>n</code> goes past 10. A common use of <code>break</code> is <code>while True:</code>, a loop that has no condition of its own and ends only when the code inside decides to stop:</p>
+<pre><code>count = 0
+while True:
+    print(&quot;Enter a word (or quit):&quot;)
+    word = input()
+    if word == &quot;quit&quot;:
+        break
+    count += 1
+print(count, &quot;words entered&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with inputs apple, kiwi, quit:</p><pre class="pw-output">Enter a word (or quit):
+apple
+Enter a word (or quit):
+kiwi
+Enter a word (or quit):
+quit
+2 words entered</pre>
+<h2>Nested loops</h2>
+<p>A loop can contain another loop. The inner loop runs completely for each repetition of the outer one. Times tables are the classic example:</p>
+<pre><code>for row in range(1, 4):
+    for col in range(1, 6):
+        print(row * col, end=&quot;\t&quot;)
+    print()</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">1	2	3	4	5	
+2	4	6	8	10	
+3	6	9	12	15</pre>
+<p>The <code>"\t"</code> is a tab character, which lines the numbers up in columns. The outer loop runs three times, and each time the inner loop runs five times, so fifteen numbers are printed.</p>
+<h2>Tracing a loop by hand</h2>
+<p>When a loop does not do what you expect, trace it on paper. Make a small table with a column for each variable, then work through the loop one repetition at a time, writing down the new values after every line that changes them. For the running total example, the <code>total</code> column would read 0, 12, 30, 37, 52 and 72. Tracing is slow, but it shows you exactly where your idea of the program and the real program part company. Adding a temporary <code>print()</code> inside the loop to show the variables does the same job automatically.</p>
+<h2>Choosing the right loop</h2>
+<ul>
+<li>Use <code>for</code> when you are going through a sequence or you know how many times to repeat.</li>
+<li>Use <code>while</code> when you repeat until something happens: valid input, a target reached, or a user choosing to stop.</li>
+</ul>
+<h2>Key points</h2>
+<ul>
+<li><code>for item in sequence:</code> repeats once per item; <code>range(start, stop, step)</code> stops before <code>stop</code>.</li>
+<li><code>while condition:</code> repeats while the condition is true; make sure something changes.</li>
+<li>Set up totals and counters before the loop.</li>
+<li><code>break</code> leaves a loop; <code>continue</code> skips to the next repetition.</li>
+</ul>
+<h2>Try it yourself</h2>
+<p>In the <a href="/python-ide.html">Python IDE</a>, write a program that prints the times table for any number the user enters, from 1 times up to 12 times. Then write one that keeps asking for numbers until the user enters 0, and prints the total at the end. Next, learn to store collections of data with <a href="/learn/python/lists-and-dictionaries.html">lists and dictionaries</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the Python IDE:</strong> open the free <a href="/python-ide.html">online Python IDE</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/python/if-elif-else.html">Python if, elif and else: Making Decisions in Your Programs</a> — Comparison operators, if, if-else and if-elif-else chains, indentation, and, or, not, nested decisions and common mistakes.</li><li><a href="/learn/python/lists-and-dictionaries.html">Python Lists and Dictionaries for Beginners, with Examples</a> — Creating lists, indexes and slices, adding and removing items, sorting, looping, dictionaries with keys and values, get(), items() and combining both.</li><li><a href="/learn/index.html#python">All Python tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

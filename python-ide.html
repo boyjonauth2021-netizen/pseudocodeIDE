@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIE 9618 Python IDE | Paper 4 | pseudocode-web.com</title>
-  <meta name="description" content="Free online Python editor for Cambridge CIE 9618 Paper 4 console Python. Run if, loops, functions, lists, classes, files and try/except in the browser." />
+  <title>Online Python IDE – Write and Run Python 3 Online (Free) | pseudocode-web.com</title>
+  <meta name="description" content="Free online Python IDE: write and run Python 3 code in your browser with no install or sign-up. Supports print, input(), loops, functions, lists, dictionaries, classes and files. Great for beginners and Cambridge 9618/2210 students." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230f172a'/><text y='72' x='50' text-anchor='middle' font-size='58' font-family='monospace' fill='%2322c55e'>&lt;/&gt;</text></svg>" />
   <meta name="google-adsense-account" content="ca-pub-3635078997966836">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
@@ -164,6 +164,15 @@
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css" />
   <link rel="canonical" href="https://pseudocode-web.com/python-ide.html" />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pseudocode-web.com/python-ide.html" />
+  <meta property="og:title" content="Online Python IDE – Write and Run Python 3 Online (Free) | pseudocode-web.com" />
+  <meta property="og:description" content="Free online Python IDE: write and run Python 3 code in your browser with no install or sign-up. Supports print, input(), loops, functions, lists, dictionaries, classes and files. Great for beginners and Cambridge 9618/2210 students." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online Python IDE (pseudocode-web.com)", "url": "https://pseudocode-web.com/python-ide.html", "description": "Free online Python IDE: write and run Python 3 code in your browser with no install or sign-up. Supports print, input(), loops, functions, lists, dictionaries, classes and files. Great for beginners and Cambridge 9618/2210 students.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript and WebAssembly", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Python 3.12 running in the browser through Pyodide 0.26.4", "input() through a pop-up box", "Functions, lists, dictionaries, classes and try/except", "Reading and writing files during a session", "Code suggestions while you type"], "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which version of Python does this IDE run?", "acceptedAnswer": {"@type": "Answer", "text": "Python 3.12 (3.12.1), provided by Pyodide 0.26.4, a build of the standard CPython interpreter for the web. Your code runs on your own device, inside the browser."}}, {"@type": "Question", "name": "Do I need to install anything or create an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is nothing to install and no sign-up. The first time you press Run Python, the page downloads the Python runtime from a public content delivery network, which takes a few seconds and needs an internet connection; later runs start almost instantly."}}, {"@type": "Question", "name": "Can my program ask the user for input?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each input() call opens a small box where you type your answer, and the answer is copied into the output panel. Tip: print your question with print() on its own line before calling input(). Text placed inside the brackets, as in input(\"Name? \"), only reaches the output panel after the answer has been typed."}}, {"@type": "Question", "name": "Can I import modules such as math, random or numpy?", "acceptedAnswer": {"@type": "Answer", "text": "No. This IDE runs a teaching subset of Python, so import and from are switched off, along with lambda, list, set and dictionary comprehensions, generator expressions, del, global, nonlocal, assert, yield, async/await, eval, exec, the := operator and decorators. The IDE names the line and the feature if you use one. Built-in functions such as len, range, sum, min, max, sorted and round work as normal, and Cambridge helper functions such as RANDOM, ROUND and SQUAREROOT are built in."}}, {"@type": "Question", "name": "Can I read and write files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, during a session. open() works with a temporary file system inside the browser, so a program can write a file and read it back. The files disappear when you reload or close the page; nothing is saved to your computer."}}, {"@type": "Question", "name": "Is my code saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your code is not uploaded or stored anywhere, and reloading the page resets the editor. Copy anything you want to keep into a file on your own device."}}, {"@type": "Question", "name": "Is it suitable for complete beginners?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Python for beginners tutorials start from your first print() and build up to functions and string methods, and every output in them was produced by this IDE."}}]}</script>
   <link rel="stylesheet" href="/css/site.css" />
   <script src="/js/consent.js" defer></script>
 </head>
@@ -206,11 +215,40 @@
     </section>
   </main>
   <section class="pw-guide" aria-label="Guide: using the Python IDE">
-<h2>How to use this Python IDE</h2>
+<h2>Free online Python IDE: write and run Python 3 in your browser</h2>
+<p>This is a free online Python IDE and compiler. Type a program, press <strong>Run Python</strong> and the output appears beside your code, with nothing to install and no account to create. It runs real Python 3.12 inside your browser using Pyodide, so it is a quick way to try an idea, practise for a class or learn to program from scratch on any computer, including school and library machines where you cannot install software.</p>
+<p>Your code runs on your own device and is never uploaded. It is also not saved, so copy anything you want to keep before you close the page.</p>
+<h3>How to run Python code</h3>
+<ol>
+<li><strong>Write or paste your program</strong> in the editor. Indent the lines inside <code>if</code>, <code>for</code>, <code>while</code>, <code>def</code> and <code>class</code> blocks by four spaces. As you type, the editor suggests names you have already used.</li>
+<li><strong>Press Run Python.</strong> The first run takes a few seconds while Python loads. Anything your program prints appears in the output panel.</li>
+<li><strong>Answer input boxes.</strong> When your program calls <code>input()</code>, type your answer in the box that appears and press OK.</li>
+<li><strong>Read any error from the bottom up.</strong> The last line names the error, and the line mentioning <code>File "&lt;exec&gt;", line …</code> points to the line in your program.</li>
+</ol>
+<h3>What you can do here</h3>
+<ul>
+<li>Variables, arithmetic, strings and f-strings, <code>if</code>/<code>elif</code>/<code>else</code>, <code>for</code> and <code>while</code> loops.</li>
+<li>Functions with default and keyword arguments, lists, tuples, dictionaries and sets.</li>
+<li>Classes and objects, <code>try</code>/<code>except</code>, and reading and writing files during a session.</li>
+</ul>
+<p>The IDE is designed for learning, so a few advanced features, including <code>import</code>, <code>lambda</code> and comprehensions, are switched off. The <a href="#faq">questions below</a> list them.</p>
+<h3>Learn Python step by step</h3>
+<p>New to Python? These free beginner tutorials explain each topic in plain language, and every output shown in them was produced by this IDE:</p>
+<ul>
+<li><a href="/learn/python/getting-started.html">Python for beginners: your first program</a></li>
+<li><a href="/learn/python/variables-and-input.html">Variables, data types and input()</a></li>
+<li><a href="/learn/python/if-elif-else.html">if, elif and else</a></li>
+<li><a href="/learn/python/loops.html">for and while loops</a></li>
+<li><a href="/learn/python/lists-and-dictionaries.html">Lists and dictionaries</a></li>
+<li><a href="/learn/python/functions.html">Functions</a></li>
+<li><a href="/learn/python/string-methods.html">String methods</a></li>
+<li><a href="/learn/python/practice-programs.html">Beginner practice programs with solutions</a></li>
+</ul>
+<h2>For Cambridge 9618 and 2210 students</h2>
 <p>This editor runs real Python 3 in your browser using Pyodide, a version of Python compiled for the web. It is designed for the Python tasks in <strong>Cambridge 9618 Paper 4</strong> and for <strong>2210</strong> students who want to turn their pseudocode into a working program. The first run takes a few seconds while Python loads; after that, programs start almost instantly.</p>
 <ol>
 <li><strong>Write or paste your program</strong> in the editor. Indentation matters in Python, so use four spaces for each level inside <code>if</code>, <code>for</code>, <code>while</code>, <code>def</code> and <code>class</code> blocks.</li>
-<li><strong>Press Run Code.</strong> Anything printed with <code>print()</code> appears in the output panel.</li>
+<li><strong>Press Run Python.</strong> Anything printed with <code>print()</code> appears in the output panel.</li>
 <li><strong>Answer <code>input()</code> prompts.</strong> A small box appears; type your answer and press OK. Remember that <code>input()</code> always returns a string, so convert numbers with <code>int()</code> or <code>float()</code>.</li>
 <li><strong>Read tracebacks from the bottom up.</strong> The last line names the error (for example <code>NameError</code> or <code>IndentationError</code>), and the line number tells you where to look.</li>
 <li><strong>Use the example buttons</strong> (<strong>Load IF example</strong>, <strong>Load class example</strong>, <strong>Load file example</strong>) to load programs that show selection, object-oriented programming and file handling, then change them to explore. <strong>Clear Editor</strong> and <strong>Clear Output</strong> reset each panel.</li>
@@ -268,6 +306,22 @@ Rose Hill is at index -1</pre>
 <p>Python lists start at index 0, while most Cambridge pseudocode arrays start at 1. When you convert an exam algorithm, decide which you are using and adjust loop bounds to match.</p>
 <h3>Learn more</h3>
 <p>The <a href="/python-reference.html">Python reference</a> summarises the syntax you need. For the algorithms behind Paper 4 tasks, read <a href="/learn/linear-search.html">linear search</a>, <a href="/learn/binary-search.html">binary search</a>, <a href="/learn/insertion-sort.html">insertion sort</a>, <a href="/learn/stacks-and-queues.html">stacks and queues</a> and <a href="/learn/linked-lists.html">linked lists</a>, then write each one in Python here. You can also test the pseudocode version first in the <a href="/">pseudocode IDE</a>. All tutorials are in the <a href="/learn/index.html">Learn section</a>.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Which version of Python does this IDE run?</h3>
+<p>Python 3.12 (3.12.1), provided by Pyodide 0.26.4, a build of the standard CPython interpreter for the web. Your code runs on your own device, inside the browser.</p>
+<h3>Do I need to install anything or create an account?</h3>
+<p>No. There is nothing to install and no sign-up. The first time you press <strong>Run Python</strong>, the page downloads the Python runtime from a public content delivery network, which takes a few seconds and needs an internet connection; later runs start almost instantly.</p>
+<h3>Can my program ask the user for input?</h3>
+<p>Yes. Each <code>input()</code> call opens a small box where you type your answer, and the answer is copied into the output panel. Tip: print your question with <code>print()</code> on its own line before calling <code>input()</code>. Text placed inside the brackets, as in <code>input("Name? ")</code>, only reaches the output panel after the answer has been typed.</p>
+<h3>Can I import modules such as math, random or numpy?</h3>
+<p>No. This IDE runs a teaching subset of Python, so <code>import</code> and <code>from</code> are switched off, along with <code>lambda</code>, list, set and dictionary comprehensions, generator expressions, <code>del</code>, <code>global</code>, <code>nonlocal</code>, <code>assert</code>, <code>yield</code>, <code>async</code>/<code>await</code>, <code>eval</code>, <code>exec</code>, the <code>:=</code> operator and decorators. The IDE names the line and the feature if you use one. Built-in functions such as <code>len</code>, <code>range</code>, <code>sum</code>, <code>min</code>, <code>max</code>, <code>sorted</code> and <code>round</code> work as normal, and Cambridge helper functions such as <code>RANDOM</code>, <code>ROUND</code> and <code>SQUAREROOT</code> are built in.</p>
+<h3>Can I read and write files?</h3>
+<p>Yes, during a session. <code>open()</code> works with a temporary file system inside the browser, so a program can write a file and read it back. The files disappear when you reload or close the page; nothing is saved to your computer.</p>
+<h3>Is my code saved?</h3>
+<p>No. Your code is not uploaded or stored anywhere, and reloading the page resets the editor. Copy anything you want to keep into a file on your own device.</p>
+<h3>Is it suitable for complete beginners?</h3>
+<p>Yes. The <a href="/learn/python/getting-started.html">Python for beginners</a> tutorials start from your first <code>print()</code> and build up to functions and string methods, and every output in them was produced by this IDE.</p>
   </section>
   <div class="pw-ad" aria-label="Advertisement">
   <!-- pseudocode-footer -->

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIE 9618 SQL IDE | Paper 1 | pseudocode-web.com</title>
-  <meta name="description" content="Free online SQL editor for Cambridge CIE 9618 Paper 1. Run CREATE TABLE, SELECT, INNER JOIN, GROUP BY and more in the browser." />
+  <title>Online SQL Editor – Run SQL Queries in Your Browser (Free) | pseudocode-web.com</title>
+  <meta name="description" content="Free online SQL editor: write and run SQL queries in your browser with no install or sign-up. Create tables, insert data, and practise SELECT, WHERE, JOIN and GROUP BY on a real SQLite engine. Ideal for beginners and Cambridge 2210/9618 students." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230f172a'/><text y='72' x='50' text-anchor='middle' font-size='58' font-family='monospace' fill='%2322c55e'>&lt;/&gt;</text></svg>" />
   <meta name="google-adsense-account" content="ca-pub-3635078997966836">
   <!-- Google AdSense -->
@@ -273,6 +273,15 @@
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css" />
   <link rel="canonical" href="https://pseudocode-web.com/sql-ide.html" />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pseudocode-web.com/sql-ide.html" />
+  <meta property="og:title" content="Online SQL Editor – Run SQL Queries in Your Browser (Free) | pseudocode-web.com" />
+  <meta property="og:description" content="Free online SQL editor: write and run SQL queries in your browser with no install or sign-up. Create tables, insert data, and practise SELECT, WHERE, JOIN and GROUP BY on a real SQLite engine. Ideal for beginners and Cambridge 2210/9618 students." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online SQL Editor (pseudocode-web.com)", "url": "https://pseudocode-web.com/sql-ide.html", "description": "Free online SQL editor: write and run SQL queries in your browser with no install or sign-up. Create tables, insert data, and practise SELECT, WHERE, JOIN and GROUP BY on a real SQLite engine. Ideal for beginners and Cambridge 2210/9618 students.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript and WebAssembly", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Runs SQLite 3.45 in the browser through sql.js", "CREATE TABLE, INSERT, UPDATE, DELETE", "SELECT with WHERE, ORDER BY, GROUP BY and aggregate functions", "INNER JOIN across several tables", "Primary and foreign key checks", "Sample School and Library databases"], "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to install anything or create an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. The editor runs entirely in your web browser, and there is no sign-up. The first time the page opens it downloads the SQL engine (sql.js) from a public content delivery network, so you need an internet connection to load it; after that, queries run on your own device."}}, {"@type": "Question", "name": "Which SQL database does this editor use?", "acceptedAnswer": {"@type": "Answer", "text": "It runs SQLite version 3.45.2, compiled to WebAssembly by the sql.js library (version 1.10.3). Queries therefore follow SQLite's dialect, including functions such as UPPER, LENGTH, ROUND, SUBSTR and COALESCE. Type names such as VARCHAR(n), CHARACTER, DATE and TIME are accepted and stored as text, and BOOLEAN is stored as a whole number."}}, {"@type": "Question", "name": "Which SQL commands are not supported?", "acceptedAnswer": {"@type": "Answer", "text": "The editor was built for the Cambridge 2210 and 9618 syllabus, so it deliberately stops a few commands that the syllabus leaves out and explains why: LIMIT, HAVING, subqueries (any SELECT inside brackets, which also rules out WITH and EXISTS), LEFT, RIGHT, FULL and OUTER JOIN, UNION, DROP, CREATE INDEX, AUTO_INCREMENT and backtick quotes. Declare foreign keys with ALTER TABLE … ADD FOREIGN KEY or with REFERENCES on the column; a separate FOREIGN KEY line inside CREATE TABLE is not accepted."}}, {"@type": "Question", "name": "Is my data saved or uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your tables live in memory inside the browser tab and are never sent to a server. Reloading or closing the page resets both the database and the editor, so copy your SQL somewhere safe if you want to keep it."}}, {"@type": "Question", "name": "Does it check primary keys and foreign keys?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Foreign key enforcement is switched on, so inserting a duplicate primary key or a foreign key value that does not exist is rejected with an error such as UNIQUE constraint failed or FOREIGN KEY constraint failed. NOT NULL, UNIQUE, DEFAULT and CHECK constraints work too."}}, {"@type": "Question", "name": "Is there sample data to practise on?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Load School DB and Load Library DB fill the editor with a ready-made script of tables, rows and queries; press Run SQL to build it. The SQL practice exercises page also has a sample shop database with twelve graded questions and answers."}}, {"@type": "Question", "name": "How do I start again with an empty database?", "acceptedAnswer": {"@type": "Answer", "text": "Press Clear Database, or put CREATE DATABASE Name; as the first line of your script: in this editor it starts a fresh, empty database every time the script runs."}}]}</script>
   <link rel="stylesheet" href="/css/site.css" />
   <script src="/js/consent.js" defer></script>
 </head>
@@ -339,7 +348,38 @@ ORDER BY SecondName;</textarea>
     </section>
   </main>
   <section class="pw-guide" aria-label="Guide: using the SQL IDE">
-<h2>How to use this SQL IDE</h2>
+<h2>Free online SQL editor: run SQL queries in your browser</h2>
+<p>This is a free online SQL editor and runner. Type a query, press <strong>Run SQL</strong> and see the result straight away, with nothing to install and no account to create. Behind the editor is a real relational database, SQLite, running inside your browser through sql.js, so you can create tables, insert rows, join tables and summarise data exactly as you would in a desktop database. It is a quick way to test a query, check your homework, or learn SQL from scratch.</p>
+<p>Your database exists only in this browser tab. Nothing you type is uploaded, and reloading the page gives you a clean start.</p>
+<h3>How to run a SQL query</h3>
+<ol>
+<li><strong>Create some data.</strong> Write <code>CREATE TABLE</code> and <code>INSERT INTO</code> statements, or press <strong>Load School DB</strong> or <strong>Load Library DB</strong> to put a ready-made example script in the editor.</li>
+<li><strong>Write your query</strong> under the data, for example <code>SELECT * FROM Student;</code>. End every statement with a semicolon.</li>
+<li><strong>Press Run SQL.</strong> The output panel shows one numbered block per statement: a message such as <em>1 row affected</em> for changes, or a results table for a <code>SELECT</code>. If a statement fails, the editor shows the error and stops there.</li>
+<li><strong>Check your tables</strong> at any time with <strong>Show Schema</strong>, and start again with <strong>Clear Database</strong> or <strong>Clear Editor</strong>.</li>
+</ol>
+<p>The <strong>Mode</strong> menu matters only for Cambridge students (see below). For general use, leave it on <em>Exam (strict)</em>, which runs your SQL as written.</p>
+<h3>What you can do here</h3>
+<ul>
+<li>Create tables with data types, primary keys, foreign keys, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>DEFAULT</code> and <code>CHECK</code> constraints, and add columns with <code>ALTER TABLE</code>.</li>
+<li>Add, change and remove rows with <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code>.</li>
+<li>Query with <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>DISTINCT</code>, <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>, <code>IS NULL</code> and column aliases.</li>
+<li>Summarise with <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> and <code>GROUP BY</code>, and combine tables with <code>INNER JOIN</code>.</li>
+</ul>
+<p>A few commands that the Cambridge syllabus leaves out, such as <code>LIMIT</code>, <code>HAVING</code> and subqueries, are blocked on purpose; the <a href="#faq">questions below</a> list them.</p>
+<h3>Learn SQL step by step</h3>
+<p>New to SQL? These free tutorials use one small sample shop database, and every result in them was produced by this editor:</p>
+<ul>
+<li><a href="/learn/sql/select-where.html">SELECT and WHERE: how to query a table</a></li>
+<li><a href="/learn/sql/order-by-distinct-aliases.html">ORDER BY, DISTINCT and AS: sorting results and naming columns</a></li>
+<li><a href="/learn/sql/filtering-in-between-like-null.html">WHERE filters: IN, BETWEEN, LIKE, NOT and IS NULL</a></li>
+<li><a href="/learn/sql/group-by-aggregates.html">GROUP BY with COUNT, SUM, AVG, MIN and MAX</a></li>
+<li><a href="/learn/sql/joins.html">INNER JOIN: combining tables with keys</a></li>
+<li><a href="/learn/sql/insert-update-delete.html">INSERT, UPDATE and DELETE</a></li>
+<li><a href="/learn/sql/create-table-keys.html">CREATE TABLE, primary keys and foreign keys</a></li>
+<li><a href="/learn/sql/practice-exercises.html">SQL practice exercises with answers</a></li>
+</ul>
+<h2>For Cambridge 2210 and 9618 students</h2>
 <p>This editor runs a real SQL database (SQLite, through sql.js) inside your browser, so you can create tables, insert rows and test queries for <strong>Cambridge 9618 Paper 1</strong> and the database questions in <strong>2210 Paper 2</strong>. Your tables exist only in this browser tab; nothing is uploaded.</p>
 <ol>
 <li><strong>Choose a mode.</strong> <em>Exam (strict)</em> runs your SQL exactly as written, the way an examiner reads it. <em>Textbook (lenient)</em> also accepts the habit of listing fields with AND (<code>SELECT Name AND Score FROM …</code>) and treats each AND in the field list as a comma.</li>
@@ -387,6 +427,22 @@ Class	COUNT(*)
 <p>Notice that <code>COUNT(*)</code> counts rows in each group, and that the column you group by also appears in the <code>SELECT</code> list, which keeps the result readable. Change the <code>WHERE</code> condition, add an <code>AVG(Score)</code> column, or add a second table with a foreign key and practise an <code>INNER JOIN</code>.</p>
 <h3>Learn more</h3>
 <p>Read the step-by-step <a href="/learn/sql-for-2210-and-9618.html">SQL tutorial for 2210 and 9618</a> and keep the <a href="/sql-reference.html">SQL reference</a> open while you practise. To revise the pseudocode side of the course, use the <a href="/">pseudocode IDE</a> and the <a href="/learn/index.html">Learn section</a>.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Do I need to install anything or create an account?</h3>
+<p>No. The editor runs entirely in your web browser, and there is no sign-up. The first time the page opens it downloads the SQL engine (sql.js) from a public content delivery network, so you need an internet connection to load it; after that, queries run on your own device.</p>
+<h3>Which SQL database does this editor use?</h3>
+<p>It runs SQLite version 3.45.2, compiled to WebAssembly by the sql.js library (version 1.10.3). Queries therefore follow SQLite's dialect, including functions such as <code>UPPER</code>, <code>LENGTH</code>, <code>ROUND</code>, <code>SUBSTR</code> and <code>COALESCE</code>. Type names such as <code>VARCHAR(n)</code>, <code>CHARACTER</code>, <code>DATE</code> and <code>TIME</code> are accepted and stored as text, and <code>BOOLEAN</code> is stored as a whole number.</p>
+<h3>Which SQL commands are not supported?</h3>
+<p>The editor was built for the Cambridge 2210 and 9618 syllabus, so it deliberately stops a few commands that the syllabus leaves out and explains why: <code>LIMIT</code>, <code>HAVING</code>, subqueries (any <code>SELECT</code> inside brackets, which also rules out <code>WITH</code> and <code>EXISTS</code>), <code>LEFT</code>, <code>RIGHT</code>, <code>FULL</code> and <code>OUTER JOIN</code>, <code>UNION</code>, <code>DROP</code>, <code>CREATE INDEX</code>, <code>AUTO_INCREMENT</code> and backtick quotes. Declare foreign keys with <code>ALTER TABLE … ADD FOREIGN KEY</code> or with <code>REFERENCES</code> on the column; a separate <code>FOREIGN KEY</code> line inside <code>CREATE TABLE</code> is not accepted.</p>
+<h3>Is my data saved or uploaded anywhere?</h3>
+<p>No. Your tables live in memory inside the browser tab and are never sent to a server. Reloading or closing the page resets both the database and the editor, so copy your SQL somewhere safe if you want to keep it.</p>
+<h3>Does it check primary keys and foreign keys?</h3>
+<p>Yes. Foreign key enforcement is switched on, so inserting a duplicate primary key or a foreign key value that does not exist is rejected with an error such as <code>UNIQUE constraint failed</code> or <code>FOREIGN KEY constraint failed</code>. <code>NOT NULL</code>, <code>UNIQUE</code>, <code>DEFAULT</code> and <code>CHECK</code> constraints work too.</p>
+<h3>Is there sample data to practise on?</h3>
+<p>Yes. <strong>Load School DB</strong> and <strong>Load Library DB</strong> fill the editor with a ready-made script of tables, rows and queries; press <strong>Run SQL</strong> to build it. The <a href="/learn/sql/practice-exercises.html">SQL practice exercises</a> page also has a sample shop database with twelve graded questions and answers.</p>
+<h3>How do I start again with an empty database?</h3>
+<p>Press <strong>Clear Database</strong>, or put <code>CREATE DATABASE Name;</code> as the first line of your script: in this editor it starts a fresh, empty database every time the script runs.</p>
   </section>
   <div class="pw-ad" aria-label="Advertisement">
   <!-- pseudocode-footer -->

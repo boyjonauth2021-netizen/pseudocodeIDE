@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL ORDER BY, DISTINCT and AS: Sorting Results and Naming Columns | pseudocode-web.com</title>
+  <meta name="description" content="Sort SQL query results with ORDER BY, ASC and DESC, sort by several columns, remove duplicates with DISTINCT and rename columns with AS. Real examples run in a free online SQL editor." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/sql/order-by-distinct-aliases.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/sql/order-by-distinct-aliases.html" />
+  <meta property="og:title" content="SQL ORDER BY, DISTINCT and AS: Sorting Results and Naming Columns | pseudocode-web.com" />
+  <meta property="og:description" content="Sort SQL query results with ORDER BY, ASC and DESC, sort by several columns, remove duplicates with DISTINCT and rename columns with AS. Real examples run in a free online SQL editor." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL ORDER BY, DISTINCT and AS: Sorting Results and Naming Columns", "description": "Sort SQL query results with ORDER BY, ASC and DESC, sort by several columns, remove duplicates with DISTINCT and rename columns with AS. Real examples run in a free online SQL editor.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/sql/order-by-distinct-aliases.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "SQL tutorials", "item": "https://pseudocode-web.com/learn/index.html#sql"}, {"@type": "ListItem", "position": 4, "name": "SQL ORDER BY, DISTINCT and AS: Sorting Results and Naming Columns", "item": "https://pseudocode-web.com/learn/sql/order-by-distinct-aliases.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#sql">SQL tutorials</a></p>
+<article>
+<h1>SQL ORDER BY, DISTINCT and AS: Sorting Results and Naming Columns</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>SQL</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>A database does not promise to return rows in any particular order. Rows often come back in the order they were inserted, but that is a side effect, not a rule, and it can change as a table grows. When the order matters, you have to ask for it. This tutorial shows how to sort results with <code>ORDER BY</code>, how to remove repeated values with <code>DISTINCT</code>, and how to give columns readable names with <code>AS</code>. All of the examples were run in this site's free <a href="/sql-ide.html">online SQL editor</a>, and the output under each one is copied from the editor exactly.</p>
+<h2>The sample database</h2>
+<p>These examples use the same small shop database as the <a href="/learn/sql/select-where.html">SELECT and WHERE tutorial</a>: customers, products and orders. Paste the script into the <a href="/sql-ide.html">SQL editor</a>, then add each query below it and press <strong>Run SQL</strong>. The answer to your query is in the last result block.</p>
+<pre><code>CREATE DATABASE Shop;
+CREATE TABLE Customer (CustomerID INTEGER PRIMARY KEY, Name VARCHAR(30), City VARCHAR(20), JoinYear INTEGER);
+CREATE TABLE Product (ProductID INTEGER PRIMARY KEY, Name VARCHAR(30), Category VARCHAR(20), Price REAL, Stock INTEGER);
+CREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, CustomerID INTEGER, ProductID INTEGER, Quantity INTEGER, OrderDate DATE);
+ALTER TABLE Orders ADD FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID);
+ALTER TABLE Orders ADD FOREIGN KEY (ProductID) REFERENCES Product(ProductID);
+INSERT INTO Customer VALUES (1, &#x27;Amira&#x27;, &#x27;London&#x27;, 2021);
+INSERT INTO Customer VALUES (2, &#x27;Ben&#x27;, &#x27;Manchester&#x27;, 2023);
+INSERT INTO Customer VALUES (3, &#x27;Chloe&#x27;, &#x27;London&#x27;, 2022);
+INSERT INTO Customer VALUES (4, &#x27;Dev&#x27;, &#x27;Port Louis&#x27;, 2020);
+INSERT INTO Customer VALUES (5, &#x27;Elena&#x27;, &#x27;Paris&#x27;, 2024);
+INSERT INTO Customer VALUES (6, &#x27;Farid&#x27;, &#x27;Manchester&#x27;, 2022);
+INSERT INTO Product VALUES (1, &#x27;Wireless Mouse&#x27;, &#x27;Electronics&#x27;, 18.5, 40);
+INSERT INTO Product VALUES (2, &#x27;USB-C Cable&#x27;, &#x27;Electronics&#x27;, 9.99, 120);
+INSERT INTO Product VALUES (3, &#x27;Notebook A5&#x27;, &#x27;Stationery&#x27;, 3.25, 300);
+INSERT INTO Product VALUES (4, &#x27;Desk Lamp&#x27;, &#x27;Home&#x27;, 27, 15);
+INSERT INTO Product VALUES (5, &#x27;Gel Pens&#x27;, &#x27;Stationery&#x27;, 6.5, 80);
+INSERT INTO Product VALUES (6, &#x27;Laptop Stand&#x27;, &#x27;Electronics&#x27;, 34, 0);
+INSERT INTO Product VALUES (7, &#x27;Coffee Mug&#x27;, &#x27;Home&#x27;, 8.75, 60);
+INSERT INTO Orders VALUES (101, 1, 2, 3, &#x27;2026-09-02&#x27;);
+INSERT INTO Orders VALUES (102, 2, 1, 1, &#x27;2026-09-05&#x27;);
+INSERT INTO Orders VALUES (103, 1, 4, 1, &#x27;2026-09-11&#x27;);
+INSERT INTO Orders VALUES (104, 3, 3, 10, &#x27;2026-10-01&#x27;);
+INSERT INTO Orders VALUES (105, 4, 2, 2, &#x27;2026-10-03&#x27;);
+INSERT INTO Orders VALUES (106, 3, 1, 1, &#x27;2026-10-15&#x27;);
+INSERT INTO Orders VALUES (107, 6, 7, 4, &#x27;2026-11-02&#x27;);
+INSERT INTO Orders VALUES (108, 1, 5, 2, &#x27;2026-11-08&#x27;);
+INSERT INTO Orders VALUES (109, 2, 3, 5, &#x27;2026-11-20&#x27;);</code></pre>
+<h2>Sorting with ORDER BY</h2>
+<p><code>ORDER BY</code> goes at the end of a <code>SELECT</code> statement, after any <code>WHERE</code> clause. It names the column to sort on. By default the sort is ascending: smallest number first, or A to Z for text.</p>
+<pre><code>SELECT Name, Price FROM Product ORDER BY Price;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Price
+Notebook A5	3.25
+Gel Pens	6.5
+Coffee Mug	8.75
+USB-C Cable	9.99
+Wireless Mouse	18.5
+Desk Lamp	27
+Laptop Stand	34</pre>
+<p>To sort the other way, add <code>DESC</code> (descending) after the column name. You can also write <code>ASC</code> to make an ascending sort explicit, which some people find easier to read.</p>
+<pre><code>SELECT Name, Price FROM Product ORDER BY Price DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Price
+Laptop Stand	34
+Desk Lamp	27
+Wireless Mouse	18.5
+USB-C Cable	9.99
+Coffee Mug	8.75
+Gel Pens	6.5
+Notebook A5	3.25</pre>
+<p>Sorting does not have to use a column you display, and it works on text and dates too. The next query lists orders from newest to oldest, which is how most order histories are shown on a website:</p>
+<pre><code>SELECT OrderID, CustomerID, OrderDate FROM Orders ORDER BY OrderDate DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+OrderID	CustomerID	OrderDate
+109	2	2026-11-20
+108	1	2026-11-08
+107	6	2026-11-02
+106	3	2026-10-15
+105	4	2026-10-03
+104	3	2026-10-01
+103	1	2026-09-11
+102	2	2026-09-05
+101	1	2026-09-02</pre>
+<p>Because the dates are stored as text in the <code>YYYY-MM-DD</code> format, alphabetical order and date order are the same thing, so the sort comes out correctly.</p>
+<h2>Sorting by more than one column</h2>
+<p>When two rows have the same value in the first sort column, you can break the tie with a second column. List the columns after <code>ORDER BY</code>, separated by commas. Each column can have its own direction.</p>
+<pre><code>SELECT Name, City, JoinYear FROM Customer ORDER BY City, JoinYear DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	City	JoinYear
+Chloe	London	2022
+Amira	London	2021
+Ben	Manchester	2023
+Farid	Manchester	2022
+Elena	Paris	2024
+Dev	Port Louis	2020</pre>
+<p>Here the customers are grouped city by city in alphabetical order, and inside each city the most recent member comes first. Multi-column sorts are useful for reports, where you might sort by category and then by price inside each category:</p>
+<pre><code>SELECT Category, Name, Price FROM Product ORDER BY Category, Price;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Category	Name	Price
+Electronics	USB-C Cable	9.99
+Electronics	Wireless Mouse	18.5
+Electronics	Laptop Stand	34
+Home	Coffee Mug	8.75
+Home	Desk Lamp	27
+Stationery	Notebook A5	3.25
+Stationery	Gel Pens	6.5</pre>
+<h2>WHERE and ORDER BY together</h2>
+<p>The clauses of a <code>SELECT</code> statement always appear in the same order: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, then <code>ORDER BY</code>. The database filters first and sorts what is left.</p>
+<pre><code>SELECT Name, Stock FROM Product WHERE Stock &gt; 0 ORDER BY Stock;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Stock
+Desk Lamp	15
+Wireless Mouse	40
+Coffee Mug	60
+Gel Pens	80
+USB-C Cable	120
+Notebook A5	300</pre>
+<p>This lists the products that are in stock, starting with the ones that are running low, which is exactly the list you would want before placing a new order with a supplier.</p>
+<h2>Removing duplicates with DISTINCT</h2>
+<p>Sometimes a column contains the same value many times and you only want each value once. Put <code>DISTINCT</code> straight after <code>SELECT</code>:</p>
+<pre><code>SELECT DISTINCT City FROM Customer ORDER BY City;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+City
+London
+Manchester
+Paris
+Port Louis</pre>
+<p>Six customers live in only four different cities, so four rows come back. <code>DISTINCT</code> looks at the whole row you select, so if you select two columns it removes rows where both values repeat. You can also count distinct values with <code>COUNT(DISTINCT column)</code>, which you will meet in the <a href="/learn/sql/group-by-aggregates.html">GROUP BY tutorial</a>.</p>
+<h2>Naming columns with AS</h2>
+<p>When you select a calculation, the editor uses the calculation itself as the column heading, which can be hard to read. An alias, written with <code>AS</code>, gives the column a proper name:</p>
+<pre><code>SELECT Name, Price * Stock AS StockValue FROM Product ORDER BY StockValue DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	StockValue
+USB-C Cable	1198.8
+Notebook A5	975
+Wireless Mouse	740
+Coffee Mug	525
+Gel Pens	520
+Desk Lamp	405
+Laptop Stand	0</pre>
+<p>The alias only changes the heading of the result; it does not rename anything in the table. As the example shows, you can also sort by an alias, which saves typing the calculation twice. If you want a name with spaces, put it in double quotes, but simple names without spaces are easier to work with.</p>
+<h2>Functions in the SELECT list</h2>
+<p>The editor runs on SQLite, which provides a set of built-in functions you can use in the select list. A few that are useful for presenting data:</p>
+<pre><code>SELECT UPPER(Name) AS Product, ROUND(Price * 1.2, 2) AS PriceWithTax FROM Product WHERE Category = &#x27;Home&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Product	PriceWithTax
+DESK LAMP	32.4
+COFFEE MUG	10.5</pre>
+<p><code>UPPER</code> converts text to capital letters, and <code>ROUND(value, 2)</code> rounds a number to two decimal places. You can also join text together with the <code>||</code> operator:</p>
+<pre><code>SELECT Name || &#x27; (&#x27; || City || &#x27;)&#x27; AS Customer FROM Customer ORDER BY Name;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Customer
+Amira (London)
+Ben (Manchester)
+Chloe (London)
+Dev (Port Louis)
+Elena (Paris)
+Farid (Manchester)</pre>
+<h2>What about LIMIT?</h2>
+<p>In many SQL databases you can add <code>LIMIT 3</code> to return only the first three rows, for example "the three most expensive products". This editor is built for the Cambridge 2210 and 9618 syllabus, which does not include <code>LIMIT</code>, so it stops the query and explains why:</p>
+<pre><code>SELECT Name, Price FROM Product ORDER BY Price DESC LIMIT 3;</code></pre><p class="pw-out-label">Actual error message in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Error: LIMIT is not in the syllabus.</pre>
+<p>In this editor, sort the full result with <code>ORDER BY</code> and read the first rows, or narrow the result with a <code>WHERE</code> condition such as <code>WHERE Price &gt; 20</code>. If you use <code>LIMIT</code> in another database later, the idea is the same: sort first, then keep the top rows.</p>
+<h2>Key points</h2>
+<ul>
+<li>Without <code>ORDER BY</code>, the order of rows is not guaranteed.</li>
+<li><code>ORDER BY column</code> sorts ascending; add <code>DESC</code> for descending.</li>
+<li>List several columns to break ties: <code>ORDER BY City, JoinYear DESC</code>.</li>
+<li>The clause order is <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>ORDER BY</code>.</li>
+<li><code>DISTINCT</code> removes repeated rows, and <code>AS</code> names a column in the result.</li>
+</ul>
+<h2>Practise</h2>
+<p>Write these in the <a href="/sql-ide.html">SQL editor</a>:</p>
+<ol>
+<li>List all customers in alphabetical order of name.</li>
+<li>List the products in the Electronics category from cheapest to most expensive.</li>
+<li>List each different product category once.</li>
+<li>Show every order's ID and quantity, with the largest quantity first, and label the quantity column <code>Items</code>.</li>
+</ol>
+<p>Next, learn how to summarise data with <a href="/learn/sql/group-by-aggregates.html">COUNT, SUM, AVG and GROUP BY</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the SQL IDE:</strong> open the free <a href="/sql-ide.html">online SQL editor</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/sql/select-where.html">SQL SELECT and WHERE: How to Query a Table, with Examples</a> — Choosing columns with SELECT, filtering rows with WHERE, comparison operators, AND, OR and quoting text values.</li><li><a href="/learn/sql/group-by-aggregates.html">SQL GROUP BY with COUNT, SUM, AVG, MIN and MAX: Summarising Data</a> — Aggregate functions COUNT, SUM, AVG, MIN and MAX, grouping rows with GROUP BY, filtering before grouping and sorting summaries.</li><li><a href="/learn/index.html#sql">All SQL tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>
