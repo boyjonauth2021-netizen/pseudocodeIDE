@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python for Beginners: Write and Run Your First Python Program Online | pseudocode-web.com</title>
+  <meta name="description" content="Start learning Python 3 with no installation. Write your first program with print(), use Python as a calculator, add comments and read error messages, using a free online Python IDE in your browser." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/python/getting-started.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/python/getting-started.html" />
+  <meta property="og:title" content="Python for Beginners: Write and Run Your First Python Program Online | pseudocode-web.com" />
+  <meta property="og:description" content="Start learning Python 3 with no installation. Write your first program with print(), use Python as a calculator, add comments and read error messages, using a free online Python IDE in your browser." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python for Beginners: Write and Run Your First Python Program Online", "description": "Start learning Python 3 with no installation. Write your first program with print(), use Python as a calculator, add comments and read error messages, using a free online Python IDE in your browser.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/python/getting-started.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "Python tutorials", "item": "https://pseudocode-web.com/learn/index.html#python"}, {"@type": "ListItem", "position": 4, "name": "Python for Beginners: Write and Run Your First Python Program Online", "item": "https://pseudocode-web.com/learn/python/getting-started.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#python">Python tutorials</a></p>
+<article>
+<h1>Python for Beginners: Write and Run Your First Python Program Online</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>Python 3</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>Python is one of the most popular programming languages in the world, and one of the easiest to start with. Its code reads almost like English, it has no curly brackets or semicolons to forget, and it is used for everything from school projects to websites, data analysis and automation. This tutorial gets you writing and running real Python straight away, without installing anything. Every program below was run in the free <a href="/python-ide.html">online Python IDE</a> on this site, and the output shown under each program is exactly what the IDE printed.</p>
+<h2>Running Python in your browser</h2>
+<p>Normally you would install Python on your computer before you could run a program. The <a href="/python-ide.html">Python IDE</a> on this site skips that step: it runs Python 3 inside your web browser using Pyodide, a version of the standard Python interpreter built for the web. To use it:</p>
+<ol>
+<li>Open the <a href="/python-ide.html">Python IDE</a>.</li>
+<li>Type or paste a program into the editor on the left.</li>
+<li>Press <strong>Run Python</strong>. The first run takes a few seconds while Python downloads; after that, programs start almost instantly.</li>
+<li>Read the result in the <strong>Output</strong> panel on the right.</li>
+</ol>
+<p>Your programs are not uploaded anywhere: they run on your own device. They are also not saved, so copy anything you want to keep before you close the page.</p>
+<h2>Your first program</h2>
+<p>By tradition, the first program in any language prints a greeting. In Python it is one line:</p>
+<pre><code>print(&quot;Hello, world!&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Hello, world!</pre>
+<p><code>print</code> is a <strong>function</strong>: a named piece of code that does a job. You call it by writing its name followed by brackets, and whatever you put inside the brackets is the value it works on. Here that value is a piece of text, which programmers call a <strong>string</strong>. Strings are written inside quotation marks; Python accepts either double quotes <code>"…"</code> or single quotes <code>'…'</code>, as long as both ends match.</p>
+<p>You can print several things on one line by separating them with commas. Python puts a space between them automatically:</p>
+<pre><code>print(&quot;Python&quot;, &quot;is&quot;, &quot;fun&quot;)
+print(&quot;The answer is&quot;, 42)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Python is fun
+The answer is 42</pre>
+<p>Each <code>print</code> starts a new line, so a program with three <code>print</code> calls produces three lines of output.</p>
+<h2>Python as a calculator</h2>
+<p>Python can do arithmetic directly. Numbers are written without quotes:</p>
+<pre><code>print(7 + 5)
+print(7 - 5)
+print(7 * 5)
+print(7 / 2)
+print(7 // 2)
+print(7 % 2)
+print(2 ** 10)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">12
+2
+35
+3.5
+3
+1
+1024</pre>
+<p>Most of these are what you would expect. Four are worth learning now:</p>
+<ul>
+<li><code>/</code> is ordinary division and always gives a decimal result, so <code>7 / 2</code> is <code>3.5</code>.</li>
+<li><code>//</code> is whole-number division: it divides and throws away the remainder.</li>
+<li><code>%</code> gives the remainder after whole-number division. It is useful for checking whether a number is even: an even number has remainder <code>0</code> when divided by 2.</li>
+<li><code>**</code> means "to the power of", so <code>2 ** 10</code> is 2 multiplied by itself ten times.</li>
+</ul>
+<p>Python follows the usual mathematical order of operations, doing powers first, then multiplication and division, then addition and subtraction. Use brackets to make your meaning clear:</p>
+<pre><code>print(2 + 3 * 4)
+print((2 + 3) * 4)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">14
+20</pre>
+<h2>Text and numbers are different</h2>
+<p>Quotes matter. <code>"7"</code> is a string containing the character 7, while <code>7</code> is the number seven. Adding two strings joins them end to end, but adding two numbers does arithmetic:</p>
+<pre><code>print(&quot;7&quot; + &quot;7&quot;)
+print(7 + 7)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">77
+14</pre>
+<p>Python can tell you what type a value is with the built-in <code>type</code> function:</p>
+<pre><code>print(type(7), type(3.5), type(&quot;7&quot;), type(True))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">&lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt; &lt;class &#x27;str&#x27;&gt; &lt;class &#x27;bool&#x27;&gt;</pre>
+<p><code>int</code> means a whole number, <code>float</code> a number with a decimal point, <code>str</code> a string and <code>bool</code> a Boolean value, <code>True</code> or <code>False</code>. You will use all four in the <a href="/learn/python/variables-and-input.html">variables and input tutorial</a>.</p>
+<h2>Comments</h2>
+<p>Any text after a <code>#</code> symbol on a line is a <strong>comment</strong>. Python ignores it completely. Comments are notes for people reading the code, including you a few weeks from now:</p>
+<pre><code># This program prints the area of a rectangle
+width = 8      # in metres
+height = 3
+print(&quot;Area:&quot;, width * height)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Area: 24</pre>
+<p>Good comments explain <em>why</em> the code does something, not what every line does. The program above also uses two <strong>variables</strong>, <code>width</code> and <code>height</code>, which hold values so that you can use them later. They are explained properly in the next tutorial.</p>
+<h2>Programs run from top to bottom</h2>
+<p>Python runs a program one line at a time, starting at the top. The order of your lines is the order in which things happen. This sounds obvious, but it explains a common error: using a name before it has been given a value.</p>
+<pre><code>print(total)
+total = 10</code></pre><p class="pw-out-label">Actual error message in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Traceback (most recent call last):
+  File &quot;/lib/python312.zip/_pyodide/_base.py&quot;, line 597, in eval_code_async
+    await CodeRunner(
+  File &quot;/lib/python312.zip/_pyodide/_base.py&quot;, line 411, in run_async
+    coroutine = eval(self.code, globals, locals)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;exec&gt;&quot;, line 1, in &lt;module&gt;
+NameError: name &#x27;total&#x27; is not defined</pre>
+<p>The output ends with <code>NameError: name 'total' is not defined</code>. When Python reached the first line, <code>total</code> did not exist yet.</p>
+<h2>Reading error messages</h2>
+<p>When something goes wrong, Python prints a <strong>traceback</strong>. In this IDE the traceback begins with a few lines from the Pyodide runtime itself (lines mentioning <code>_pyodide</code>); you can skip those. The useful part is at the bottom:</p>
+<ul>
+<li>the line that mentions <code>File "&lt;exec&gt;", line …</code> tells you which line of <em>your</em> program failed;</li>
+<li>the very last line names the kind of error and explains it in a few words.</li>
+</ul>
+<p>The most common errors for beginners are <code>NameError</code> (a misspelt or undefined name), <code>SyntaxError</code> (something Python cannot read, such as a missing bracket or quote), <code>IndentationError</code> (spaces at the start of a line are wrong) and <code>TypeError</code> (mixing types, such as adding a number to a string). Do not be discouraged by errors. Every programmer sees them all day; reading them calmly is a skill you build with practice.</p>
+<h2>Key points</h2>
+<ul>
+<li><code>print(...)</code> displays values; separate several values with commas.</li>
+<li>Strings go in quotes; numbers do not.</li>
+<li><code>/</code> gives a decimal, <code>//</code> whole-number division, <code>%</code> the remainder, <code>**</code> a power.</li>
+<li><code>#</code> starts a comment that Python ignores.</li>
+<li>Python runs lines in order, top to bottom. Read tracebacks from the bottom up.</li>
+</ul>
+<h2>Try it yourself</h2>
+<p>In the <a href="/python-ide.html">Python IDE</a>, write a program that prints your name on one line and your favourite food on the next. Then print the number of seconds in a day by multiplying 24, 60 and 60. When you are ready, continue with <a href="/learn/python/variables-and-input.html">variables, data types and input</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the Python IDE:</strong> open the free <a href="/python-ide.html">online Python IDE</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/python/variables-and-input.html">Python Variables, Data Types and input(): A Beginner&#x27;s Guide</a> — Creating and updating variables, naming rules, int, float, str and bool, type conversion, input() and f-strings.</li><li><a href="/learn/index.html#python">All Python tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL INSERT, UPDATE and DELETE: Adding, Changing and Removing Rows | pseudocode-web.com</title>
+  <meta name="description" content="Learn SQL INSERT INTO, UPDATE … SET and DELETE FROM with WHERE, multi-row inserts, column lists and foreign key checks, with real results from a free online SQL editor." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/sql/insert-update-delete.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/sql/insert-update-delete.html" />
+  <meta property="og:title" content="SQL INSERT, UPDATE and DELETE: Adding, Changing and Removing Rows | pseudocode-web.com" />
+  <meta property="og:description" content="Learn SQL INSERT INTO, UPDATE … SET and DELETE FROM with WHERE, multi-row inserts, column lists and foreign key checks, with real results from a free online SQL editor." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL INSERT, UPDATE and DELETE: Adding, Changing and Removing Rows", "description": "Learn SQL INSERT INTO, UPDATE … SET and DELETE FROM with WHERE, multi-row inserts, column lists and foreign key checks, with real results from a free online SQL editor.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/sql/insert-update-delete.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "SQL tutorials", "item": "https://pseudocode-web.com/learn/index.html#sql"}, {"@type": "ListItem", "position": 4, "name": "SQL INSERT, UPDATE and DELETE: Adding, Changing and Removing Rows", "item": "https://pseudocode-web.com/learn/sql/insert-update-delete.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#sql">SQL tutorials</a></p>
+<article>
+<h1>SQL INSERT, UPDATE and DELETE: Adding, Changing and Removing Rows</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>SQL</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>Reading data is only half of working with a database. Shops add new products, customers change address, and cancelled orders have to be removed. SQL has three statements for changing data: <code>INSERT</code> adds rows, <code>UPDATE</code> changes values in existing rows, and <code>DELETE</code> removes rows. Together with <code>SELECT</code> they are often called the data manipulation language, or DML. This tutorial explains all three, including the safety habits that stop you from changing more than you meant to. Every example was run in the free <a href="/sql-ide.html">online SQL editor</a> on this site, and the output shown is exactly what the editor returned.</p>
+<h2>The sample database</h2>
+<p>Load the shop database into the <a href="/sql-ide.html">SQL editor</a> and put each example below it. Because the setup script begins with <code>CREATE DATABASE Shop;</code>, the data is rebuilt from scratch every time you press <strong>Run SQL</strong>, so you can experiment freely: nothing you insert, change or delete is permanent.</p>
+<pre><code>CREATE DATABASE Shop;
+CREATE TABLE Customer (CustomerID INTEGER PRIMARY KEY, Name VARCHAR(30), City VARCHAR(20), JoinYear INTEGER);
+CREATE TABLE Product (ProductID INTEGER PRIMARY KEY, Name VARCHAR(30), Category VARCHAR(20), Price REAL, Stock INTEGER);
+CREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, CustomerID INTEGER, ProductID INTEGER, Quantity INTEGER, OrderDate DATE);
+ALTER TABLE Orders ADD FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID);
+ALTER TABLE Orders ADD FOREIGN KEY (ProductID) REFERENCES Product(ProductID);
+INSERT INTO Customer VALUES (1, &#x27;Amira&#x27;, &#x27;London&#x27;, 2021);
+INSERT INTO Customer VALUES (2, &#x27;Ben&#x27;, &#x27;Manchester&#x27;, 2023);
+INSERT INTO Customer VALUES (3, &#x27;Chloe&#x27;, &#x27;London&#x27;, 2022);
+INSERT INTO Customer VALUES (4, &#x27;Dev&#x27;, &#x27;Port Louis&#x27;, 2020);
+INSERT INTO Customer VALUES (5, &#x27;Elena&#x27;, &#x27;Paris&#x27;, 2024);
+INSERT INTO Customer VALUES (6, &#x27;Farid&#x27;, &#x27;Manchester&#x27;, 2022);
+INSERT INTO Product VALUES (1, &#x27;Wireless Mouse&#x27;, &#x27;Electronics&#x27;, 18.5, 40);
+INSERT INTO Product VALUES (2, &#x27;USB-C Cable&#x27;, &#x27;Electronics&#x27;, 9.99, 120);
+INSERT INTO Product VALUES (3, &#x27;Notebook A5&#x27;, &#x27;Stationery&#x27;, 3.25, 300);
+INSERT INTO Product VALUES (4, &#x27;Desk Lamp&#x27;, &#x27;Home&#x27;, 27, 15);
+INSERT INTO Product VALUES (5, &#x27;Gel Pens&#x27;, &#x27;Stationery&#x27;, 6.5, 80);
+INSERT INTO Product VALUES (6, &#x27;Laptop Stand&#x27;, &#x27;Electronics&#x27;, 34, 0);
+INSERT INTO Product VALUES (7, &#x27;Coffee Mug&#x27;, &#x27;Home&#x27;, 8.75, 60);
+INSERT INTO Orders VALUES (101, 1, 2, 3, &#x27;2026-09-02&#x27;);
+INSERT INTO Orders VALUES (102, 2, 1, 1, &#x27;2026-09-05&#x27;);
+INSERT INTO Orders VALUES (103, 1, 4, 1, &#x27;2026-09-11&#x27;);
+INSERT INTO Orders VALUES (104, 3, 3, 10, &#x27;2026-10-01&#x27;);
+INSERT INTO Orders VALUES (105, 4, 2, 2, &#x27;2026-10-03&#x27;);
+INSERT INTO Orders VALUES (106, 3, 1, 1, &#x27;2026-10-15&#x27;);
+INSERT INTO Orders VALUES (107, 6, 7, 4, &#x27;2026-11-02&#x27;);
+INSERT INTO Orders VALUES (108, 1, 5, 2, &#x27;2026-11-08&#x27;);
+INSERT INTO Orders VALUES (109, 2, 3, 5, &#x27;2026-11-20&#x27;);</code></pre>
+<h2>Adding a row with INSERT INTO</h2>
+<p><code>INSERT INTO</code> names the table and gives a list of values in brackets after <code>VALUES</code>. The values must be in the same order as the columns were defined in <code>CREATE TABLE</code>, with text in single quotes.</p>
+<pre><code>INSERT INTO Customer VALUES (7, &#x27;Grace&#x27;, &#x27;Leeds&#x27;, 2026);
+SELECT * FROM Customer WHERE CustomerID = 7;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+CustomerID	Name	City	JoinYear
+7	Grace	Leeds	2026</pre>
+<p>The editor confirms that one row was affected, and the <code>SELECT</code> straight afterwards proves the row is there. Checking your change with a <code>SELECT</code> is a habit worth building from the start.</p>
+<h2>Naming the columns</h2>
+<p>Relying on column order is fragile, because it breaks if the table is ever changed. A safer form lists the columns you are filling, then the values in the same order. Any column you leave out is set to <code>NULL</code>, which means "no value":</p>
+<pre><code>INSERT INTO Product (ProductID, Name, Category) VALUES (8, &#x27;Sticky Notes&#x27;, &#x27;Stationery&#x27;);
+SELECT * FROM Product WHERE ProductID = 8;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+ProductID	Name	Category	Price	Stock
+8	Sticky Notes	Stationery	NULL	NULL</pre>
+<p>The new product has a name and category, but its price and stock are <code>NULL</code> until someone fills them in. In the <a href="/learn/sql/create-table-keys.html">CREATE TABLE tutorial</a> you will see how <code>NOT NULL</code> and <code>DEFAULT</code> can prevent or fill such gaps.</p>
+<h2>Several rows at once</h2>
+<p>You can insert several rows in one statement by separating the bracketed value lists with commas:</p>
+<pre><code>INSERT INTO Customer VALUES (7, &#x27;Grace&#x27;, &#x27;Leeds&#x27;, 2026), (8, &#x27;Hugo&#x27;, &#x27;Paris&#x27;, 2026);
+SELECT COUNT(*) FROM Customer;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+2 rows affected.
+Statement 2
+COUNT(*)
+8</pre>
+<p>The message reports two rows affected, and the table now holds eight customers.</p>
+<h2>Keys protect your data</h2>
+<p>A primary key must be unique. If you try to insert a second row with an ID that already exists, the database refuses:</p>
+<pre><code>INSERT INTO Customer VALUES (3, &#x27;Ivy&#x27;, &#x27;York&#x27;, 2026);</code></pre><p class="pw-out-label">Actual error message in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Error: UNIQUE constraint failed: Customer.CustomerID</pre>
+<p>Foreign keys are checked too. Every <code>CustomerID</code> in <code>Orders</code> must match a real customer, so an order for a customer who does not exist is rejected:</p>
+<pre><code>INSERT INTO Orders VALUES (110, 99, 1, 1, &#x27;2026-11-25&#x27;);</code></pre><p class="pw-out-label">Actual error message in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Error: FOREIGN KEY constraint failed</pre>
+<p>These errors are a good thing. They stop the database from filling up with duplicates and orders that point at nobody, problems that are much harder to fix later than to prevent now.</p>
+<h2>Changing values with UPDATE</h2>
+<p><code>UPDATE</code> names a table, uses <code>SET</code> to give new values, and uses <code>WHERE</code> to choose which rows to change.</p>
+<pre><code>UPDATE Customer SET City = &#x27;Birmingham&#x27; WHERE CustomerID = 2;
+SELECT Name, City FROM Customer WHERE CustomerID = 2;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+Name	City
+Ben	Birmingham</pre>
+<p>The new value can be a calculation that uses the old value. Here every Electronics product gets a ten per cent price rise and is rounded to two decimal places:</p>
+<pre><code>UPDATE Product SET Price = ROUND(Price * 1.1, 2) WHERE Category = &#x27;Electronics&#x27;;
+SELECT Name, Price FROM Product WHERE Category = &#x27;Electronics&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+3 rows affected.
+Statement 2
+Name	Price
+Wireless Mouse	20.35
+USB-C Cable	10.99
+Laptop Stand	37.4</pre>
+<p>To change more than one column, separate the assignments with commas. Recording a sale, for example, could reduce stock and update the price in one statement: <code>UPDATE Product SET Stock = Stock - 1, Price = 19 WHERE ProductID = 1;</code>.</p>
+<h2>The WHERE clause is your safety catch</h2>
+<p>An <code>UPDATE</code> without <code>WHERE</code> changes <strong>every row</strong> in the table. Sometimes that is what you want, but usually it is an accident. A reliable routine is to write the <code>WHERE</code> clause first as a <code>SELECT</code>, check that it returns exactly the rows you mean, and only then turn it into an <code>UPDATE</code> or <code>DELETE</code>. Using the primary key in the condition, as in <code>WHERE CustomerID = 2</code>, is the surest way to touch exactly one row.</p>
+<h2>Removing rows with DELETE</h2>
+<p><code>DELETE FROM</code> removes the rows that match the <code>WHERE</code> condition. Here an order is cancelled:</p>
+<pre><code>DELETE FROM Orders WHERE OrderID = 109;
+SELECT COUNT(*) FROM Orders;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+COUNT(*)
+8</pre>
+<p>A <code>DELETE</code> can also remove many rows at once. This removes every order placed before October:</p>
+<pre><code>DELETE FROM Orders WHERE OrderDate &lt; &#x27;2026-10-01&#x27;;
+SELECT OrderID, OrderDate FROM Orders;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+3 rows affected.
+Statement 2
+OrderID	OrderDate
+104	2026-10-01
+105	2026-10-03
+106	2026-10-15
+107	2026-11-02
+108	2026-11-08
+109	2026-11-20</pre>
+<p>Leaving out <code>WHERE</code> deletes every row in the table. The editor still runs the statement, but it adds a warning so that the mistake does not go unnoticed:</p>
+<pre><code>DELETE FROM Orders;
+SELECT COUNT(*) FROM Orders;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Warning: DELETE without WHERE removes all rows from the table.
+9 rows affected.
+Statement 2
+COUNT(*)
+0</pre>
+<p>The table itself still exists, now empty. Removing the table completely would need <code>DROP TABLE</code>, which is outside the Cambridge syllabus this editor follows, so it is blocked here.</p>
+<h2>Deleting rows that others depend on</h2>
+<p>Foreign keys work in both directions. Customer 1 has orders, so deleting that customer would leave those orders pointing at nobody. The database refuses:</p>
+<pre><code>DELETE FROM Customer WHERE CustomerID = 1;</code></pre><p class="pw-out-label">Actual error message in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Error: FOREIGN KEY constraint failed</pre>
+<p>To remove such a customer you would first delete or reassign their orders, then delete the customer. Elena, customer 5, has no orders, so <code>DELETE FROM Customer WHERE CustomerID = 5;</code> succeeds.</p>
+<h2>Key points</h2>
+<ul>
+<li><code>INSERT INTO table VALUES (…)</code> adds a row; list the columns for safer inserts.</li>
+<li><code>UPDATE table SET column = value WHERE …</code> changes existing rows.</li>
+<li><code>DELETE FROM table WHERE …</code> removes rows.</li>
+<li>Without <code>WHERE</code>, <code>UPDATE</code> and <code>DELETE</code> affect every row: test the condition with <code>SELECT</code> first.</li>
+<li>Primary and foreign keys reject duplicates and broken links.</li>
+</ul>
+<h2>Practise</h2>
+<p>Using the <a href="/sql-ide.html">SQL editor</a>:</p>
+<ol>
+<li>Add a new product, Phone Case, in Electronics, priced 12.5 with 25 in stock.</li>
+<li>Restock the Laptop Stand to 10 items.</li>
+<li>Change Dev's city to Curepipe and check the result.</li>
+<li>Delete every product that has zero stock and has never been ordered. (Hint: check first which products have orders.)</li>
+</ol>
+<p>Next, learn how to design your own tables with <a href="/learn/sql/create-table-keys.html">CREATE TABLE, primary keys and foreign keys</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the SQL IDE:</strong> open the free <a href="/sql-ide.html">online SQL editor</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/sql/joins.html">SQL INNER JOIN Explained: Combining Tables with Primary and Foreign Keys</a> — Why data is split into tables, INNER JOIN … ON, qualified column names, aliases, joining three tables and grouping joined data.</li><li><a href="/learn/sql/create-table-keys.html">SQL CREATE TABLE, Primary Keys and Foreign Keys: Designing Tables</a> — CREATE DATABASE, CREATE TABLE, data types, primary keys, foreign keys with ALTER TABLE, NOT NULL, UNIQUE, DEFAULT, CHECK and adding columns.</li><li><a href="/learn/index.html#sql">All SQL tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

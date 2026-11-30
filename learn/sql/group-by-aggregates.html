@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL GROUP BY with COUNT, SUM, AVG, MIN and MAX: Summarising Data | pseudocode-web.com</title>
+  <meta name="description" content="Learn SQL aggregate functions COUNT, SUM, AVG, MIN and MAX and how GROUP BY produces one summary row per group, with tested examples you can run free in an online SQL editor." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/sql/group-by-aggregates.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/sql/group-by-aggregates.html" />
+  <meta property="og:title" content="SQL GROUP BY with COUNT, SUM, AVG, MIN and MAX: Summarising Data | pseudocode-web.com" />
+  <meta property="og:description" content="Learn SQL aggregate functions COUNT, SUM, AVG, MIN and MAX and how GROUP BY produces one summary row per group, with tested examples you can run free in an online SQL editor." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL GROUP BY with COUNT, SUM, AVG, MIN and MAX: Summarising Data", "description": "Learn SQL aggregate functions COUNT, SUM, AVG, MIN and MAX and how GROUP BY produces one summary row per group, with tested examples you can run free in an online SQL editor.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/sql/group-by-aggregates.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "SQL tutorials", "item": "https://pseudocode-web.com/learn/index.html#sql"}, {"@type": "ListItem", "position": 4, "name": "SQL GROUP BY with COUNT, SUM, AVG, MIN and MAX: Summarising Data", "item": "https://pseudocode-web.com/learn/sql/group-by-aggregates.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#sql">SQL tutorials</a></p>
+<article>
+<h1>SQL GROUP BY with COUNT, SUM, AVG, MIN and MAX: Summarising Data</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>SQL</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>So far every query has returned individual rows: this customer, that product. Many useful questions are about totals instead. How many orders did we receive? What is the average price of our products? How many customers live in each city? SQL answers these with <strong>aggregate functions</strong>, which turn many rows into one value, and with <code>GROUP BY</code>, which splits the rows into groups and produces one summary row per group. Every example below was run in the free <a href="/sql-ide.html">online SQL editor</a> on this site, and the outputs are exactly what it returned.</p>
+<h2>The sample database</h2>
+<p>Paste this shop database into the <a href="/sql-ide.html">SQL editor</a> and add each query underneath it. It is the same data used throughout these <a href="/learn/index.html#sql">SQL tutorials</a>, so the numbers can be checked by hand.</p>
+<pre><code>CREATE DATABASE Shop;
+CREATE TABLE Customer (CustomerID INTEGER PRIMARY KEY, Name VARCHAR(30), City VARCHAR(20), JoinYear INTEGER);
+CREATE TABLE Product (ProductID INTEGER PRIMARY KEY, Name VARCHAR(30), Category VARCHAR(20), Price REAL, Stock INTEGER);
+CREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, CustomerID INTEGER, ProductID INTEGER, Quantity INTEGER, OrderDate DATE);
+ALTER TABLE Orders ADD FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID);
+ALTER TABLE Orders ADD FOREIGN KEY (ProductID) REFERENCES Product(ProductID);
+INSERT INTO Customer VALUES (1, &#x27;Amira&#x27;, &#x27;London&#x27;, 2021);
+INSERT INTO Customer VALUES (2, &#x27;Ben&#x27;, &#x27;Manchester&#x27;, 2023);
+INSERT INTO Customer VALUES (3, &#x27;Chloe&#x27;, &#x27;London&#x27;, 2022);
+INSERT INTO Customer VALUES (4, &#x27;Dev&#x27;, &#x27;Port Louis&#x27;, 2020);
+INSERT INTO Customer VALUES (5, &#x27;Elena&#x27;, &#x27;Paris&#x27;, 2024);
+INSERT INTO Customer VALUES (6, &#x27;Farid&#x27;, &#x27;Manchester&#x27;, 2022);
+INSERT INTO Product VALUES (1, &#x27;Wireless Mouse&#x27;, &#x27;Electronics&#x27;, 18.5, 40);
+INSERT INTO Product VALUES (2, &#x27;USB-C Cable&#x27;, &#x27;Electronics&#x27;, 9.99, 120);
+INSERT INTO Product VALUES (3, &#x27;Notebook A5&#x27;, &#x27;Stationery&#x27;, 3.25, 300);
+INSERT INTO Product VALUES (4, &#x27;Desk Lamp&#x27;, &#x27;Home&#x27;, 27, 15);
+INSERT INTO Product VALUES (5, &#x27;Gel Pens&#x27;, &#x27;Stationery&#x27;, 6.5, 80);
+INSERT INTO Product VALUES (6, &#x27;Laptop Stand&#x27;, &#x27;Electronics&#x27;, 34, 0);
+INSERT INTO Product VALUES (7, &#x27;Coffee Mug&#x27;, &#x27;Home&#x27;, 8.75, 60);
+INSERT INTO Orders VALUES (101, 1, 2, 3, &#x27;2026-09-02&#x27;);
+INSERT INTO Orders VALUES (102, 2, 1, 1, &#x27;2026-09-05&#x27;);
+INSERT INTO Orders VALUES (103, 1, 4, 1, &#x27;2026-09-11&#x27;);
+INSERT INTO Orders VALUES (104, 3, 3, 10, &#x27;2026-10-01&#x27;);
+INSERT INTO Orders VALUES (105, 4, 2, 2, &#x27;2026-10-03&#x27;);
+INSERT INTO Orders VALUES (106, 3, 1, 1, &#x27;2026-10-15&#x27;);
+INSERT INTO Orders VALUES (107, 6, 7, 4, &#x27;2026-11-02&#x27;);
+INSERT INTO Orders VALUES (108, 1, 5, 2, &#x27;2026-11-08&#x27;);
+INSERT INTO Orders VALUES (109, 2, 3, 5, &#x27;2026-11-20&#x27;);</code></pre>
+<h2>The five aggregate functions</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COUNT(*)</code></td>
+<td>the number of rows</td>
+</tr>
+<tr>
+<td><code>COUNT(column)</code></td>
+<td>the number of rows where that column is not empty (not NULL)</td>
+</tr>
+<tr>
+<td><code>SUM(column)</code></td>
+<td>the total of a numeric column</td>
+</tr>
+<tr>
+<td><code>AVG(column)</code></td>
+<td>the average (mean) of a numeric column</td>
+</tr>
+<tr>
+<td><code>MIN(column)</code> and <code>MAX(column)</code></td>
+<td>the smallest and largest value</td>
+</tr>
+</tbody>
+</table>
+<p>Used without <code>GROUP BY</code>, an aggregate looks at every row the query selects and returns a single row:</p>
+<pre><code>SELECT COUNT(*) AS Orders, SUM(Quantity) AS ItemsSold FROM Orders;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Orders	ItemsSold
+9	29</pre>
+<p>There are nine orders, and adding up their quantities gives the total number of items sold. Several aggregates can appear in one query, as long as they are separated by commas. Here are the cheapest, the most expensive and the average product price:</p>
+<pre><code>SELECT MIN(Price), MAX(Price), ROUND(AVG(Price), 2) AS AveragePrice FROM Product;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+MIN(Price)	MAX(Price)	AveragePrice
+3.25	34	15.43</pre>
+<p><code>AVG</code> usually produces a long decimal, so wrapping it in <code>ROUND(…, 2)</code> keeps the answer readable. <code>MIN</code> and <code>MAX</code> also work on text and dates: <code>MIN(OrderDate)</code> gives the earliest order.</p>
+<h2>Aggregates with WHERE</h2>
+<p>A <code>WHERE</code> clause filters rows <strong>before</strong> they are counted or added up. That makes it easy to answer questions about part of a table:</p>
+<pre><code>SELECT COUNT(*) AS LondonCustomers FROM Customer WHERE City = &#x27;London&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+LondonCustomers
+2</pre>
+<pre><code>SELECT SUM(Stock) AS ElectronicsInStock FROM Product WHERE Category = &#x27;Electronics&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+ElectronicsInStock
+160</pre>
+<h2>One row per group with GROUP BY</h2>
+<p><code>GROUP BY</code> is where aggregates become really powerful. It collects rows that share the same value in a column into a group, then applies the aggregate to each group separately. The result has one row per group.</p>
+<pre><code>SELECT City, COUNT(*) AS Customers FROM Customer GROUP BY City;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+City	Customers
+London	2
+Manchester	2
+Paris	1
+Port Louis	1</pre>
+<p>Read the query as "for each city, count the customers". The column you group by appears in the <code>SELECT</code> list so that you can tell which count belongs to which city. The same pattern works for any summary. Here is the number of products and the total stock in each category:</p>
+<pre><code>SELECT Category, COUNT(*) AS Products, SUM(Stock) AS TotalStock FROM Product GROUP BY Category;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Category	Products	TotalStock
+Electronics	3	160
+Home	2	75
+Stationery	2	380</pre>
+<p>And here is how many items each customer has bought, using the <code>CustomerID</code> stored in the <code>Orders</code> table:</p>
+<pre><code>SELECT CustomerID, COUNT(*) AS NumberOfOrders, SUM(Quantity) AS Items FROM Orders GROUP BY CustomerID;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+CustomerID	NumberOfOrders	Items
+1	3	6
+2	2	6
+3	2	11
+4	1	2
+6	1	4</pre>
+<p>Customer 5 does not appear, because there are no rows for that customer in <code>Orders</code>, and <code>GROUP BY</code> can only form groups from rows that exist. To show customer names instead of ID numbers you need to combine two tables, which is covered in the <a href="/learn/sql/joins.html">JOIN tutorial</a>.</p>
+<h2>The golden rule of GROUP BY</h2>
+<p>In a grouped query, every column in the <code>SELECT</code> list should either be one of the <code>GROUP BY</code> columns or be inside an aggregate function. The reason is simple: a group has one city, but it has many customer names, so the database cannot know which single name to show. Some databases, including the SQLite engine behind this editor, will still run such a query and pick a value from somewhere in the group, which gives answers that look plausible but mean nothing. Follow the rule and your results will always be meaningful.</p>
+<p>To see why the rule matters, look at what happens when it is broken. <code>Name</code> below is neither grouped nor aggregated:</p>
+<pre><code>SELECT City, Name, COUNT(*) FROM Customer GROUP BY City;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+City	Name	COUNT(*)
+London	Amira	2
+Manchester	Ben	2
+Paris	Elena	1
+Port Louis	Dev	1</pre>
+<p>The editor returns one name per city, but London has two customers and only one of them is shown. Nothing in the query says which name should win, so the result should not be trusted.</p>
+<h2>Sorting groups</h2>
+<p><code>ORDER BY</code> comes after <code>GROUP BY</code>, and you can sort by an aggregate or by its alias. This puts the busiest customers first:</p>
+<pre><code>SELECT CustomerID, SUM(Quantity) AS Items FROM Orders GROUP BY CustomerID ORDER BY Items DESC;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+CustomerID	Items
+3	11
+2	6
+1	6
+6	4
+4	2</pre>
+<p>The full clause order is now: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>ORDER BY</code>. The database filters rows with <code>WHERE</code>, groups what is left, calculates the aggregates, and finally sorts the summary rows.</p>
+<h2>Grouping by more than one column</h2>
+<p>You can group by several columns. Each different combination of values becomes a group. For example, the number of customers per city per joining year:</p>
+<pre><code>SELECT City, JoinYear, COUNT(*) AS Customers FROM Customer GROUP BY City, JoinYear ORDER BY City, JoinYear;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+City	JoinYear	Customers
+London	2021	1
+London	2022	1
+Manchester	2022	1
+Manchester	2023	1
+Paris	2024	1
+Port Louis	2020	1</pre>
+<h2>COUNT(DISTINCT …)</h2>
+<p><code>COUNT(DISTINCT column)</code> counts how many different values a column has, ignoring repeats. It answers questions such as "how many different customers have placed an order?":</p>
+<pre><code>SELECT COUNT(*) AS Orders, COUNT(DISTINCT CustomerID) AS DifferentCustomers FROM Orders;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Orders	DifferentCustomers
+9	5</pre>
+<h2>Filtering groups: HAVING is not available here</h2>
+<p>In full SQL, <code>HAVING</code> filters groups after they are formed, for example "only cities with more than one customer". This editor follows the Cambridge 2210 and 9618 syllabus, which does not include <code>HAVING</code>, so it reports that instead of running the query:</p>
+<pre><code>SELECT City, COUNT(*) FROM Customer GROUP BY City HAVING COUNT(*) &gt; 1;</code></pre><p class="pw-out-label">Actual error message in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Error: HAVING is not in the syllabus.</pre>
+<p>In this editor, sort the grouped result with <code>ORDER BY</code> and read off the groups you need, or narrow the rows first with <code>WHERE</code>. The idea to remember for other databases is that <code>WHERE</code> filters rows before grouping and <code>HAVING</code> filters groups afterwards.</p>
+<h2>Key points</h2>
+<ul>
+<li>Aggregate functions turn many rows into one value: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.</li>
+<li><code>GROUP BY column</code> produces one summary row per different value.</li>
+<li>Every selected column should be grouped or aggregated.</li>
+<li><code>WHERE</code> filters rows before grouping; <code>ORDER BY</code> sorts the final summary.</li>
+<li><code>COUNT(column)</code> skips empty (NULL) values, while <code>COUNT(*)</code> counts every row.</li>
+</ul>
+<h2>Practise</h2>
+<p>In the <a href="/sql-ide.html">SQL editor</a>, write queries to find:</p>
+<ol>
+<li>The number of products in the Stationery category.</li>
+<li>The total quantity ordered of each product, using <code>ProductID</code>.</li>
+<li>The average price of the products in each category, rounded to two decimal places.</li>
+<li>The date of the first and the last order.</li>
+</ol>
+<p>Then move on to <a href="/learn/sql/joins.html">joining tables with INNER JOIN</a>, so your summaries can show names instead of ID numbers.</p>
+</article>
+<div class="pw-box"><strong>Try it in the SQL IDE:</strong> open the free <a href="/sql-ide.html">online SQL editor</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/sql/order-by-distinct-aliases.html">SQL ORDER BY, DISTINCT and AS: Sorting Results and Naming Columns</a> — Sorting with ORDER BY, ASC and DESC, multi-column sorts, DISTINCT, column aliases with AS and calculated columns.</li><li><a href="/learn/sql/joins.html">SQL INNER JOIN Explained: Combining Tables with Primary and Foreign Keys</a> — Why data is split into tables, INNER JOIN … ON, qualified column names, aliases, joining three tables and grouping joined data.</li><li><a href="/learn/index.html#sql">All SQL tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

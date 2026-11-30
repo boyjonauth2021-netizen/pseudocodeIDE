@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python String Methods: upper, lower, strip, split, join, replace and More | pseudocode-web.com</title>
+  <meta name="description" content="A practical guide to Python strings: indexing and slicing, upper(), lower(), strip(), split(), join(), replace(), find(), count(), startswith(), isdigit() and f-strings, with output tested in a free online Python IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/python/string-methods.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/python/string-methods.html" />
+  <meta property="og:title" content="Python String Methods: upper, lower, strip, split, join, replace and More | pseudocode-web.com" />
+  <meta property="og:description" content="A practical guide to Python strings: indexing and slicing, upper(), lower(), strip(), split(), join(), replace(), find(), count(), startswith(), isdigit() and f-strings, with output tested in a free online Python IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python String Methods: upper, lower, strip, split, join, replace and More", "description": "A practical guide to Python strings: indexing and slicing, upper(), lower(), strip(), split(), join(), replace(), find(), count(), startswith(), isdigit() and f-strings, with output tested in a free online Python IDE.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/python/string-methods.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "Python tutorials", "item": "https://pseudocode-web.com/learn/index.html#python"}, {"@type": "ListItem", "position": 4, "name": "Python String Methods: upper, lower, strip, split, join, replace and More", "item": "https://pseudocode-web.com/learn/python/string-methods.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#python">Python tutorials</a></p>
+<article>
+<h1>Python String Methods: upper, lower, strip, split, join, replace and More</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>Python 3</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>Text is everywhere in programs: names, messages, file contents, web addresses, passwords. Python stores text as <strong>strings</strong> and gives them dozens of built-in tools, called <strong>methods</strong>, for cleaning, searching, splitting and reshaping text. This tutorial covers the string methods you will use most, grouped by job, with short programs that show each one in action. Every program was run in the free <a href="/python-ide.html">online Python IDE</a> on this site, and the output shown is exactly what it printed.</p>
+<h2>Strings are sequences of characters</h2>
+<p>A string is an ordered sequence of characters, so many of the tools that work on lists work on strings too. <code>len()</code> gives the number of characters, square brackets give a single character by index (counting from 0), and slices give part of a string:</p>
+<pre><code>word = &quot;Mauritius&quot;
+print(len(word))
+print(word[0], word[-1])
+print(word[0:4])
+print(word[4:])
+print(word[::-1])</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">9
+M s
+Maur
+itius
+suitiruaM</pre>
+<p><code>word[::-1]</code> is a slice that steps backwards through the whole string, which is a quick way to reverse it. There is one important difference from lists: strings are <strong>immutable</strong>. You cannot change a character in place. Every method below returns a <strong>new</strong> string and leaves the original as it was, so you normally store the result in a variable.</p>
+<h2>Quotes and special characters</h2>
+<p>A string can use single or double quotes, so you can put one kind inside the other without trouble: <code>"It's sunny"</code> works, and so does <code>'She said "hi"'</code>. A backslash starts an <strong>escape sequence</strong>, a way of writing characters that are awkward to type. The most useful are <code>\n</code> for a new line and <code>\t</code> for a tab:</p>
+<pre><code>print(&quot;Line one\nLine two&quot;)
+print(&quot;Name:\tAsha&quot;)
+print(&#x27;She said &quot;hi&quot;&#x27;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Line one
+Line two
+Name:	Asha
+She said &quot;hi&quot;</pre>
+<h2>Calling a method</h2>
+<p>A method is a function that belongs to a value. You call it with a dot after the value: <code>text.upper()</code>. The brackets are required even when the method needs no extra information.</p>
+<h2>Changing case</h2>
+<pre><code>title = &quot;the quick brown fox&quot;
+print(title.upper())
+print(title.title())
+print(&quot;SHOUTING&quot;.lower())
+print(&quot;hello world&quot;.capitalize())</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">THE QUICK BROWN FOX
+The Quick Brown Fox
+shouting
+Hello world</pre>
+<p>Converting both sides to the same case is the standard way to compare text without caring about capital letters, for example when checking a user's answer:</p>
+<pre><code>print(&quot;Do you want to continue? (yes/no)&quot;)
+answer = input()
+if answer.lower() == &quot;yes&quot;:
+    print(&quot;Continuing...&quot;)
+else:
+    print(&quot;Stopping.&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with input YES:</p><pre class="pw-output">Do you want to continue? (yes/no)
+YES
+Continuing...</pre>
+<h2>Removing extra spaces with strip()</h2>
+<p>Text typed by users or read from files often has unwanted spaces or newline characters at the ends. <code>strip()</code> removes them from both ends; <code>lstrip()</code> and <code>rstrip()</code> remove them from just the left or right:</p>
+<pre><code>raw = &quot;   hello@example.com   &quot;
+print(&quot;[&quot; + raw + &quot;]&quot;)
+print(&quot;[&quot; + raw.strip() + &quot;]&quot;)
+print(&quot;[&quot; + raw.rstrip() + &quot;]&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">[   hello@example.com   ]
+[hello@example.com]
+[   hello@example.com]</pre>
+<p>The square brackets in the output make the spaces visible. Calling <code>strip()</code> on input before you use it avoids many puzzling bugs, such as a password check failing because of an invisible trailing space.</p>
+<h2>Splitting and joining</h2>
+<p><code>split()</code> breaks a string into a list of smaller strings. With no argument it splits on any run of spaces; with an argument it splits on that exact text. <code>join()</code> does the reverse: it glues a list of strings together, putting the string you call it on between each item.</p>
+<pre><code>sentence = &quot;Python is easy to read&quot;
+words = sentence.split()
+print(words)
+print(len(words), &quot;words&quot;)
+
+line = &quot;Asha,72,London&quot;
+parts = line.split(&quot;,&quot;)
+print(parts)
+print(&quot;Name:&quot;, parts[0], &quot;| Mark:&quot;, int(parts[1]))
+
+print(&quot;-&quot;.join([&quot;2026&quot;, &quot;11&quot;, &quot;29&quot;]))
+print(&quot; &quot;.join(words).upper())</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">[&#x27;Python&#x27;, &#x27;is&#x27;, &#x27;easy&#x27;, &#x27;to&#x27;, &#x27;read&#x27;]
+5 words
+[&#x27;Asha&#x27;, &#x27;72&#x27;, &#x27;London&#x27;]
+Name: Asha | Mark: 72
+2026-11-29
+PYTHON IS EASY TO READ</pre>
+<p>Splitting comma-separated text like <code>"Asha,72,London"</code> is exactly how simple data files are read line by line. Notice that the pieces are still strings, so <code>int()</code> is needed before doing arithmetic with the mark.</p>
+<h2>Searching inside a string</h2>
+<ul>
+<li><code>in</code> tells you whether one string appears inside another.</li>
+<li><code>find()</code> gives the index where it first appears, or <code>-1</code> if it does not.</li>
+<li><code>count()</code> tells you how many times it appears.</li>
+<li><code>startswith()</code> and <code>endswith()</code> check the beginning and end.</li>
+</ul>
+<pre><code>email = &quot;maya.patel@example.com&quot;
+print(&quot;@&quot; in email)
+print(email.find(&quot;@&quot;))
+print(email.find(&quot;#&quot;))
+print(email.count(&quot;a&quot;))
+print(email.endswith(&quot;.com&quot;))
+print(email.startswith(&quot;maya&quot;))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">True
+10
+-1
+4
+True
+True</pre>
+<p><code>find()</code> is handy for cutting a string at a known character. The part of an email address before the <code>@</code> is a slice up to the index that <code>find()</code> returns:</p>
+<pre><code>email = &quot;maya.patel@example.com&quot;
+at = email.find(&quot;@&quot;)
+print(&quot;User name:&quot;, email[:at])
+print(&quot;Domain:&quot;, email[at + 1:])</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">User name: maya.patel
+Domain: example.com</pre>
+<h2>Replacing text</h2>
+<p><code>replace(old, new)</code> returns a copy of the string with every occurrence of <code>old</code> swapped for <code>new</code>:</p>
+<pre><code>message = &quot;I like tea. Tea is great.&quot;
+print(message.replace(&quot;tea&quot;, &quot;coffee&quot;))
+print(&quot;2026-11-29&quot;.replace(&quot;-&quot;, &quot;/&quot;))
+print(&quot;a  b   c&quot;.replace(&quot; &quot;, &quot;&quot;))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">I like coffee. Tea is great.
+2026/11/29
+abc</pre>
+<p>Notice that <code>replace</code> is case-sensitive: "Tea" with a capital T was not changed. Replacing with an empty string is a quick way to remove characters.</p>
+<h2>Checking what a string contains</h2>
+<p>Methods whose names start with <code>is</code> return <code>True</code> or <code>False</code>. They are useful for validating input before converting it:</p>
+<pre><code>print(&quot;2026&quot;.isdigit())
+print(&quot;20.5&quot;.isdigit())
+print(&quot;Python&quot;.isalpha())
+print(&quot;Python3&quot;.isalnum())
+print(&quot;hello&quot;.islower(), &quot;HELLO&quot;.isupper())
+print(&quot;   &quot;.isspace())</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">True
+False
+True
+True
+True True
+True</pre>
+<p><code>isdigit()</code> is <code>True</code> only when every character is a digit, so it is <code>False</code> for <code>"20.5"</code> because of the decimal point and also for negative numbers. Here is how it can protect an <code>int()</code> conversion:</p>
+<pre><code>print(&quot;Enter your age:&quot;)
+text = input()
+while not text.isdigit():
+    print(&quot;Please type a whole number:&quot;)
+    text = input()
+age = int(text)
+print(&quot;Age accepted:&quot;, age)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with inputs abc, 25:</p><pre class="pw-output">Enter your age:
+abc
+Please type a whole number:
+25
+Age accepted: 25</pre>
+<h2>Building strings</h2>
+<p>You can join strings with <code>+</code>, repeat them with <code>*</code>, and build them neatly with f-strings, which can also pad values to line up columns:</p>
+<pre><code>print(&quot;=&quot; * 20)
+for name, score in [(&quot;Asha&quot;, 72), (&quot;Benedict&quot;, 9), (&quot;Chloe&quot;, 100)]:
+    print(f&quot;{name:&lt;10}{score:&gt;5}&quot;)
+print(&quot;=&quot; * 20)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">====================
+Asha         72
+Benedict      9
+Chloe       100
+====================</pre>
+<p><code>:&lt;10</code> means "left-align in 10 characters" and <code>:&gt;5</code> means "right-align in 5 characters", which turns a list of values into a tidy table.</p>
+<h2>Putting methods together</h2>
+<p>Because each method returns a new string, you can chain several calls in one expression, reading from left to right. Cleaning up a name typed by a user might strip the spaces, then fix the capitals, in one step:</p>
+<pre><code>raw_name = &quot;   mARIA   gonzalez &quot;
+clean = raw_name.strip().title()
+print(clean)
+print(&quot; &quot;.join(clean.split()))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Maria   Gonzalez
+Maria Gonzalez</pre>
+<p>The second line uses <code>split()</code> followed by <code>join()</code> to squash the double space between the two names into one, a common trick for tidying text. Chains are convenient, but keep them short; three or four calls is about the limit before a line becomes hard to read.</p>
+<h2>Key points</h2>
+<ul>
+<li>Strings can be indexed and sliced, and are immutable: methods return new strings.</li>
+<li><code>upper()</code>, <code>lower()</code> and <code>title()</code> change case; compare text in one case.</li>
+<li><code>strip()</code> removes spaces at the ends; <code>split()</code> and <code>join()</code> convert between strings and lists.</li>
+<li><code>find()</code>, <code>count()</code>, <code>in</code>, <code>startswith()</code> and <code>endswith()</code> search; <code>replace()</code> substitutes.</li>
+<li><code>isdigit()</code>, <code>isalpha()</code> and similar methods check content before conversion.</li>
+</ul>
+<h2>Try it yourself</h2>
+<p>In the <a href="/python-ide.html">Python IDE</a>, write a program that asks for a sentence and prints the number of words, the sentence in capitals, and the longest word. Then put all of these skills together in the <a href="/learn/python/practice-programs.html">beginner Python practice programs</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the Python IDE:</strong> open the free <a href="/python-ide.html">online Python IDE</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/python/functions.html">Python Functions for Beginners: def, Parameters, return and Scope</a> — Defining and calling functions, parameters and arguments, return values, defaults, keyword arguments, returning several values, scope and docstrings.</li><li><a href="/learn/python/practice-programs.html">Python Practice Programs for Beginners: 8 Exercises with Solutions</a> — Eight complete beginner programs with explanations: converter, times table, FizzBuzz, shopping bill, word counter, password checker, primes and a guessing game.</li><li><a href="/learn/index.html#python">All Python tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

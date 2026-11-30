@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL WHERE Filters: IN, BETWEEN, LIKE, NOT and IS NULL Explained | pseudocode-web.com</title>
+  <meta name="description" content="Go beyond = in SQL WHERE clauses with IN lists, BETWEEN ranges, LIKE patterns with % and _, NOT, and IS NULL. Every example is tested in a free online SQL editor that runs in your browser." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/sql/filtering-in-between-like-null.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/sql/filtering-in-between-like-null.html" />
+  <meta property="og:title" content="SQL WHERE Filters: IN, BETWEEN, LIKE, NOT and IS NULL Explained | pseudocode-web.com" />
+  <meta property="og:description" content="Go beyond = in SQL WHERE clauses with IN lists, BETWEEN ranges, LIKE patterns with % and _, NOT, and IS NULL. Every example is tested in a free online SQL editor that runs in your browser." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL WHERE Filters: IN, BETWEEN, LIKE, NOT and IS NULL Explained", "description": "Go beyond = in SQL WHERE clauses with IN lists, BETWEEN ranges, LIKE patterns with % and _, NOT, and IS NULL. Every example is tested in a free online SQL editor that runs in your browser.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/sql/filtering-in-between-like-null.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "SQL tutorials", "item": "https://pseudocode-web.com/learn/index.html#sql"}, {"@type": "ListItem", "position": 4, "name": "SQL WHERE Filters: IN, BETWEEN, LIKE, NOT and IS NULL Explained", "item": "https://pseudocode-web.com/learn/sql/filtering-in-between-like-null.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#sql">SQL tutorials</a></p>
+<article>
+<h1>SQL WHERE Filters: IN, BETWEEN, LIKE, NOT and IS NULL Explained</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>SQL</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>The basic comparison operators, <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code> and <code>&gt;</code>, can answer a lot of questions, but some conditions become long and repetitive when written with them alone. "Customers in London, Paris or Manchester" needs three comparisons joined by <code>OR</code>. "Names that start with C" cannot be written with <code>=</code> at all. SQL provides a handful of extra operators for exactly these cases: <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>, <code>NOT</code> and <code>IS NULL</code>. This tutorial covers each of them. All examples were run in the free <a href="/sql-ide.html">online SQL editor</a> on this site, and the output under each one is copied from the editor exactly.</p>
+<h2>The sample database</h2>
+<p>Load the shop database into the <a href="/sql-ide.html">SQL editor</a>, then add each query below it and press <strong>Run SQL</strong>. If you have not met <code>SELECT</code> and <code>WHERE</code> before, start with the <a href="/learn/sql/select-where.html">SELECT and WHERE tutorial</a>.</p>
+<pre><code>CREATE DATABASE Shop;
+CREATE TABLE Customer (CustomerID INTEGER PRIMARY KEY, Name VARCHAR(30), City VARCHAR(20), JoinYear INTEGER);
+CREATE TABLE Product (ProductID INTEGER PRIMARY KEY, Name VARCHAR(30), Category VARCHAR(20), Price REAL, Stock INTEGER);
+CREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, CustomerID INTEGER, ProductID INTEGER, Quantity INTEGER, OrderDate DATE);
+ALTER TABLE Orders ADD FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID);
+ALTER TABLE Orders ADD FOREIGN KEY (ProductID) REFERENCES Product(ProductID);
+INSERT INTO Customer VALUES (1, &#x27;Amira&#x27;, &#x27;London&#x27;, 2021);
+INSERT INTO Customer VALUES (2, &#x27;Ben&#x27;, &#x27;Manchester&#x27;, 2023);
+INSERT INTO Customer VALUES (3, &#x27;Chloe&#x27;, &#x27;London&#x27;, 2022);
+INSERT INTO Customer VALUES (4, &#x27;Dev&#x27;, &#x27;Port Louis&#x27;, 2020);
+INSERT INTO Customer VALUES (5, &#x27;Elena&#x27;, &#x27;Paris&#x27;, 2024);
+INSERT INTO Customer VALUES (6, &#x27;Farid&#x27;, &#x27;Manchester&#x27;, 2022);
+INSERT INTO Product VALUES (1, &#x27;Wireless Mouse&#x27;, &#x27;Electronics&#x27;, 18.5, 40);
+INSERT INTO Product VALUES (2, &#x27;USB-C Cable&#x27;, &#x27;Electronics&#x27;, 9.99, 120);
+INSERT INTO Product VALUES (3, &#x27;Notebook A5&#x27;, &#x27;Stationery&#x27;, 3.25, 300);
+INSERT INTO Product VALUES (4, &#x27;Desk Lamp&#x27;, &#x27;Home&#x27;, 27, 15);
+INSERT INTO Product VALUES (5, &#x27;Gel Pens&#x27;, &#x27;Stationery&#x27;, 6.5, 80);
+INSERT INTO Product VALUES (6, &#x27;Laptop Stand&#x27;, &#x27;Electronics&#x27;, 34, 0);
+INSERT INTO Product VALUES (7, &#x27;Coffee Mug&#x27;, &#x27;Home&#x27;, 8.75, 60);
+INSERT INTO Orders VALUES (101, 1, 2, 3, &#x27;2026-09-02&#x27;);
+INSERT INTO Orders VALUES (102, 2, 1, 1, &#x27;2026-09-05&#x27;);
+INSERT INTO Orders VALUES (103, 1, 4, 1, &#x27;2026-09-11&#x27;);
+INSERT INTO Orders VALUES (104, 3, 3, 10, &#x27;2026-10-01&#x27;);
+INSERT INTO Orders VALUES (105, 4, 2, 2, &#x27;2026-10-03&#x27;);
+INSERT INTO Orders VALUES (106, 3, 1, 1, &#x27;2026-10-15&#x27;);
+INSERT INTO Orders VALUES (107, 6, 7, 4, &#x27;2026-11-02&#x27;);
+INSERT INTO Orders VALUES (108, 1, 5, 2, &#x27;2026-11-08&#x27;);
+INSERT INTO Orders VALUES (109, 2, 3, 5, &#x27;2026-11-20&#x27;);</code></pre>
+<h2>IN: matching any value in a list</h2>
+<p><code>IN</code> checks whether a value is one of several listed values. The list goes in brackets, separated by commas:</p>
+<pre><code>SELECT Name, City FROM Customer WHERE City IN (&#x27;London&#x27;, &#x27;Paris&#x27;);</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	City
+Amira	London
+Chloe	London
+Elena	Paris</pre>
+<p>This is exactly the same as <code>City = 'London' OR City = 'Paris'</code>, but shorter and easier to extend: adding a third city means adding one item to the list. <code>IN</code> works with numbers too:</p>
+<pre><code>SELECT OrderID, ProductID, Quantity FROM Orders WHERE ProductID IN (1, 2);</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+OrderID	ProductID	Quantity
+101	2	3
+102	1	1
+105	2	2
+106	1	1</pre>
+<h2>BETWEEN: matching a range</h2>
+<p><code>BETWEEN low AND high</code> keeps values inside a range. The range is <strong>inclusive</strong>: both end values count as inside.</p>
+<pre><code>SELECT Name, Price FROM Product WHERE Price BETWEEN 5 AND 10 ORDER BY Price;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Price
+Gel Pens	6.5
+Coffee Mug	8.75
+USB-C Cable	9.99</pre>
+<p>It is equivalent to <code>Price &gt;= 5 AND Price &lt;= 10</code>. <code>BETWEEN</code> is especially readable with dates. Because this database stores dates as text in <code>YYYY-MM-DD</code> format, a range of dates compares correctly:</p>
+<pre><code>SELECT OrderID, OrderDate FROM Orders WHERE OrderDate BETWEEN &#x27;2026-10-01&#x27; AND &#x27;2026-10-31&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+OrderID	OrderDate
+104	2026-10-01
+105	2026-10-03
+106	2026-10-15</pre>
+<p>These are all the orders placed in October 2026.</p>
+<h2>LIKE: matching text patterns</h2>
+<p><code>LIKE</code> compares text against a pattern that can contain two wildcard characters:</p>
+<ul>
+<li><code>%</code> matches any sequence of characters, including none at all.</li>
+<li><code>_</code> matches exactly one character.</li>
+</ul>
+<p>Names that start with C:</p>
+<pre><code>SELECT Name FROM Customer WHERE Name LIKE &#x27;C%&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name
+Chloe</pre>
+<p>Products whose name contains the word "Cable" anywhere:</p>
+<pre><code>SELECT Name FROM Product WHERE Name LIKE &#x27;%Cable%&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name
+USB-C Cable</pre>
+<p>Customers whose names are exactly three letters long, using three underscores:</p>
+<pre><code>SELECT Name FROM Customer WHERE Name LIKE &#x27;___&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name
+Ben
+Dev</pre>
+<p>In SQLite, the engine behind this editor, <code>LIKE</code> ignores the difference between capital and small letters for the English alphabet. The next query searches for "mug" in lower case and still finds "Coffee Mug":</p>
+<pre><code>SELECT Name, Price FROM Product WHERE Name LIKE &#x27;%mug%&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Price
+Coffee Mug	8.75</pre>
+<p>Other databases differ on this point, so do not rely on it if you move to another system. A search box on a website is usually built from a query just like this one, with <code>%</code> added around whatever the user typed.</p>
+<h2>NOT: reversing a condition</h2>
+<p><code>NOT</code> turns a condition around. It can be placed in front of a whole condition, or combined with <code>IN</code>, <code>BETWEEN</code> and <code>LIKE</code>:</p>
+<pre><code>SELECT Name, Category FROM Product WHERE Category NOT IN (&#x27;Electronics&#x27;, &#x27;Home&#x27;);</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Category
+Notebook A5	Stationery
+Gel Pens	Stationery</pre>
+<pre><code>SELECT Name, City FROM Customer WHERE NOT City = &#x27;London&#x27;;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	City
+Ben	Manchester
+Dev	Port Louis
+Elena	Paris
+Farid	Manchester</pre>
+<p>The second query gives the same result as <code>City &lt;&gt; 'London'</code>. Use whichever reads more naturally to you.</p>
+<h2>NULL: values that are missing</h2>
+<p><code>NULL</code> is a special marker meaning "no value", for example a phone number nobody has entered yet. It is not the same as zero or an empty piece of text. Because it represents something unknown, <code>NULL</code> cannot be found with <code>=</code>. You must use <code>IS NULL</code>, or <code>IS NOT NULL</code> for the opposite. To see this, the next example adds a customer whose city is unknown, then searches for missing cities:</p>
+<pre><code>INSERT INTO Customer (CustomerID, Name, JoinYear) VALUES (7, &#x27;Grace&#x27;, 2026);
+SELECT Name, City FROM Customer WHERE City IS NULL;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+Name	City
+Grace	NULL</pre>
+<p>Now try the same search with <code>= NULL</code>, which looks reasonable but does not work:</p>
+<pre><code>INSERT INTO Customer (CustomerID, Name, JoinYear) VALUES (7, &#x27;Grace&#x27;, 2026);
+SELECT Name, City FROM Customer WHERE City = NULL;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+Name	City
+No rows</pre>
+<p>The editor shows the column headings and the words "No rows". Any comparison with <code>NULL</code> using <code>=</code> or <code>&lt;&gt;</code> is treated as unknown rather than true, so no row ever matches. This is one of the most common surprises in SQL. The <code>COALESCE</code> function can replace a missing value with something readable in the output:</p>
+<pre><code>INSERT INTO Customer (CustomerID, Name, JoinYear) VALUES (7, &#x27;Grace&#x27;, 2026);
+SELECT Name, COALESCE(City, &#x27;Unknown&#x27;) AS City FROM Customer WHERE JoinYear &gt;= 2024;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+1 row affected.
+Statement 2
+Name	City
+Elena	Paris
+Grace	Unknown</pre>
+<h2>Choosing the right operator</h2>
+<p>When several operators could express the same condition, choose the one that states your intention most clearly. Use <code>IN</code> for a fixed list of allowed values, <code>BETWEEN</code> for a continuous range such as prices or dates, and <code>LIKE</code> only when you really need to match part of a piece of text. <code>LIKE</code> with a <code>%</code> at the start of the pattern has to examine every row, so on very large tables it can be slow; an exact <code>=</code> comparison is usually faster when you know the full value. Clear conditions also make queries easier to check, because a reader can see at a glance which rows should come back.</p>
+<h2>Putting filters together</h2>
+<p>All of these operators can be combined with <code>AND</code>, <code>OR</code> and brackets. This query finds Stationery or Home products costing between 5 and 10, sorted by price:</p>
+<pre><code>SELECT Name, Category, Price FROM Product
+WHERE Category IN (&#x27;Stationery&#x27;, &#x27;Home&#x27;) AND Price BETWEEN 5 AND 10
+ORDER BY Price;</code></pre><p class="pw-out-label">Actual output in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Name	Category	Price
+Gel Pens	Stationery	6.5
+Coffee Mug	Home	8.75</pre>
+<h2>What about IN with a SELECT inside?</h2>
+<p>In full SQL, the list for <code>IN</code> can come from another query, written in brackets, such as products that appear in at least one order. This is called a subquery. The editor follows the Cambridge 2210 and 9618 syllabus, which leaves subqueries out, so it stops and explains:</p>
+<pre><code>SELECT Name FROM Product WHERE ProductID IN (SELECT ProductID FROM Orders);</code></pre><p class="pw-out-label">Actual error message in the <a href="/sql-ide.html">SQL IDE</a>:</p><pre class="pw-output">Statement 1
+Error: Subqueries are not in the syllabus.</pre>
+<p>Many questions of this kind can be answered with an <a href="/learn/sql/joins.html">INNER JOIN</a> instead, together with <code>DISTINCT</code>, for example <code>SELECT DISTINCT Product.Name FROM Product INNER JOIN Orders ON Product.ProductID = Orders.ProductID;</code>.</p>
+<h2>Key points</h2>
+<ul>
+<li><code>IN (…)</code> matches any value in a list.</li>
+<li><code>BETWEEN a AND b</code> matches an inclusive range of numbers, text or dates.</li>
+<li><code>LIKE</code> matches patterns: <code>%</code> for any characters, <code>_</code> for one character.</li>
+<li><code>NOT</code> reverses a condition, including <code>NOT IN</code>, <code>NOT BETWEEN</code> and <code>NOT LIKE</code>.</li>
+<li>Find missing values with <code>IS NULL</code>; <code>= NULL</code> never matches.</li>
+</ul>
+<h2>Practise</h2>
+<p>In the <a href="/sql-ide.html">SQL editor</a>:</p>
+<ol>
+<li>List the products whose names end in the letter "p".</li>
+<li>List the orders with quantities from 2 to 5.</li>
+<li>List the customers who did not join in 2022.</li>
+<li>List the products whose names contain a space.</li>
+</ol>
+<p>When you are ready, test everything you have learned with the <a href="/learn/sql/practice-exercises.html">SQL practice set</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the SQL IDE:</strong> open the free <a href="/sql-ide.html">online SQL editor</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/sql/create-table-keys.html">SQL CREATE TABLE, Primary Keys and Foreign Keys: Designing Tables</a> — CREATE DATABASE, CREATE TABLE, data types, primary keys, foreign keys with ALTER TABLE, NOT NULL, UNIQUE, DEFAULT, CHECK and adding columns.</li><li><a href="/learn/sql/practice-exercises.html">SQL Practice Exercises with Answers: 12 Queries on a Sample Shop Database</a> — A ready-to-paste sample database and twelve graded SQL exercises, from SELECT and WHERE to joins, grouping and updates, with worked answers.</li><li><a href="/learn/index.html#sql">All SQL tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Functions for Beginners: def, Parameters, return and Scope | pseudocode-web.com</title>
+  <meta name="description" content="Learn to write Python functions with def, parameters and arguments, return values, default and keyword arguments, returning several values and local scope, with examples tested in a free online Python IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/python/functions.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/python/functions.html" />
+  <meta property="og:title" content="Python Functions for Beginners: def, Parameters, return and Scope | pseudocode-web.com" />
+  <meta property="og:description" content="Learn to write Python functions with def, parameters and arguments, return values, default and keyword arguments, returning several values and local scope, with examples tested in a free online Python IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python Functions for Beginners: def, Parameters, return and Scope", "description": "Learn to write Python functions with def, parameters and arguments, return values, default and keyword arguments, returning several values and local scope, with examples tested in a free online Python IDE.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/python/functions.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "Python tutorials", "item": "https://pseudocode-web.com/learn/index.html#python"}, {"@type": "ListItem", "position": 4, "name": "Python Functions for Beginners: def, Parameters, return and Scope", "item": "https://pseudocode-web.com/learn/python/functions.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#python">Python tutorials</a></p>
+<article>
+<h1>Python Functions for Beginners: def, Parameters, return and Scope</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>Python 3</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>As programs grow, the same few lines of code start to appear in several places: working out a total, checking a password, printing a heading. Copying them is tempting but risky, because a bug fixed in one copy stays in all the others. A <strong>function</strong> solves this. You write the code once, give it a name, and call it whenever you need it. You have already used many of Python's built-in functions, such as <code>print()</code>, <code>len()</code> and <code>input()</code>. This tutorial shows how to write your own. Every example was run in the free <a href="/python-ide.html">online Python IDE</a> on this site, and the output shown is exactly what it printed.</p>
+<h2>Defining and calling a function</h2>
+<p>A function is defined with the keyword <code>def</code>, followed by its name, a pair of brackets and a colon. The body of the function is indented underneath:</p>
+<pre><code>def greet():
+    print(&quot;Hello!&quot;)
+    print(&quot;Welcome to the course.&quot;)
+
+greet()
+greet()</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Hello!
+Welcome to the course.
+Hello!
+Welcome to the course.</pre>
+<p>Defining a function does not run it. The body only runs when the function is <strong>called</strong>, by writing its name followed by brackets. Here it is called twice, so the two lines appear twice. A function must be defined before the line that calls it, because Python runs a program from top to bottom.</p>
+<h2>Parameters and arguments</h2>
+<p>Most functions need some information to work with. The names inside the brackets of the <code>def</code> line are <strong>parameters</strong>; the values you pass in when calling the function are <strong>arguments</strong>:</p>
+<pre><code>def greet(name):
+    print(f&quot;Hello, {name}!&quot;)
+
+greet(&quot;Asha&quot;)
+greet(&quot;Ben&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Hello, Asha!
+Hello, Ben!</pre>
+<p>Each call can pass a different value, so one function serves many situations. A function can have several parameters, separated by commas, and the arguments are matched to them in order:</p>
+<pre><code>def describe(item, price):
+    print(f&quot;{item} costs {price:.2f}&quot;)
+
+describe(&quot;Notebook&quot;, 3.25)
+describe(&quot;Desk lamp&quot;, 27)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Notebook costs 3.25
+Desk lamp costs 27.00</pre>
+<h2>Returning a value</h2>
+<p>So far the functions have printed their results. Usually it is more useful for a function to <strong>return</strong> a value, so the code that called it can decide what to do with the answer: print it, store it, or use it in another calculation.</p>
+<pre><code>def area_of_rectangle(width, height):
+    return width * height
+
+room = area_of_rectangle(4, 3)
+print(&quot;Room area:&quot;, room)
+print(&quot;Two rooms:&quot;, area_of_rectangle(4, 3) + area_of_rectangle(5, 2))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Room area: 12
+Two rooms: 22</pre>
+<p><code>return</code> ends the function immediately and sends the value back to the place where it was called. A function without a <code>return</code> statement gives back the special value <code>None</code>. A common beginner mistake is to print inside a function and then expect to use the result elsewhere: if you need the value later, return it.</p>
+<h2>Functions that make decisions</h2>
+<p>A function can contain any code, including <code>if</code> statements and loops. <code>return</code> can appear in several places; whichever one runs first ends the function:</p>
+<pre><code>def grade(mark):
+    if mark &gt;= 70:
+        return &quot;Distinction&quot;
+    elif mark &gt;= 50:
+        return &quot;Pass&quot;
+    return &quot;Fail&quot;
+
+for m in [82, 55, 31]:
+    print(m, grade(m))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">82 Distinction
+55 Pass
+31 Fail</pre>
+<p>Functions that return <code>True</code> or <code>False</code> read nicely inside conditions:</p>
+<pre><code>def is_even(n):
+    return n % 2 == 0
+
+for n in range(1, 6):
+    if is_even(n):
+        print(n, &quot;is even&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">2 is even
+4 is even</pre>
+<h2>Default values and keyword arguments</h2>
+<p>A parameter can be given a <strong>default value</strong>, which is used when the caller leaves that argument out. When calling a function, you can also name the arguments, which makes calls clearer and lets you give them in any order:</p>
+<pre><code>def price_with_tax(price, rate=0.2):
+    return round(price * (1 + rate), 2)
+
+print(price_with_tax(10))
+print(price_with_tax(10, 0.05))
+print(price_with_tax(rate=0.15, price=40))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">12.0
+10.5
+46.0</pre>
+<p>Parameters with defaults must come after the ones without.</p>
+<h2>Returning several values</h2>
+<p>A function can return more than one value by separating them with commas. The caller can unpack them straight into separate variables:</p>
+<pre><code>def min_max_average(numbers):
+    return min(numbers), max(numbers), sum(numbers) / len(numbers)
+
+low, high, average = min_max_average([12, 18, 7, 15])
+print(&quot;Lowest:&quot;, low)
+print(&quot;Highest:&quot;, high)
+print(&quot;Average:&quot;, average)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Lowest: 7
+Highest: 18
+Average: 13.0</pre>
+<h2>Local scope</h2>
+<p>Variables created inside a function are <strong>local</strong>: they exist only while the function runs and cannot be seen outside it. Parameters are local too. This keeps functions independent, so a variable called <code>total</code> in one function never clashes with a <code>total</code> somewhere else.</p>
+<pre><code>def add_vat(amount):
+    vat = amount * 0.2
+    return amount + vat
+
+print(add_vat(50))
+print(&quot;vat&quot; in dir())</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">60.0
+False</pre>
+<p>The function uses <code>vat</code> internally, but after it finishes there is no variable called <code>vat</code> in the main program, which is why the last line prints <code>False</code>. The clean way to get information out of a function is to return it, and the clean way to get information in is through parameters. (Python does have a <code>global</code> statement for changing outside variables from inside a function, but it makes programs harder to follow, and this site's IDE, which runs a teaching subset of Python, does not allow it.)</p>
+<h2>Docstrings</h2>
+<p>A string on the first line of a function body is called a <strong>docstring</strong>. It describes what the function does, and tools and editors can display it. It is good practice to write one for any function that is not completely obvious:</p>
+<pre><code>def to_fahrenheit(celsius):
+    &quot;&quot;&quot;Convert a temperature from Celsius to Fahrenheit.&quot;&quot;&quot;
+    return celsius * 9 / 5 + 32
+
+print(to_fahrenheit(100))
+print(to_fahrenheit(37))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">212.0
+98.6</pre>
+<h2>Functions calling functions</h2>
+<p>Functions can call other functions, which lets you build larger programs from small, tested pieces:</p>
+<pre><code>def subtotal(prices):
+    total = 0
+    for p in prices:
+        total += p
+    return total
+
+def receipt(prices):
+    total = subtotal(prices)
+    print(f&quot;Items: {len(prices)}&quot;)
+    print(f&quot;Total: {total:.2f}&quot;)
+
+receipt([3.25, 8.75, 18.50])</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Items: 3
+Total: 30.50</pre>
+<p>Each function does one clear job, which makes each one easy to test on its own and easy to reuse.</p>
+<h2>Why functions matter</h2>
+<p>Functions are more than a way to save typing. Giving a piece of code a good name, such as <code>price_with_tax</code> or <code>is_leap_year</code>, explains what it does to anyone reading the program, so the main part of your code reads almost like a description of the task. Each function can be tested on its own with a few known inputs before you rely on it elsewhere. And when something needs to change, such as a new tax rate, you change it in exactly one place. As a rule of thumb, if a function grows longer than your screen, or you cannot describe what it does in one short sentence, split it into smaller functions.</p>
+<h2>Key points</h2>
+<ul>
+<li>Define with <code>def name(parameters):</code> and call with <code>name(arguments)</code>.</li>
+<li><code>return</code> sends a value back and ends the function.</li>
+<li>Parameters can have default values; arguments can be passed by name.</li>
+<li>Return several values with commas and unpack them into variables.</li>
+<li>Variables inside a function are local to it.</li>
+</ul>
+<h2>Try it yourself</h2>
+<p>In the <a href="/python-ide.html">Python IDE</a>, write a function <code>is_leap_year(year)</code> that returns <code>True</code> for leap years: years divisible by 4, except century years, which must also be divisible by 400. Test it with 2024, 1900 and 2000. Then explore text handling in the <a href="/learn/python/string-methods.html">string methods tutorial</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the Python IDE:</strong> open the free <a href="/python-ide.html">online Python IDE</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/python/lists-and-dictionaries.html">Python Lists and Dictionaries for Beginners, with Examples</a> — Creating lists, indexes and slices, adding and removing items, sorting, looping, dictionaries with keys and values, get(), items() and combining both.</li><li><a href="/learn/python/string-methods.html">Python String Methods: upper, lower, strip, split, join, replace and More</a> — Indexing and slicing strings, changing case, strip, split and join, find, count and replace, checking content with is… methods and formatting.</li><li><a href="/learn/index.html#python">All Python tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

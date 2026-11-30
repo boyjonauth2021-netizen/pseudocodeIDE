@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Lists and Dictionaries for Beginners, with Examples | pseudocode-web.com</title>
+  <meta name="description" content="Learn Python lists and dictionaries: creating them, indexing and slicing, append, insert, remove, pop, sort, looping, keys and values, get() and items(), with examples tested in a free online Python IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/python/lists-and-dictionaries.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/python/lists-and-dictionaries.html" />
+  <meta property="og:title" content="Python Lists and Dictionaries for Beginners, with Examples | pseudocode-web.com" />
+  <meta property="og:description" content="Learn Python lists and dictionaries: creating them, indexing and slicing, append, insert, remove, pop, sort, looping, keys and values, get() and items(), with examples tested in a free online Python IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python Lists and Dictionaries for Beginners, with Examples", "description": "Learn Python lists and dictionaries: creating them, indexing and slicing, append, insert, remove, pop, sort, looping, keys and values, get() and items(), with examples tested in a free online Python IDE.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/python/lists-and-dictionaries.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "Python tutorials", "item": "https://pseudocode-web.com/learn/index.html#python"}, {"@type": "ListItem", "position": 4, "name": "Python Lists and Dictionaries for Beginners, with Examples", "item": "https://pseudocode-web.com/learn/python/lists-and-dictionaries.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#python">Python tutorials</a></p>
+<article>
+<h1>Python Lists and Dictionaries for Beginners, with Examples</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>Python 3</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>A variable holds one value. Most real programs, though, deal with many values at once: a class full of marks, a shopping basket of items, a phone book of names and numbers. Python's two most useful tools for this are the <strong>list</strong>, an ordered collection of items, and the <strong>dictionary</strong>, a collection of values that you look up by a key. This tutorial shows how to create, read, change and loop through both. Every program below was run in the free <a href="/python-ide.html">online Python IDE</a> on this site, and the output is exactly what it printed.</p>
+<h2>Creating a list</h2>
+<p>A list is written as items inside square brackets, separated by commas. It can hold any type of value, and <code>len()</code> tells you how many items it contains:</p>
+<pre><code>marks = [72, 58, 91, 64]
+names = [&quot;Asha&quot;, &quot;Ben&quot;, &quot;Chloe&quot;, &quot;Dev&quot;]
+print(marks)
+print(len(names), &quot;students&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">[72, 58, 91, 64]
+4 students</pre>
+<h2>Indexes and slices</h2>
+<p>Each item has a position number called an <strong>index</strong>. Python counts from <strong>0</strong>, so the first item is at index 0 and the last is at index <code>len(list) - 1</code>. Negative indexes count from the end, so <code>-1</code> is the last item.</p>
+<pre><code>names = [&quot;Asha&quot;, &quot;Ben&quot;, &quot;Chloe&quot;, &quot;Dev&quot;]
+print(names[0])
+print(names[2])
+print(names[-1])
+print(names[1:3])
+print(names[:2])</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Asha
+Chloe
+Dev
+[&#x27;Ben&#x27;, &#x27;Chloe&#x27;]
+[&#x27;Asha&#x27;, &#x27;Ben&#x27;]</pre>
+<p>The last two lines are <strong>slices</strong>. <code>names[1:3]</code> gives the items from index 1 up to but not including index 3. Leaving out the first number starts at the beginning. Asking for an index that does not exist, such as <code>names[10]</code>, stops the program with an <code>IndexError</code>.</p>
+<h2>Changing a list</h2>
+<p>Lists can be changed after they are created. You can replace an item by assigning to its index, and the list methods below add and remove items:</p>
+<pre><code>basket = [&quot;bread&quot;, &quot;milk&quot;]
+basket.append(&quot;eggs&quot;)
+basket.insert(0, &quot;coffee&quot;)
+basket[2] = &quot;oat milk&quot;
+print(basket)
+basket.remove(&quot;bread&quot;)
+last = basket.pop()
+print(&quot;Removed:&quot;, last)
+print(basket)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">[&#x27;coffee&#x27;, &#x27;bread&#x27;, &#x27;oat milk&#x27;, &#x27;eggs&#x27;]
+Removed: eggs
+[&#x27;coffee&#x27;, &#x27;oat milk&#x27;]</pre>
+<ul>
+<li><code>append(x)</code> adds <code>x</code> to the end.</li>
+<li><code>insert(i, x)</code> puts <code>x</code> at index <code>i</code> and shifts the rest along.</li>
+<li><code>remove(x)</code> deletes the first item equal to <code>x</code>.</li>
+<li><code>pop()</code> removes and returns the last item; <code>pop(i)</code> removes the item at index <code>i</code>.</li>
+</ul>
+<p>To check whether a value is in a list, use <code>in</code>. It is much simpler than writing a loop:</p>
+<pre><code>basket = [&quot;coffee&quot;, &quot;bread&quot;, &quot;eggs&quot;]
+print(&quot;eggs&quot; in basket)
+print(&quot;jam&quot; in basket)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">True
+False</pre>
+<h2>Sorting and summarising</h2>
+<p><code>sort()</code> puts a list in order, changing the list itself. <code>sorted()</code> leaves the original alone and gives you a new sorted list. Both accept <code>reverse=True</code> for descending order. For numbers, the built-in functions <code>sum</code>, <code>min</code> and <code>max</code> do common calculations in one step:</p>
+<pre><code>marks = [72, 58, 91, 64]
+print(sorted(marks))
+print(sorted(marks, reverse=True))
+print(marks)
+marks.sort()
+print(marks)
+print(&quot;Highest:&quot;, max(marks), &quot;Lowest:&quot;, min(marks))
+print(&quot;Average:&quot;, sum(marks) / len(marks))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">[58, 64, 72, 91]
+[91, 72, 64, 58]
+[72, 58, 91, 64]
+[58, 64, 72, 91]
+Highest: 91 Lowest: 58
+Average: 71.25</pre>
+<p>Text is sorted alphabetically, with capital letters before small letters, so keep the capitals in a list consistent if order matters.</p>
+<h2>Looping through a list</h2>
+<p>A <code>for</code> loop visits each item in turn. When you need the position as well as the value, <code>enumerate()</code> provides both:</p>
+<pre><code>names = [&quot;Asha&quot;, &quot;Ben&quot;, &quot;Chloe&quot;]
+for position, name in enumerate(names):
+    print(position + 1, name)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">1 Asha
+2 Ben
+3 Chloe</pre>
+<p>Building a new list inside a loop is a very common pattern. Start with an empty list and append to it:</p>
+<pre><code>marks = [72, 58, 91, 64, 45]
+passed = []
+for m in marks:
+    if m &gt;= 60:
+        passed.append(m)
+print(&quot;Passing marks:&quot;, passed)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Passing marks: [72, 91, 64]</pre>
+<h2>Dictionaries: looking up values by key</h2>
+<p>A dictionary stores <strong>key–value pairs</strong>. Instead of a position number, you use a key, often a string, to find a value. Dictionaries are written in curly brackets, with a colon between each key and its value:</p>
+<pre><code>prices = {&quot;apple&quot;: 0.40, &quot;banana&quot;: 0.25, &quot;mango&quot;: 1.20}
+print(prices[&quot;mango&quot;])
+prices[&quot;kiwi&quot;] = 0.55
+prices[&quot;apple&quot;] = 0.45
+print(prices)
+print(len(prices), &quot;items&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">1.2
+{&#x27;apple&#x27;: 0.45, &#x27;banana&#x27;: 0.25, &#x27;mango&#x27;: 1.2, &#x27;kiwi&#x27;: 0.55}
+4 items</pre>
+<p>Assigning to a key that does not exist adds a new pair; assigning to an existing key replaces its value. Keys must be unique, but values can repeat.</p>
+<h2>Safe lookups and checking for keys</h2>
+<p>Looking up a key that is not in the dictionary with square brackets causes a <code>KeyError</code>. Check first with <code>in</code>, or use <code>get()</code>, which returns a default value instead of failing:</p>
+<pre><code>prices = {&quot;apple&quot;: 0.40, &quot;banana&quot;: 0.25}
+print(&quot;cherry&quot; in prices)
+print(prices.get(&quot;cherry&quot;, &quot;not sold here&quot;))
+print(prices.get(&quot;banana&quot;, &quot;not sold here&quot;))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">False
+not sold here
+0.25</pre>
+<p>To remove a pair, use <code>pop(key)</code>, which also returns the value that was removed:</p>
+<pre><code>stock = {&quot;pens&quot;: 40, &quot;rulers&quot;: 12, &quot;erasers&quot;: 0}
+removed = stock.pop(&quot;erasers&quot;)
+print(&quot;Removed erasers, quantity was&quot;, removed)
+print(stock)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Removed erasers, quantity was 0
+{&#x27;pens&#x27;: 40, &#x27;rulers&#x27;: 12}</pre>
+<h2>Looping through a dictionary</h2>
+<p><code>items()</code> gives each key together with its value, which is usually what you want in a loop. <code>keys()</code> and <code>values()</code> give just one side:</p>
+<pre><code>stock = {&quot;pens&quot;: 40, &quot;rulers&quot;: 12, &quot;glue&quot;: 7}
+for item, quantity in stock.items():
+    print(f&quot;{item}: {quantity}&quot;)
+print(&quot;Total items:&quot;, sum(stock.values()))</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">pens: 40
+rulers: 12
+glue: 7
+Total items: 59</pre>
+<h2>Counting with a dictionary</h2>
+<p>A dictionary is perfect for counting how often things occur. Each new item starts at 1, and items already seen are increased:</p>
+<pre><code>votes = [&quot;red&quot;, &quot;blue&quot;, &quot;red&quot;, &quot;green&quot;, &quot;red&quot;, &quot;blue&quot;]
+counts = {}
+for colour in votes:
+    if colour in counts:
+        counts[colour] += 1
+    else:
+        counts[colour] = 1
+print(counts)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">{&#x27;red&#x27;: 3, &#x27;blue&#x27;: 2, &#x27;green&#x27;: 1}</pre>
+<h2>Combining lists and dictionaries</h2>
+<p>Lists and dictionaries can contain each other. A list of dictionaries is a natural way to store records, such as rows from a table:</p>
+<pre><code>students = [
+    {&quot;name&quot;: &quot;Asha&quot;, &quot;mark&quot;: 72},
+    {&quot;name&quot;: &quot;Ben&quot;, &quot;mark&quot;: 58},
+    {&quot;name&quot;: &quot;Chloe&quot;, &quot;mark&quot;: 91},
+]
+best = students[0]
+for s in students:
+    if s[&quot;mark&quot;] &gt; best[&quot;mark&quot;]:
+        best = s
+print(&quot;Top student:&quot;, best[&quot;name&quot;], &quot;with&quot;, best[&quot;mark&quot;])</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Top student: Chloe with 91</pre>
+<h2>Choosing between a list and a dictionary</h2>
+<p>Use a <strong>list</strong> when the order of items matters or when you will mostly go through every item in turn: a queue of tasks, a series of readings, a ranking. Use a <strong>dictionary</strong> when you need to find one value quickly by a meaningful name: a price by product name, a phone number by person, a total by category. If you ever find yourself searching a list with a loop to find the item that matches a name, that is a sign a dictionary would be simpler and faster. Many real programs use both, as in the list of student records above.</p>
+<h2>A note about this IDE</h2>
+<p>The <a href="/python-ide.html">Python IDE</a> on this site runs a subset of Python designed for teaching. List and dictionary comprehensions (a compact one-line way to build lists, written with <code>for</code> inside square or curly brackets) and the <code>del</code> statement are switched off, and the IDE explains this if you use them. Everything in this tutorial, including <code>pop()</code> for removing items, works normally.</p>
+<p>Whichever you choose, give the variable a plural or descriptive name, such as <code>marks</code> or <code>prices_by_item</code>, so that its contents are obvious wherever it is used.</p>
+<h2>Key points</h2>
+<ul>
+<li>Lists are ordered and indexed from 0; slices use <code>[start:stop]</code>.</li>
+<li><code>append</code>, <code>insert</code>, <code>remove</code>, <code>pop</code> and <code>sort</code> change a list.</li>
+<li>Dictionaries map unique keys to values: <code>d[key] = value</code>.</li>
+<li>Use <code>in</code> or <code>get()</code> to avoid <code>KeyError</code>; loop with <code>items()</code>.</li>
+</ul>
+<h2>Try it yourself</h2>
+<p>In the <a href="/python-ide.html">Python IDE</a>, make a dictionary of five countries and their capitals, then print each pair on its own line. Next, learn to organise your code into reusable pieces with <a href="/learn/python/functions.html">functions</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the Python IDE:</strong> open the free <a href="/python-ide.html">online Python IDE</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/python/loops.html">Python for and while Loops Explained, with range(), break and continue</a> — for loops over range() and sequences, while loops, running totals and counters, break, continue, nested loops and avoiding infinite loops.</li><li><a href="/learn/python/functions.html">Python Functions for Beginners: def, Parameters, return and Scope</a> — Defining and calling functions, parameters and arguments, return values, defaults, keyword arguments, returning several values, scope and docstrings.</li><li><a href="/learn/index.html#python">All Python tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>

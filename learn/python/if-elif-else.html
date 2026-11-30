@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python if, elif and else: Making Decisions in Your Programs | pseudocode-web.com</title>
+  <meta name="description" content="Learn Python if, elif and else statements, comparison operators, and, or and not, nested decisions and indentation, with beginner examples tested in a free online Python IDE." />
+  <meta name="author" content="Kevin Boyjonauth" />
+  <link rel="canonical" href="https://pseudocode-web.com/learn/python/if-elif-else.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pseudocode-web.com/learn/python/if-elif-else.html" />
+  <meta property="og:title" content="Python if, elif and else: Making Decisions in Your Programs | pseudocode-web.com" />
+  <meta property="og:description" content="Learn Python if, elif and else statements, comparison operators, and, or and not, nested decisions and indentation, with beginner examples tested in a free online Python IDE." />
+  <meta property="og:site_name" content="pseudocode-web.com" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="google-adsense-account" content="ca-pub-3635078997966836">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3635078997966836" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>">
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python if, elif and else: Making Decisions in Your Programs", "description": "Learn Python if, elif and else statements, comparison operators, and, or and not, nested decisions and indentation, with beginner examples tested in a free online Python IDE.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Kevin Boyjonauth", "url": "https://pseudocode-web.com/about.html"}, "publisher": {"@type": "Organization", "name": "pseudocode-web.com"}, "mainEntityOfPage": "https://pseudocode-web.com/learn/python/if-elif-else.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pseudocode-web.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://pseudocode-web.com/learn/index.html"}, {"@type": "ListItem", "position": 3, "name": "Python tutorials", "item": "https://pseudocode-web.com/learn/index.html#python"}, {"@type": "ListItem", "position": 4, "name": "Python if, elif and else: Making Decisions in Your Programs", "item": "https://pseudocode-web.com/learn/python/if-elif-else.html"}]}</script>
+</head>
+<body class="pw-body">
+<div class="pw-top"><nav class="pw-nav" aria-label="Site"><div class="pw-nav-inner"><a class="pw-brand" href="/">pseudocode-web.com</a><a href="/">Pseudocode IDE</a><a href="/python-ide.html">Python IDE</a><a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html" aria-current="page">Learn</a><a href="/list-pseudocodes.html">Examples</a><a href="/pseudocode-reference.html">Reference</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></div></nav></div>
+<main class="pw-article">
+<p class="pw-crumbs"><a href="/">Home</a> › <a href="/learn/index.html">Learn</a> › <a href="/learn/index.html#python">Python tutorials</a></p>
+<article>
+<h1>Python if, elif and else: Making Decisions in Your Programs</h1>
+<p class="pw-meta">By <a href="/about.html">Kevin Boyjonauth</a>, Computer Science educator · Published <time datetime="2026-11-29">29 November 2026</time></p>
+<div class="pw-tags"><span>Python 3</span><span>Beginner friendly</span><span>Runs in your browser</span></div>
+<p>Programs become interesting when they can make decisions: let the user in if the password is right, give a discount if the order is large enough, print a different message for each exam grade. In Python, decisions are made with <code>if</code>, <code>elif</code> and <code>else</code>. This tutorial explains how they work, how to write the conditions they test, and why indentation matters so much in Python. All of the programs below were run in the free <a href="/python-ide.html">online Python IDE</a> on this site, and the output shown is exactly what it printed, including the values typed into the input box.</p>
+<h2>Comparisons give True or False</h2>
+<p>A decision is based on a <strong>condition</strong>: an expression that is either <code>True</code> or <code>False</code>. The simplest conditions compare two values:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>equal to</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>not equal to</td>
+</tr>
+<tr>
+<td><code>&lt;</code> and <code>&gt;</code></td>
+<td>less than, greater than</td>
+</tr>
+<tr>
+<td><code>&lt;=</code> and <code>&gt;=</code></td>
+<td>less than or equal to, greater than or equal to</td>
+</tr>
+</tbody>
+</table>
+<p>You can print a comparison to see its result:</p>
+<pre><code>print(5 &gt; 3)
+print(5 == 3)
+print(&quot;apple&quot; != &quot;pear&quot;)
+print(10 &lt;= 10)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">True
+False
+True
+True</pre>
+<p>Note the double equals sign <code>==</code> for comparison. A single <code>=</code> assigns a value to a variable, which is a completely different job.</p>
+<h2>The if statement</h2>
+<p>An <code>if</code> statement runs a block of code only when its condition is true. The line ends with a colon, and the code that belongs to the <code>if</code> is <strong>indented</strong> underneath it:</p>
+<pre><code>temperature = 31
+if temperature &gt; 30:
+    print(&quot;It&#x27;s a hot day.&quot;)
+    print(&quot;Remember to drink water.&quot;)
+print(&quot;Have a nice day!&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">It&#x27;s a hot day.
+Remember to drink water.
+Have a nice day!</pre>
+<p>Both indented lines run because the condition is true. The last line is not indented, so it is not part of the <code>if</code>; it runs either way. Try changing the temperature to 20 and running again: only the final line is printed.</p>
+<h2>Indentation is part of the language</h2>
+<p>In many languages, curly brackets mark where a block starts and ends. Python uses indentation instead. Every line in a block must be indented by the same amount, and the standard is four spaces. If the indentation is missing or inconsistent, Python cannot tell which lines belong together and stops with an <code>IndentationError</code>. The editor in the <a href="/python-ide.html">Python IDE</a> indents automatically after a line ending in a colon, which helps a lot.</p>
+<h2>if and else</h2>
+<p><code>else</code> provides a second block that runs when the condition is false. Exactly one of the two blocks runs, never both:</p>
+<pre><code>print(&quot;Enter your age:&quot;)
+age = int(input())
+if age &gt;= 18:
+    print(&quot;You can vote.&quot;)
+else:
+    print(&quot;You can vote in&quot;, 18 - age, &quot;year(s).&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with input 17:</p><pre class="pw-output">Enter your age:
+17
+You can vote in 1 year(s).</pre>
+<p><code>else</code> has no condition of its own, and it lines up with the <code>if</code> it belongs to.</p>
+<h2>Several choices with elif</h2>
+<p>When there are more than two possibilities, add <code>elif</code> (short for "else if") branches. Python checks the conditions from the top down and runs the block of the <strong>first</strong> one that is true. If none is true, the <code>else</code> block runs.</p>
+<pre><code>print(&quot;Enter your mark out of 100:&quot;)
+mark = int(input())
+if mark &gt;= 80:
+    grade = &quot;A&quot;
+elif mark &gt;= 70:
+    grade = &quot;B&quot;
+elif mark &gt;= 60:
+    grade = &quot;C&quot;
+elif mark &gt;= 50:
+    grade = &quot;D&quot;
+else:
+    grade = &quot;U&quot;
+print(&quot;Grade:&quot;, grade)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a> with input 72:</p><pre class="pw-output">Enter your mark out of 100:
+72
+Grade: B</pre>
+<p>A mark of 72 is not 80 or more, so the first test fails. It is 70 or more, so the second test succeeds, the grade is set to B, and Python skips the rest of the chain. The order of the tests is important: if the <code>mark &gt;= 50</code> test came first, every mark from 50 up would get a D.</p>
+<h2>Combining conditions with and, or and not</h2>
+<ul>
+<li><code>and</code> is true only when both conditions are true.</li>
+<li><code>or</code> is true when at least one condition is true.</li>
+<li><code>not</code> reverses a condition.</li>
+</ul>
+<pre><code>age = 15
+has_ticket = True
+if age &gt;= 12 and has_ticket:
+    print(&quot;You may enter.&quot;)
+day = &quot;Sunday&quot;
+if day == &quot;Saturday&quot; or day == &quot;Sunday&quot;:
+    print(&quot;It&#x27;s the weekend.&quot;)
+if not has_ticket:
+    print(&quot;Please buy a ticket.&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">You may enter.
+It&#x27;s the weekend.</pre>
+<p>The last message does not appear, because <code>has_ticket</code> is true, so <code>not has_ticket</code> is false.</p>
+<p>Python also lets you chain comparisons the way you would in maths. <code>13 &lt;= age &lt;= 19</code> means "age is at least 13 and at most 19":</p>
+<pre><code>age = 15
+if 13 &lt;= age &lt;= 19:
+    print(&quot;Teenager&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Teenager</pre>
+<h2>Nested decisions</h2>
+<p>An <code>if</code> statement can be placed inside another one. The inner statement is simply indented one more level:</p>
+<pre><code>total = 64
+is_member = True
+if total &gt;= 50:
+    if is_member:
+        print(&quot;Free delivery and 10% off.&quot;)
+    else:
+        print(&quot;Free delivery.&quot;)
+else:
+    print(&quot;Delivery costs 4.99.&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Free delivery and 10% off.</pre>
+<p>Nesting is useful, but more than two or three levels gets hard to read. Often a single <code>if</code>, <code>elif</code>, <code>else</code> chain with <code>and</code> gives the same result more clearly.</p>
+<h2>Truthy and falsy values</h2>
+<p>A condition does not have to be a comparison. Python treats <code>0</code>, an empty string <code>""</code> and an empty list as false, and almost everything else as true. That makes checks like "did the user type anything?" short:</p>
+<pre><code>print(&quot;Type a nickname, or just press OK:&quot;)
+nickname = input()
+if nickname:
+    print(&quot;Hi,&quot;, nickname)
+else:
+    print(&quot;No nickname given.&quot;)</code></pre><p class="pw-out-label">Actual output in the <a href="/python-ide.html">Python IDE</a>:</p><pre class="pw-output">Type a nickname, or just press OK:
+
+No nickname given.</pre>
+<h2>Planning a decision before you code it</h2>
+<p>When a decision has several branches, it helps to write the rules out in plain words before you type any code, and to list a test value for every branch. For the grade program above, sensible tests would be 85, 72, 65, 55 and 30, one for each grade, plus the boundary values 80, 70, 60 and 50, where an off-by-one mistake such as <code>&gt;</code> instead of <code>&gt;=</code> would show up. Testing only one or two values is the most common reason a decision appears to work but fails for some users. A few minutes spent on a table of inputs and expected results saves far longer spent hunting for bugs later.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Forgetting the colon</strong> at the end of <code>if</code>, <code>elif</code> and <code>else</code> lines causes a <code>SyntaxError</code>.</li>
+<li><strong>Using <code>=</code> instead of <code>==</code></strong> in a condition is also a <code>SyntaxError</code>.</li>
+<li><strong>Wrong order in an elif chain.</strong> Put the most specific or highest test first.</li>
+<li><strong>Comparing input without converting it.</strong> <code>input()</code> returns a string, so convert it with <code>int()</code> before comparing it with a number.</li>
+</ul>
+<h2>Key points</h2>
+<ul>
+<li>Conditions are expressions that are <code>True</code> or <code>False</code>.</li>
+<li><code>if</code> runs a block when its condition is true; <code>else</code> runs when it is false.</li>
+<li><code>elif</code> adds further tests; only the first true branch runs.</li>
+<li>Indent each block by four spaces.</li>
+<li>Combine conditions with <code>and</code>, <code>or</code> and <code>not</code>.</li>
+</ul>
+<h2>Try it yourself</h2>
+<p>In the <a href="/python-ide.html">Python IDE</a>, write a program that asks for a number and prints whether it is positive, negative or zero. Then extend it to also say whether the number is even or odd, using the remainder operator <code>%</code>. Next, learn how to repeat code with <a href="/learn/python/loops.html">for and while loops</a>.</p>
+</article>
+<div class="pw-box"><strong>Try it in the Python IDE:</strong> open the free <a href="/python-ide.html">online Python IDE</a>, paste any example from this page, press Run, then change one line and predict the new output before you run it again.</div>
+<h2>Related tutorials</h2>
+<ul><li><a href="/learn/python/variables-and-input.html">Python Variables, Data Types and input(): A Beginner&#x27;s Guide</a> — Creating and updating variables, naming rules, int, float, str and bool, type conversion, input() and f-strings.</li><li><a href="/learn/python/loops.html">Python for and while Loops Explained, with range(), break and continue</a> — for loops over range() and sequences, while loops, running totals and counters, break, continue, nested loops and avoiding infinite loops.</li><li><a href="/learn/index.html#python">All Python tutorials</a></li></ul>
+</main>
+<div class="pw-ad" aria-label="Advertisement">
+  <!-- pseudocode-footer -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3635078997966836" data-ad-slot="7168611717" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<footer class="pw-foot"><a href="/">Pseudocode IDE</a> <a href="/python-ide.html">Python IDE</a> <a href="/sql-ide.html">SQL IDE</a><a href="/learn/index.html">Learn</a> <a href="/list-pseudocodes.html">Examples</a> <a href="/pseudocode-reference.html">Pseudocode reference</a><a href="/sql-reference.html">SQL reference</a> <a href="/python-reference.html">Python reference</a> <a href="/datarepp3.html">Paper 3 data types</a><br><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy-policy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a><small>&copy; 2026 Kevin Boyjonauth (Bojo Solutions), Goodlands, Mauritius. Free learning tools for Cambridge 2210 and 9618 Computer Science. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</small></footer>
+</body>
+</html>
